@@ -74,9 +74,9 @@
    ]
   }
  },
- "checked": "2026-11-29T11:00",
+ "checked": "2026-11-29T11:30",
  "checked_by": {
-  "YZZ": "2026-11-29T09:30",
+  "YZZ": "2026-11-29T11:30",
   "YCG": "2026-11-29T11:00"
  },
  "seen": {
@@ -100,16 +100,16 @@
   }
  },
  "quota": {
-  "x-ratelimit-rapid-free-plans-hard-limit-limit": "500000",
-  "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499951",
-  "x-ratelimit-rapid-free-plans-hard-limit-reset": "955245",
-  "x-ratelimit-api-units-limit": "400",
-  "x-ratelimit-api-units-remaining": "168",
-  "x-ratelimit-api-units-reset": "955245",
   "x-ratelimit-requests-limit": "1600",
-  "x-ratelimit-requests-remaining": "1486",
-  "x-ratelimit-requests-reset": "955245",
+  "x-ratelimit-requests-remaining": "1485",
+  "x-ratelimit-requests-reset": "953452",
+  "x-ratelimit-api-units-limit": "400",
+  "x-ratelimit-api-units-remaining": "164",
+  "x-ratelimit-api-units-reset": "953452",
+  "x-ratelimit-rapid-free-plans-hard-limit-limit": "500000",
+  "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499932",
+  "x-ratelimit-rapid-free-plans-hard-limit-reset": "953452",
   "gateway": "RapidAPI",
-  "at": "2026-11-29T11:00"
+  "at": "2026-11-29T11:30"
  }
 }
