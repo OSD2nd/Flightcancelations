@@ -9,7 +9,7 @@
   "shown_time": "09:47",
   "status": "On Time",
   "first_seen": "2026-11-28T12:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T12:30",
@@ -28,7 +28,7 @@
   "shown_time": "14:57",
   "status": "On Time",
   "first_seen": "2026-11-28T12:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T12:30",
@@ -47,7 +47,7 @@
   "shown_time": "18:57",
   "status": "On Time",
   "first_seen": "2026-11-28T12:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T12:30",
@@ -66,7 +66,7 @@
   "shown_time": "22:37",
   "status": "On Time",
   "first_seen": "2026-11-28T12:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T12:30",
@@ -85,7 +85,7 @@
   "shown_time": "16:57",
   "status": "On Time",
   "first_seen": "2026-11-28T12:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T12:30",
@@ -104,7 +104,7 @@
   "shown_time": "10:15",
   "status": "On Time",
   "first_seen": "2026-11-28T14:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T14:30",
@@ -123,7 +123,7 @@
   "shown_time": "14:45",
   "status": "On Time",
   "first_seen": "2026-11-28T14:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T14:30",
@@ -142,7 +142,7 @@
   "shown_time": "00:15",
   "status": "On Time",
   "first_seen": "2026-11-27T14:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-27T14:30",
@@ -161,7 +161,7 @@
   "shown_time": "06:30",
   "status": "On Time",
   "first_seen": "2026-11-28T12:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T12:30",
@@ -180,7 +180,7 @@
   "shown_time": "10:20",
   "status": "On Time",
   "first_seen": "2026-11-28T12:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T12:30",
@@ -199,7 +199,7 @@
   "shown_time": "15:35",
   "status": "On Time",
   "first_seen": "2026-11-28T12:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T12:30",
@@ -218,7 +218,7 @@
   "shown_time": "19:35",
   "status": "On Time",
   "first_seen": "2026-11-28T12:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T12:30",
@@ -237,7 +237,7 @@
   "shown_time": "17:25",
   "status": "On Time",
   "first_seen": "2026-11-28T12:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T12:30",
@@ -256,7 +256,7 @@
   "shown_time": "05:10",
   "status": "On Time",
   "first_seen": "2026-11-27T21:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-27T21:30",
@@ -275,7 +275,7 @@
   "shown_time": "15:20",
   "status": "On Time",
   "first_seen": "2026-11-28T14:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T14:30",
@@ -294,12 +294,126 @@
   "shown_time": "10:50",
   "status": "On Time",
   "first_seen": "2026-11-28T14:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T14:30",
     "On Time",
     "10:50"
+   ]
+  ]
+ },
+ "2026-12-02|arr|Air Canada|8054": {
+  "date": "2026-12-02",
+  "direction": "arr",
+  "airline": "Air Canada",
+  "flight": "8054",
+  "via": "Vancouver",
+  "sched": "09:47",
+  "shown_time": "09:47",
+  "status": "On Time",
+  "first_seen": "2026-11-29T13:30",
+  "last_seen": "2026-11-29T13:30",
+  "changes": [
+   [
+    "2026-11-29T13:30",
+    "On Time",
+    "09:47"
+   ]
+  ]
+ },
+ "2026-12-02|arr|Air Canada|8058": {
+  "date": "2026-12-02",
+  "direction": "arr",
+  "airline": "Air Canada",
+  "flight": "8058",
+  "via": "Vancouver",
+  "sched": "14:57",
+  "shown_time": "14:57",
+  "status": "On Time",
+  "first_seen": "2026-11-29T13:30",
+  "last_seen": "2026-11-29T13:30",
+  "changes": [
+   [
+    "2026-11-29T13:30",
+    "On Time",
+    "14:57"
+   ]
+  ]
+ },
+ "2026-12-02|arr|Air Canada|8062": {
+  "date": "2026-12-02",
+  "direction": "arr",
+  "airline": "Air Canada",
+  "flight": "8062",
+  "via": "Vancouver",
+  "sched": "22:37",
+  "shown_time": "22:37",
+  "status": "On Time",
+  "first_seen": "2026-11-29T13:30",
+  "last_seen": "2026-11-29T13:30",
+  "changes": [
+   [
+    "2026-11-29T13:30",
+    "On Time",
+    "22:37"
+   ]
+  ]
+ },
+ "2026-12-02|arr|Pacific Coastal Airlines|1165": {
+  "date": "2026-12-02",
+  "direction": "arr",
+  "airline": "Pacific Coastal Airlines",
+  "flight": "1165",
+  "via": "Victoria",
+  "sched": "16:57",
+  "shown_time": "16:57",
+  "status": "On Time",
+  "first_seen": "2026-11-29T13:30",
+  "last_seen": "2026-11-29T13:30",
+  "changes": [
+   [
+    "2026-11-29T13:30",
+    "On Time",
+    "16:57"
+   ]
+  ]
+ },
+ "2026-12-02|arr|WestJet|3483": {
+  "date": "2026-12-02",
+  "direction": "arr",
+  "airline": "WestJet",
+  "flight": "3483",
+  "via": "Calgary",
+  "sched": "10:15",
+  "shown_time": "10:15",
+  "status": "On Time",
+  "first_seen": "2026-11-29T13:30",
+  "last_seen": "2026-11-29T13:30",
+  "changes": [
+   [
+    "2026-11-29T13:30",
+    "On Time",
+    "10:15"
+   ]
+  ]
+ },
+ "2026-12-02|arr|WestJet|3485": {
+  "date": "2026-12-02",
+  "direction": "arr",
+  "airline": "WestJet",
+  "flight": "3485",
+  "via": "Calgary",
+  "sched": "14:45",
+  "shown_time": "14:45",
+  "status": "On Time",
+  "first_seen": "2026-11-29T13:30",
+  "last_seen": "2026-11-29T13:30",
+  "changes": [
+   [
+    "2026-11-29T13:30",
+    "On Time",
+    "14:45"
    ]
   ]
  },
@@ -313,7 +427,7 @@
   "shown_time": "00:15",
   "status": "On Time",
   "first_seen": "2026-11-28T14:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T14:30",
@@ -332,7 +446,7 @@
   "shown_time": "06:30",
   "status": "On Time",
   "first_seen": "2026-11-29T11:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-29T11:30",
@@ -351,7 +465,7 @@
   "shown_time": "10:20",
   "status": "On Time",
   "first_seen": "2026-11-29T11:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-29T11:30",
@@ -370,7 +484,7 @@
   "shown_time": "15:35",
   "status": "On Time",
   "first_seen": "2026-11-29T11:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-29T11:30",
@@ -408,7 +522,7 @@
   "shown_time": "17:25",
   "status": "On Time",
   "first_seen": "2026-11-29T11:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-29T11:30",
@@ -427,7 +541,7 @@
   "shown_time": "05:10",
   "status": "On Time",
   "first_seen": "2026-11-28T20:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-28T20:30",
@@ -446,7 +560,7 @@
   "shown_time": "15:20",
   "status": "On Time",
   "first_seen": "2026-11-29T11:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-29T11:30",
@@ -465,12 +579,31 @@
   "shown_time": "10:50",
   "status": "On Time",
   "first_seen": "2026-11-29T11:30",
-  "last_seen": "2026-11-29T12:30",
+  "last_seen": "2026-11-29T13:30",
   "changes": [
    [
     "2026-11-29T11:30",
     "On Time",
     "10:50"
+   ]
+  ]
+ },
+ "2026-12-03|arr|WestJet|3487": {
+  "date": "2026-12-03",
+  "direction": "arr",
+  "airline": "WestJet",
+  "flight": "3487",
+  "via": "Calgary",
+  "sched": "00:15",
+  "shown_time": "00:15",
+  "status": "On Time",
+  "first_seen": "2026-11-29T13:30",
+  "last_seen": "2026-11-29T13:30",
+  "changes": [
+   [
+    "2026-11-29T13:30",
+    "On Time",
+    "00:15"
    ]
   ]
  },
