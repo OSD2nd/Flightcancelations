@@ -100,7 +100,14 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "wx_at_time": {
+   "time": "2026-11-30T23:00+00:00",
+   "ceiling_ft": 1400,
+   "vis_sm": 3.0,
+   "wx": "-RA BR",
+   "raw": "METAR CYCG 302300Z 00000KT 3SM -RA BR FEW006 BKN014 OVC025 03/02 A2957 RMK SF2SC5SC1 SLP030"
+  }
  },
  {
   "date": "2026-11-30",
