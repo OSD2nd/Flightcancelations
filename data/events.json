@@ -47,7 +47,14 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "wx_at_time": {
+   "time": "2026-11-30T18:00+00:00",
+   "ceiling_ft": 1400,
+   "vis_sm": 3.0,
+   "wx": "-RA BR",
+   "raw": "METAR CYCG 301800Z VRB02KT 3SM -RA BR FEW005 BKN014 OVC033 03/02 A2961 RMK ST2SC5SC1 SLP042"
+  }
  },
  {
   "date": "2026-11-30",
@@ -108,7 +115,14 @@
     "name": "Red Mountain, Greyline (10:25)",
     "src": "history/img/2026-11-30_YZZ_1024_greyline.jpg"
    }
-  ]
+  ],
+  "wx_at_time": {
+   "time": "2026-11-30T17:00+00:00",
+   "ceiling_ft": 1400,
+   "vis_sm": 3.0,
+   "wx": "-RA BR",
+   "raw": "METAR CYCG 301700Z 34002KT 3SM -RA BR SCT005 OVC014 02/02 A2960 RMK ST3SC8 SLP040"
+  }
  },
  {
   "date": "2026-11-29",
