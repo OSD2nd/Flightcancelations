@@ -45,3 +45,27 @@ def fetch():
                     "where": "; ".join(" to ".join(x for x in (r.get("from"), r.get("to")) if x) for r in roads),
                     "points": _points(ev.get("geography"))})
     return out
+
+
+# how long a report stays on the map after DriveBC last updated it
+FRESH_DAYS = {"ROAD_CONDITION": 2, "INCIDENT": 2, "WEATHER_CONDITION": 2}
+DEFAULT_DAYS = 7          # construction, special events and anything else
+MAX_DAYS = 30             # nothing older than this, whatever its severity
+
+
+def fresh(events, now_utc):
+    """Drop reports DriveBC hasn't touched in a while: planned roadwork from September that was
+    never closed out kept showing. Major ones (closures) stay up to MAX_DAYS."""
+    from datetime import datetime
+    out = []
+    for e in events:
+        try:
+            age = (now_utc - datetime.fromisoformat(e["updated"])).total_seconds() / 86400
+        except Exception:
+            continue                      # no usable date: leave it off
+        limit = FRESH_DAYS.get(e.get("type"), DEFAULT_DAYS)
+        if e.get("severity") == "MAJOR":
+            limit = MAX_DAYS
+        if age <= min(limit, MAX_DAYS):
+            out.append({**e, "age_hours": round(age * 24, 1)})
+    return out

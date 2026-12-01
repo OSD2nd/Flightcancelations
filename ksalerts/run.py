@@ -399,8 +399,9 @@ def main():
             from . import roads
             ev, _ = weather.cached("open511", lambda: {datetime(2000, 1, 1): roads.fetch()},
                                    fresh_hours=0.4, keep_hours=6)
-            road_events = next(iter(ev.values()))
-            print(f"road reports: {len(road_events)}")
+            raw = next(iter(ev.values()))
+            road_events = roads.fresh(raw, datetime.now(timezone.utc))
+            print(f"road reports: {len(road_events)} current of {len(raw)}")
         except Exception as e:
             print(f"[warn] road reports: {e}")
     cams = []
