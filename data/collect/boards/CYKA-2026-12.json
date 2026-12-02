@@ -445,13 +445,18 @@
   "via": "Vancouver",
   "sched": "14:57",
   "shown_time": "14:57",
-  "status": "On Time",
+  "status": "Early at 14:48",
   "first_seen": "2026-11-29T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-29T13:30",
     "On Time",
+    "14:57"
+   ],
+   [
+    "2026-12-02T13:30",
+    "Early at 14:48",
     "14:57"
    ]
   ]
@@ -466,7 +471,7 @@
   "shown_time": "22:37",
   "status": "On Time",
   "first_seen": "2026-11-29T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-29T13:30",
@@ -485,7 +490,7 @@
   "shown_time": "16:57",
   "status": "On Time",
   "first_seen": "2026-11-29T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-29T13:30",
@@ -531,13 +536,18 @@
   "via": "Calgary",
   "sched": "14:45",
   "shown_time": "14:45",
-  "status": "On Time",
+  "status": "Late at 17:00",
   "first_seen": "2026-11-29T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-29T13:30",
     "On Time",
+    "14:45"
+   ],
+   [
+    "2026-12-02T13:30",
+    "Late at 17:00",
     "14:45"
    ]
   ]
@@ -619,7 +629,7 @@
   "shown_time": "15:35",
   "status": "On Time",
   "first_seen": "2026-11-29T11:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-29T11:30",
@@ -657,7 +667,7 @@
   "shown_time": "17:25",
   "status": "On Time",
   "first_seen": "2026-11-29T11:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-29T11:30",
@@ -693,13 +703,18 @@
   "via": "Calgary",
   "sched": "15:20",
   "shown_time": "15:20",
-  "status": "On Time",
+  "status": "Delayed at 17:30",
   "first_seen": "2026-11-29T11:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-29T11:30",
     "On Time",
+    "15:20"
+   ],
+   [
+    "2026-12-02T13:30",
+    "Delayed at 17:30",
     "15:20"
    ]
   ]
@@ -738,7 +753,7 @@
   "shown_time": "09:47",
   "status": "On Time",
   "first_seen": "2026-11-30T12:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-30T12:30",
@@ -757,7 +772,7 @@
   "shown_time": "14:57",
   "status": "On Time",
   "first_seen": "2026-11-30T12:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-30T12:30",
@@ -776,7 +791,7 @@
   "shown_time": "18:57",
   "status": "On Time",
   "first_seen": "2026-11-30T12:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-30T12:30",
@@ -795,7 +810,7 @@
   "shown_time": "16:57",
   "status": "On Time",
   "first_seen": "2026-11-30T12:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-30T12:30",
@@ -814,7 +829,7 @@
   "shown_time": "10:15",
   "status": "On Time",
   "first_seen": "2026-11-30T14:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-30T14:30",
@@ -833,7 +848,7 @@
   "shown_time": "14:45",
   "status": "On Time",
   "first_seen": "2026-11-30T14:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-30T14:30",
@@ -852,7 +867,7 @@
   "shown_time": "00:15",
   "status": "On Time",
   "first_seen": "2026-11-29T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-29T13:30",
@@ -871,7 +886,7 @@
   "shown_time": "06:30",
   "status": "On Time",
   "first_seen": "2026-11-30T12:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-30T12:30",
@@ -890,7 +905,7 @@
   "shown_time": "10:20",
   "status": "On Time",
   "first_seen": "2026-11-30T12:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-30T12:30",
@@ -909,7 +924,7 @@
   "shown_time": "15:35",
   "status": "On Time",
   "first_seen": "2026-11-30T12:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-30T12:30",
@@ -928,7 +943,7 @@
   "shown_time": "17:25",
   "status": "On Time",
   "first_seen": "2026-11-30T12:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-30T12:30",
@@ -947,7 +962,7 @@
   "shown_time": "05:10",
   "status": "On Time",
   "first_seen": "2026-11-29T11:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-29T11:30",
@@ -966,7 +981,7 @@
   "shown_time": "15:20",
   "status": "On Time",
   "first_seen": "2026-11-30T14:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-30T14:30",
@@ -985,7 +1000,7 @@
   "shown_time": "10:50",
   "status": "On Time",
   "first_seen": "2026-11-30T14:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-30T14:30",
@@ -1004,7 +1019,7 @@
   "shown_time": "09:47",
   "status": "On Time",
   "first_seen": "2026-12-01T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-12-01T13:30",
@@ -1023,7 +1038,7 @@
   "shown_time": "14:57",
   "status": "On Time",
   "first_seen": "2026-12-01T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-12-01T13:30",
@@ -1042,7 +1057,7 @@
   "shown_time": "18:57",
   "status": "On Time",
   "first_seen": "2026-12-01T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-12-01T13:30",
@@ -1061,7 +1076,7 @@
   "shown_time": "16:57",
   "status": "On Time",
   "first_seen": "2026-12-01T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-12-01T13:30",
@@ -1080,7 +1095,7 @@
   "shown_time": "10:15",
   "status": "On Time",
   "first_seen": "2026-12-01T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-12-01T13:30",
@@ -1099,7 +1114,7 @@
   "shown_time": "14:45",
   "status": "On Time",
   "first_seen": "2026-12-01T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-12-01T13:30",
@@ -1118,7 +1133,7 @@
   "shown_time": "00:15",
   "status": "On Time",
   "first_seen": "2026-11-30T14:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-11-30T14:30",
@@ -1137,7 +1152,7 @@
   "shown_time": "06:30",
   "status": "On Time",
   "first_seen": "2026-12-01T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-12-01T13:30",
@@ -1156,7 +1171,7 @@
   "shown_time": "10:20",
   "status": "On Time",
   "first_seen": "2026-12-01T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-12-01T13:30",
@@ -1175,7 +1190,7 @@
   "shown_time": "15:35",
   "status": "On Time",
   "first_seen": "2026-12-01T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-12-01T13:30",
@@ -1194,7 +1209,7 @@
   "shown_time": "17:25",
   "status": "On Time",
   "first_seen": "2026-12-01T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-12-01T13:30",
@@ -1213,7 +1228,7 @@
   "shown_time": "05:10",
   "status": "On Time",
   "first_seen": "2026-12-01T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-12-01T13:30",
@@ -1232,7 +1247,7 @@
   "shown_time": "15:20",
   "status": "On Time",
   "first_seen": "2026-12-01T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-12-01T13:30",
@@ -1251,12 +1266,88 @@
   "shown_time": "10:50",
   "status": "On Time",
   "first_seen": "2026-12-01T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-12-01T13:30",
     "On Time",
     "10:50"
+   ]
+  ]
+ },
+ "2026-12-05|arr|Air Canada|8054": {
+  "date": "2026-12-05",
+  "direction": "arr",
+  "airline": "Air Canada",
+  "flight": "8054",
+  "via": "Vancouver",
+  "sched": "09:47",
+  "shown_time": "09:47",
+  "status": "On Time",
+  "first_seen": "2026-12-02T13:30",
+  "last_seen": "2026-12-02T13:30",
+  "changes": [
+   [
+    "2026-12-02T13:30",
+    "On Time",
+    "09:47"
+   ]
+  ]
+ },
+ "2026-12-05|arr|Air Canada|8058": {
+  "date": "2026-12-05",
+  "direction": "arr",
+  "airline": "Air Canada",
+  "flight": "8058",
+  "via": "Vancouver",
+  "sched": "14:57",
+  "shown_time": "14:57",
+  "status": "On Time",
+  "first_seen": "2026-12-02T13:30",
+  "last_seen": "2026-12-02T13:30",
+  "changes": [
+   [
+    "2026-12-02T13:30",
+    "On Time",
+    "14:57"
+   ]
+  ]
+ },
+ "2026-12-05|arr|Air Canada|8062": {
+  "date": "2026-12-05",
+  "direction": "arr",
+  "airline": "Air Canada",
+  "flight": "8062",
+  "via": "Vancouver",
+  "sched": "22:37",
+  "shown_time": "22:37",
+  "status": "On Time",
+  "first_seen": "2026-12-02T13:30",
+  "last_seen": "2026-12-02T13:30",
+  "changes": [
+   [
+    "2026-12-02T13:30",
+    "On Time",
+    "22:37"
+   ]
+  ]
+ },
+ "2026-12-05|arr|WestJet|3483": {
+  "date": "2026-12-05",
+  "direction": "arr",
+  "airline": "WestJet",
+  "flight": "3483",
+  "via": "Calgary",
+  "sched": "10:15",
+  "shown_time": "10:15",
+  "status": "On Time",
+  "first_seen": "2026-12-02T13:30",
+  "last_seen": "2026-12-02T13:30",
+  "changes": [
+   [
+    "2026-12-02T13:30",
+    "On Time",
+    "10:15"
    ]
   ]
  },
@@ -1270,10 +1361,124 @@
   "shown_time": "00:15",
   "status": "On Time",
   "first_seen": "2026-12-01T13:30",
-  "last_seen": "2026-12-02T12:30",
+  "last_seen": "2026-12-02T13:30",
   "changes": [
    [
     "2026-12-01T13:30",
+    "On Time",
+    "00:15"
+   ]
+  ]
+ },
+ "2026-12-05|dep|Air Canada|8053": {
+  "date": "2026-12-05",
+  "direction": "dep",
+  "airline": "Air Canada",
+  "flight": "8053",
+  "via": "Vancouver",
+  "sched": "06:30",
+  "shown_time": "06:30",
+  "status": "On Time",
+  "first_seen": "2026-12-02T13:30",
+  "last_seen": "2026-12-02T13:30",
+  "changes": [
+   [
+    "2026-12-02T13:30",
+    "On Time",
+    "06:30"
+   ]
+  ]
+ },
+ "2026-12-05|dep|Air Canada|8055": {
+  "date": "2026-12-05",
+  "direction": "dep",
+  "airline": "Air Canada",
+  "flight": "8055",
+  "via": "Vancouver",
+  "sched": "10:20",
+  "shown_time": "10:20",
+  "status": "On Time",
+  "first_seen": "2026-12-02T13:30",
+  "last_seen": "2026-12-02T13:30",
+  "changes": [
+   [
+    "2026-12-02T13:30",
+    "On Time",
+    "10:20"
+   ]
+  ]
+ },
+ "2026-12-05|dep|Air Canada|8059": {
+  "date": "2026-12-05",
+  "direction": "dep",
+  "airline": "Air Canada",
+  "flight": "8059",
+  "via": "Vancouver",
+  "sched": "15:35",
+  "shown_time": "15:35",
+  "status": "On Time",
+  "first_seen": "2026-12-02T13:30",
+  "last_seen": "2026-12-02T13:30",
+  "changes": [
+   [
+    "2026-12-02T13:30",
+    "On Time",
+    "15:35"
+   ]
+  ]
+ },
+ "2026-12-05|dep|WestJet|3482": {
+  "date": "2026-12-05",
+  "direction": "dep",
+  "airline": "WestJet",
+  "flight": "3482",
+  "via": "Calgary",
+  "sched": "05:10",
+  "shown_time": "05:10",
+  "status": "On Time",
+  "first_seen": "2026-12-02T13:30",
+  "last_seen": "2026-12-02T13:30",
+  "changes": [
+   [
+    "2026-12-02T13:30",
+    "On Time",
+    "05:10"
+   ]
+  ]
+ },
+ "2026-12-05|dep|WestJet|3488": {
+  "date": "2026-12-05",
+  "direction": "dep",
+  "airline": "WestJet",
+  "flight": "3488",
+  "via": "Calgary",
+  "sched": "10:50",
+  "shown_time": "10:50",
+  "status": "On Time",
+  "first_seen": "2026-12-02T13:30",
+  "last_seen": "2026-12-02T13:30",
+  "changes": [
+   [
+    "2026-12-02T13:30",
+    "On Time",
+    "10:50"
+   ]
+  ]
+ },
+ "2026-12-06|arr|WestJet|3487": {
+  "date": "2026-12-06",
+  "direction": "arr",
+  "airline": "WestJet",
+  "flight": "3487",
+  "via": "Calgary",
+  "sched": "00:15",
+  "shown_time": "00:15",
+  "status": "On Time",
+  "first_seen": "2026-12-02T13:30",
+  "last_seen": "2026-12-02T13:30",
+  "changes": [
+   [
+    "2026-12-02T13:30",
     "On Time",
     "00:15"
    ]
