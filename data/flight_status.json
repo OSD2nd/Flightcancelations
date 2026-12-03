@@ -1,17 +1,17 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "airports": {
   "YZZ": {
    "dep": [
     {
      "flight": "8P452",
-     "time": "10:50",
+     "time": "11:50",
      "expected": null,
-     "status": "Departed",
+     "status": "Expected",
      "diverted_to": null,
      "airline": "Pacific Coastal",
-     "hub_sched": "12:13",
-     "hub_expected": "13:48"
+     "hub_sched": "13:13",
+     "hub_expected": "13:13"
     },
     {
      "flight": "8P458",
@@ -27,13 +27,13 @@
    "arr": [
     {
      "flight": "8P451",
-     "time": "10:24",
+     "time": "11:24",
      "expected": null,
      "status": "Expected",
      "diverted_to": null,
      "airline": "Pacific Coastal",
-     "hub_sched": "09:10",
-     "hub_expected": "10:47"
+     "hub_sched": "10:10",
+     "hub_expected": "10:10"
     },
     {
      "flight": "8P457",
@@ -43,73 +43,38 @@
      "diverted_to": null,
      "airline": "Pacific Coastal",
      "hub_sched": "15:15",
-     "hub_expected": "15:10"
-    }
-   ]
-  },
-  "YCG": {
-   "dep": [
-    {
-     "flight": "AC8377",
-     "time": "12:15",
-     "expected": null,
-     "status": "Expected",
-     "diverted_to": null,
-     "airline": "Air Canada",
-     "hub_sched": "13:29",
-     "hub_expected": "13:29"
-    }
-   ],
-   "arr": [
-    {
-     "flight": "AC8376",
-     "time": "11:43",
-     "expected": null,
-     "status": "Canceled",
-     "diverted_to": null,
-     "airline": "Air Canada",
-     "hub_sched": "10:35",
-     "hub_expected": "10:35"
+     "hub_expected": "15:15"
     }
    ]
   }
  },
- "checked": "2026-12-02T16:00",
+ "checked": "2026-12-03T06:30",
  "checked_by": {
-  "YZZ": "2026-12-02T16:00",
-  "YCG": "2026-12-02T11:00"
+  "YZZ": "2026-12-03T06:30"
  },
  "seen": {
   "YZZ": {
    "dep": {
-    "8P452": "10:50",
+    "8P452": "11:50",
     "8P458": "17:05"
    },
    "arr": {
-    "8P451": "10:24",
+    "8P451": "11:24",
     "8P457": "16:32"
-   }
-  },
-  "YCG": {
-   "dep": {
-    "AC8377": "12:15"
-   },
-   "arr": {
-    "AC8376": "11:43"
    }
   }
  },
  "quota": {
   "x-ratelimit-api-units-limit": "400",
-  "x-ratelimit-api-units-remaining": "128",
-  "x-ratelimit-api-units-reset": "678039",
+  "x-ratelimit-api-units-remaining": "124",
+  "x-ratelimit-api-units-reset": "625847",
   "x-ratelimit-rapid-free-plans-hard-limit-limit": "500000",
-  "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499922",
-  "x-ratelimit-rapid-free-plans-hard-limit-reset": "678039",
+  "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499941",
+  "x-ratelimit-rapid-free-plans-hard-limit-reset": "625847",
   "x-ratelimit-requests-limit": "1600",
-  "x-ratelimit-requests-remaining": "1469",
-  "x-ratelimit-requests-reset": "678039",
+  "x-ratelimit-requests-remaining": "1466",
+  "x-ratelimit-requests-reset": "625847",
   "gateway": "RapidAPI",
-  "at": "2026-12-02T16:00"
+  "at": "2026-12-03T06:30"
  }
 }
