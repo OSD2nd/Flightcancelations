@@ -42,7 +42,17 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (11:50)",
+    "src": "history/img/2026-12-03_YZZ_1150_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (11:50)",
+    "src": "history/img/2026-12-03_YZZ_1150_greyline.jpg"
+   }
+  ]
  },
  {
   "date": "2026-12-03",
@@ -97,7 +107,14 @@
     "name": "Red Mountain, Greyline (11:25)",
     "src": "history/img/2026-12-03_YZZ_1124_greyline.jpg"
    }
-  ]
+  ],
+  "wx_at_time": {
+   "time": "2026-12-03T18:00+00:00",
+   "ceiling_ft": 8900,
+   "vis_sm": 12.0,
+   "wx": "",
+   "raw": "METAR CYCG 031800Z 13003KT 12SM FEW003 FEW007 BKN089 02/02 A2988 RMK SF1SF1AC6 SF TR LO CLD DNWND SLP135"
+  }
  },
  {
   "date": "2026-12-02",
