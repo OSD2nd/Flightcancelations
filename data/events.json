@@ -97,7 +97,17 @@
    "vis_sm": 5.0,
    "wx": "-RA BR",
    "raw": "METAR CYCG 032300Z 00000KT 5SM -RA BR SCT008 SCT018 OVC032 03/02 A2990 RMK SF3SC1SC8 SLP143"
-  }
+  },
+  "red": [
+   {
+    "name": "Red Mountain, Granite (16:30)",
+    "src": "history/img/2026-12-03_YZZ_1632_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (16:30)",
+    "src": "history/img/2026-12-03_YZZ_1632_greyline.jpg"
+   }
+  ]
  },
  {
   "date": "2026-12-03",
