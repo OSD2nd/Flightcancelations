@@ -11,7 +11,7 @@
      "diverted_to": null,
      "airline": "Pacific Coastal",
      "hub_sched": "12:59",
-     "hub_expected": "12:59"
+     "hub_expected": "13:04"
     }
    ],
    "arr": [
@@ -23,7 +23,7 @@
      "diverted_to": null,
      "airline": "Pacific Coastal",
      "hub_sched": "09:45",
-     "hub_expected": "09:45"
+     "hub_expected": "09:44"
     }
    ]
   },
@@ -54,9 +54,9 @@
    ]
   }
  },
- "checked": "2026-12-05T11:00",
+ "checked": "2026-12-05T11:30",
  "checked_by": {
-  "YZZ": "2026-12-05T09:30",
+  "YZZ": "2026-12-05T11:30",
   "YCG": "2026-12-05T11:00"
  },
  "seen": {
@@ -79,15 +79,15 @@
  },
  "quota": {
   "x-ratelimit-rapid-free-plans-hard-limit-limit": "500000",
-  "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499915",
-  "x-ratelimit-rapid-free-plans-hard-limit-reset": "436843",
+  "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499932",
+  "x-ratelimit-rapid-free-plans-hard-limit-reset": "435049",
   "x-ratelimit-api-units-limit": "400",
-  "x-ratelimit-api-units-remaining": "94",
-  "x-ratelimit-api-units-reset": "436843",
+  "x-ratelimit-api-units-remaining": "92",
+  "x-ratelimit-api-units-reset": "435049",
   "x-ratelimit-requests-limit": "1600",
-  "x-ratelimit-requests-remaining": "1453",
-  "x-ratelimit-requests-reset": "436843",
+  "x-ratelimit-requests-remaining": "1450",
+  "x-ratelimit-requests-reset": "435049",
   "gateway": "RapidAPI",
-  "at": "2026-12-05T11:00"
+  "at": "2026-12-05T11:30"
  }
 }
