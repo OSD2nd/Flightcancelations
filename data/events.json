@@ -47,7 +47,14 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "wx_at_time": {
+   "time": "2026-12-07T18:13+00:00",
+   "ceiling_ft": 3000,
+   "vis_sm": 12.0,
+   "wx": "",
+   "raw": "SPECI CYCG 071813Z 18008KT 12SM FEW006 BKN030 BKN054 BKN065 02/00 A3036 RMK SF1SC5SC2SC1 SF TR SC TR SLP301"
+  }
  },
  {
   "date": "2026-12-07",
