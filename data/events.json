@@ -54,7 +54,17 @@
    "vis_sm": 12.0,
    "wx": "",
    "raw": "SPECI CYCG 071813Z 18008KT 12SM FEW006 BKN030 BKN054 BKN065 02/00 A3036 RMK SF1SC5SC2SC1 SF TR SC TR SLP301"
-  }
+  },
+  "red": [
+   {
+    "name": "Red Mountain, Granite (11:45)",
+    "src": "history/img/2026-12-07_YCG_1143_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (11:45)",
+    "src": "history/img/2026-12-07_YCG_1143_greyline.jpg"
+   }
+  ]
  },
  {
   "date": "2026-12-07",
