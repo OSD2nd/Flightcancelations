@@ -1,5 +1,56 @@
 [
  {
+  "date": "2026-12-07",
+  "flight": "8P451",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "10:24",
+  "first_seen": "2026-12-07T09:30",
+  "predicted": 0.996,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Low cloud or fog patches under 1,000 ft",
+   "Heavy low cloud",
+   "Cloud on the ridges",
+   "Reduced visibility (under 4.8 km)",
+   "Snow falling",
+   "Rain or drizzle"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-07T16:00+00:00",
+   "ceiling_ft": 3300,
+   "vis_sm": 10.0,
+   "wx": "",
+   "raw": "METAR CYCG 071600Z 16004KT 100V170 10SM FEW006 BKN033 BKN056 01/00 A3032 RMK SF1SC5SC2 SF TR SLP289"
+  },
+  "taf_when_seen": "TAF AMD CYCG 071555Z 0715/0724 17008KT P6SM -SN FEW006 BKN040 OVC060 TEMPO 0715/0724 3SM -SHRASN BR OVC030 PROB30 0715/0724 2SM -SHRASN BR RMK NXT FCST BY 072000Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-07_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-07_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-07_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
   "date": "2026-12-05",
   "flight": "AC8376",
   "airline": "Air Canada",
