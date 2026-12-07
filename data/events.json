@@ -93,7 +93,14 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "wx_at_time": {
+   "time": "2026-12-07T23:00+00:00",
+   "ceiling_ft": 2700,
+   "vis_sm": 12.0,
+   "wx": "",
+   "raw": "METAR CYCG 072300Z 18006KT 130V190 12SM FEW010 BKN027 OVC036 02/M00 A3034 RMK CF1SC7SC1 CIG RAG SLP295"
+  }
  },
  {
   "date": "2026-12-07",
