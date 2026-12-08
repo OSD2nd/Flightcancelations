@@ -1,6 +1,154 @@
 [
  {
   "date": "2026-12-08",
+  "flight": "8P458",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "17:05",
+  "first_seen": "2026-12-08T16:00",
+  "predicted": 1.0,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Cloud base under 3,000 ft",
+   "Low cloud or fog patches under 1,000 ft",
+   "Cloud down in the valley",
+   "Reduced visibility (under 4.8 km)",
+   "Rain or drizzle",
+   "Heavy low cloud",
+   "Cloud on the ridges",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-08T22:41+00:00",
+   "ceiling_ft": 2100,
+   "vis_sm": 3.0,
+   "wx": "-RA",
+   "raw": "SPECI CYCG 082241Z VRB02KT 3SM -RA SCT007 OVC021 01/01 A2991 RMK CF3SC5 SLP146"
+  },
+  "taf_when_seen": "TAF AMD CYCG 082220Z 0822/0824 16008KT 1SM -SHRASN BR SCT004 OVC015 TEMPO 0822/0824 6SM -SHRA BR OVC025 RMK NXT FCST BY 091500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-08_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
+  "date": "2026-12-08",
+  "flight": "8P457",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "16:32",
+  "first_seen": "2026-12-08T16:00",
+  "predicted": 1.0,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Low cloud or fog patches under 1,000 ft",
+   "Cloud base under 3,000 ft",
+   "Visibility under 1.6 km",
+   "Reduced visibility (under 4.8 km)",
+   "Heavy low cloud",
+   "Cloud down in the valley",
+   "Rain or drizzle",
+   "Cloud on the ridges",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-08T22:41+00:00",
+   "ceiling_ft": 2100,
+   "vis_sm": 3.0,
+   "wx": "-RA",
+   "raw": "SPECI CYCG 082241Z VRB02KT 3SM -RA SCT007 OVC021 01/01 A2991 RMK CF3SC5 SLP146"
+  },
+  "taf_when_seen": "TAF AMD CYCG 082220Z 0822/0824 16008KT 1SM -SHRASN BR SCT004 OVC015 TEMPO 0822/0824 6SM -SHRA BR OVC025 RMK NXT FCST BY 091500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-08_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
+  "date": "2026-12-08",
+  "flight": "8P452",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "11:50",
+  "first_seen": "2026-12-08T16:00",
+  "predicted": 0.784,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Heavy low cloud",
+   "Cloud on the ridges",
+   "Rain or drizzle"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-08T22:41+00:00",
+   "ceiling_ft": 2100,
+   "vis_sm": 3.0,
+   "wx": "-RA",
+   "raw": "SPECI CYCG 082241Z VRB02KT 3SM -RA SCT007 OVC021 01/01 A2991 RMK CF3SC5 SLP146"
+  },
+  "taf_when_seen": "TAF AMD CYCG 082220Z 0822/0824 16008KT 1SM -SHRASN BR SCT004 OVC015 TEMPO 0822/0824 6SM -SHRA BR OVC025 RMK NXT FCST BY 091500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-08_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (11:50)",
+    "src": "history/img/2026-12-08_YZZ_1150_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (11:50)",
+    "src": "history/img/2026-12-08_YZZ_1150_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-08T19:00+00:00",
+   "ceiling_ft": 2000,
+   "vis_sm": 8.0,
+   "wx": "",
+   "raw": "METAR CYCG 081900Z 20010KT 8SM FEW008 FEW013 BKN020 OVC062 04/02 A3003 RMK SF1CF1SC7SC1 SF TR SC TR PRESFR SLP188"
+  }
+ },
+ {
+  "date": "2026-12-08",
   "flight": "AC8376",
   "airline": "Air Canada",
   "airport": "YCG",
