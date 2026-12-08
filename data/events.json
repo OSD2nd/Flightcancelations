@@ -49,7 +49,24 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (11:45)",
+    "src": "history/img/2026-12-08_YCG_1143_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (11:45)",
+    "src": "history/img/2026-12-08_YCG_1143_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-08T18:00+00:00",
+   "ceiling_ft": 2000,
+   "vis_sm": 8.0,
+   "wx": "",
+   "raw": "METAR CYCG 081800Z 19009KT 8SM FEW007 FEW013 BKN020 OVC062 04/02 A3009 RMK CF1CF2SC5SC1 CF TR PRESFR SLP209"
+  }
  },
  {
   "date": "2026-12-08",
@@ -112,7 +129,14 @@
     "name": "Red Mountain, Greyline (11:25)",
     "src": "history/img/2026-12-08_YZZ_1124_greyline.jpg"
    }
-  ]
+  ],
+  "wx_at_time": {
+   "time": "2026-12-08T18:00+00:00",
+   "ceiling_ft": 2000,
+   "vis_sm": 8.0,
+   "wx": "",
+   "raw": "METAR CYCG 081800Z 19009KT 8SM FEW007 FEW013 BKN020 OVC062 04/02 A3009 RMK CF1CF2SC5SC1 CF TR PRESFR SLP209"
+  }
  },
  {
   "date": "2026-12-07",
