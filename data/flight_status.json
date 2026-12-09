@@ -48,9 +48,9 @@
    ]
   }
  },
- "checked": "2026-12-09T06:30",
+ "checked": "2026-12-09T09:30",
  "checked_by": {
-  "YZZ": "2026-12-09T06:30"
+  "YZZ": "2026-12-09T09:30"
  },
  "seen": {
   "YZZ": {
@@ -65,16 +65,16 @@
   }
  },
  "quota": {
-  "x-ratelimit-requests-limit": "1600",
-  "x-ratelimit-requests-remaining": "1434",
-  "x-ratelimit-requests-reset": "107442",
-  "x-ratelimit-rapid-free-plans-hard-limit-limit": "500000",
-  "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499903",
-  "x-ratelimit-rapid-free-plans-hard-limit-reset": "107442",
   "x-ratelimit-api-units-limit": "400",
-  "x-ratelimit-api-units-remaining": "52",
-  "x-ratelimit-api-units-reset": "107442",
+  "x-ratelimit-api-units-remaining": "48",
+  "x-ratelimit-api-units-reset": "96645",
+  "x-ratelimit-requests-limit": "1600",
+  "x-ratelimit-requests-remaining": "1432",
+  "x-ratelimit-requests-reset": "96645",
+  "x-ratelimit-rapid-free-plans-hard-limit-limit": "500000",
+  "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499923",
+  "x-ratelimit-rapid-free-plans-hard-limit-reset": "96645",
   "gateway": "RapidAPI",
-  "at": "2026-12-09T06:30"
+  "at": "2026-12-09T09:30"
  }
 }
