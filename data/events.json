@@ -49,7 +49,150 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "wx_at_time": {
+   "time": "2026-12-09T18:00+00:00",
+   "ceiling_ft": 1500,
+   "vis_sm": 2.5,
+   "wx": "-SN BR",
+   "raw": "METAR CYCG 091800Z 14005KT 100V160 2 1/2SM -SN BR SCT007 BKN015 OVC028 01/01 A3035 RMK ST3SC3SC2 SLP297"
+  }
+ },
+ {
+  "date": "2026-12-09",
+  "flight": "8P452",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "10:50",
+  "first_seen": "2026-12-09T11:30",
+  "predicted": 0.999,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Low cloud or fog patches under 1,000 ft",
+   "Cloud base under 3,000 ft",
+   "Cloud base under 1,000 ft",
+   "Reduced visibility (under 4.8 km)",
+   "Rain or drizzle",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-09T18:00+00:00",
+   "ceiling_ft": 1500,
+   "vis_sm": 2.5,
+   "wx": "-SN BR",
+   "raw": "METAR CYCG 091800Z 14005KT 100V160 2 1/2SM -SN BR SCT007 BKN015 OVC028 01/01 A3035 RMK ST3SC3SC2 SLP297"
+  },
+  "taf_when_seen": "TAF AMD CYCG 091608Z 0916/0924 17005KT P6SM -RA SCT006 SCT015 OVC050 TEMPO 0916/0920 2SM -SHRASN BR BKN006 OVC015 FM092000 19005KT P6SM -RA SCT012 OVC030 TEMPO 0920/0924 3SM -RA BR BKN012 OVC030 PROB40 0920/0924 2SM -SHRASN BR RMK NXT FCST BY 092000Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-09_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-09_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-09_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (10:50)",
+    "src": "history/img/2026-12-09_YZZ_1050_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (10:50)",
+    "src": "history/img/2026-12-09_YZZ_1050_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-09T18:00+00:00",
+   "ceiling_ft": 1500,
+   "vis_sm": 2.5,
+   "wx": "-SN BR",
+   "raw": "METAR CYCG 091800Z 14005KT 100V160 2 1/2SM -SN BR SCT007 BKN015 OVC028 01/01 A3035 RMK ST3SC3SC2 SLP297"
+  }
+ },
+ {
+  "date": "2026-12-09",
+  "flight": "8P451",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "10:24",
+  "first_seen": "2026-12-09T11:30",
+  "predicted": 0.999,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Low cloud or fog patches under 1,000 ft",
+   "Cloud base under 3,000 ft",
+   "Cloud base under 1,000 ft",
+   "Reduced visibility (under 4.8 km)",
+   "Rain or drizzle",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-09T18:00+00:00",
+   "ceiling_ft": 1500,
+   "vis_sm": 2.5,
+   "wx": "-SN BR",
+   "raw": "METAR CYCG 091800Z 14005KT 100V160 2 1/2SM -SN BR SCT007 BKN015 OVC028 01/01 A3035 RMK ST3SC3SC2 SLP297"
+  },
+  "taf_when_seen": "TAF AMD CYCG 091608Z 0916/0924 17005KT P6SM -RA SCT006 SCT015 OVC050 TEMPO 0916/0920 2SM -SHRASN BR BKN006 OVC015 FM092000 19005KT P6SM -RA SCT012 OVC030 TEMPO 0920/0924 3SM -RA BR BKN012 OVC030 PROB40 0920/0924 2SM -SHRASN BR RMK NXT FCST BY 092000Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-09_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-09_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-09_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (10:25)",
+    "src": "history/img/2026-12-09_YZZ_1024_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (10:25)",
+    "src": "history/img/2026-12-09_YZZ_1024_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-09T17:27+00:00",
+   "ceiling_ft": 1500,
+   "vis_sm": 2.0,
+   "wx": "-SN -RA BR",
+   "raw": "SPECI CYCG 091727Z 12003KT 2SM -SNRA BR SCT007 BKN015 OVC025 01/01 A3035 RMK ST3SC3SC2 SLP298"
+  }
  },
  {
   "date": "2026-12-08",
