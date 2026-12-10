@@ -33,10 +33,11 @@ def fetch(lat, lon, start, end, model):
             break
         except urllib.error.HTTPError as e:
             reason = json.loads(e.read() or b"{}").get("reason", "")
-            bad = [v for v in hourly if re.search(r"\b" + re.escape(v) + r"\b", reason)]
+            words = set(re.findall(r"\w+", reason))
+            bad = [v for v in hourly if v in words]
             if e.code != 400 or not bad:
                 raise RuntimeError(f"{e.code} {reason}")
-            print(f"  {model}: archive has no {bad[0]}, skipping it")
+            print(f"  {model}: archive has no {bad[0]} ({reason[:120]}), skipping it")
             hourly.remove(bad[0])
     if h is None:
         raise RuntimeError("too many unsupported fields")
