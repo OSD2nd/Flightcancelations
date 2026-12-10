@@ -105,8 +105,7 @@ def main():
         lim, bor = ap.get("ceiling_limit_ft"), bool(ap.get("wx_fallback"))
         path = f"{MC.DIR}/{d[:7]}.json"
         recs = files.setdefault(path, MC._load(path))
-        rec = recs.setdefault(key, {"sched": v["sched"], "direction": v.get("direction"), "p": {}})
-        rec["backfilled"] = True
+        rec = recs.get(key) or {"sched": v["sched"], "direction": v.get("direction"), "p": {}}
         for src in MC.MODELS:
             pts = []
             for off in sorted(DAYS, reverse=True):
@@ -122,6 +121,8 @@ def main():
             keep = [p for p in pts if p[0] < first]
             if keep:
                 rec["p"][src] = keep + live
+                rec["backfilled"] = True
+                recs[key] = rec
                 added += 1
     os.makedirs(MC.DIR, exist_ok=True)
     for path, recs in files.items():
