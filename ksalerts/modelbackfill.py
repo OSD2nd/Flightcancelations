@@ -22,13 +22,21 @@ DAYS = [0, 1, 2, 3, 4, 5]
 def _one(lat, lon, start, end, model, fields):
     q = dict(latitude=lat, longitude=lon, timezone="GMT", hourly=",".join(fields), models=model,
              start_date=start.isoformat(), end_date=end.isoformat())
-    try:
-        with urllib.request.urlopen(URL + "?" + urllib.parse.urlencode(q), timeout=60) as r:
-            return json.load(r)["hourly"]
-    except urllib.error.HTTPError as e:
-        if e.code == 400:
-            return None
-        raise
+    import time
+    for attempt in range(4):
+        time.sleep(1.5)                                   # be gentle with the free archive
+        try:
+            with urllib.request.urlopen(URL + "?" + urllib.parse.urlencode(q), timeout=60) as r:
+                return json.load(r)["hourly"]
+        except urllib.error.HTTPError as e:
+            if e.code == 400:
+                return None
+            if e.code != 429 and e.code < 500:
+                raise
+        except (urllib.error.URLError, TimeoutError, OSError):
+            pass
+        time.sleep(30 * (attempt + 1))
+    raise RuntimeError("archive not answering")
 
 
 def fetch(lat, lon, start, end, model):
