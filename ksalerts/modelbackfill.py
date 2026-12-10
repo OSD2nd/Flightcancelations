@@ -10,7 +10,7 @@ lines only. Live points already recorded are kept; backfilled points only go bef
 
 Run on GitHub (the sandbox can't reach the archive): python -m ksalerts.modelbackfill
 """
-import glob, json, os, urllib.parse
+import glob, json, os, re, urllib.error, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta
 
 from . import clock, features as F, modelcompare as MC, weather
@@ -23,9 +23,23 @@ def fetch(lat, lon, start, end, model):
     """{day offset: {naive local hour: row}} for one model."""
     names = (weather.HOURLY + "," + weather.LEVELS).split(",")
     hourly = [n if d == 0 else f"{n}_previous_day{d}" for d in DAYS for n in names]
-    q = dict(latitude=lat, longitude=lon, timezone="GMT", hourly=",".join(hourly), models=model,
-             start_date=start.isoformat(), end_date=end.isoformat())
-    h = weather._get(URL + "?" + urllib.parse.urlencode(q))["hourly"]
+    h = None
+    for _ in range(40):
+        q = dict(latitude=lat, longitude=lon, timezone="GMT", hourly=",".join(hourly), models=model,
+                 start_date=start.isoformat(), end_date=end.isoformat())
+        try:
+            with urllib.request.urlopen(URL + "?" + urllib.parse.urlencode(q), timeout=60) as r:
+                h = json.load(r)["hourly"]
+            break
+        except urllib.error.HTTPError as e:
+            reason = json.loads(e.read() or b"{}").get("reason", "")
+            bad = [v for v in hourly if re.search(r"\b" + re.escape(v) + r"\b", reason)]
+            if e.code != 400 or not bad:
+                raise RuntimeError(f"{e.code} {reason}")
+            print(f"  {model}: archive has no {bad[0]}, skipping it")
+            hourly.remove(bad[0])
+    if h is None:
+        raise RuntimeError("too many unsupported fields")
     out = {}
     for d in DAYS:
         rows = {}
