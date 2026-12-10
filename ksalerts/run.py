@@ -274,6 +274,8 @@ def main():
     to_utc = clock.to_utc
     hub_st = cfg["hub"].get("wx_station")
 
+    cmp_inputs = {}   # airport report/forecast + EC wording per flight, for the model comparison page
+
     def score(f, code, ap_cfg, d, arriving, source):
         """Risk for one flight. `here` = time at the Kootenay airport, `there` = time at Vancouver."""
         block = timedelta(minutes=f.get("block_min", 75))
@@ -283,6 +285,7 @@ def main():
         o_av = aviation.conditions(mets.get(st), tafs.get(st), to_utc(here)) if st else None
         h_av = aviation.conditions(mets.get(hub_st), tafs.get(hub_st), to_utc(there)) if hub_st else None
         ec = eccc.signals(official.get(code), here, to_utc, today)
+        cmp_inputs[f"{d.isoformat()}|{code}|{f['flight']}"] = (o_av, ec)
         o_rows, h_rows = weather.window(wx[code], here, 1, 1), weather.window(wx["HUB"], there, 1, 1)
         feats = F.extract(o_rows, h_rows, o_av, h_av, ec, ap_cfg.get("ceiling_limit_ft"), bool(ap_cfg.get("wx_fallback")))
         ahead = (here - now).total_seconds() / 3600
@@ -396,6 +399,18 @@ def main():
         except Exception as e:
             print(f"[warn] yesterday's outcomes failed: {e}")
     tracking.publish(today, now=now)
+    # test page: every weather system's own forecast line per flight (docs/models.html)
+    if not a.demo:
+        try:
+            from . import modelcompare
+            models = modelcompare.get_models(cfg, days, quiet)
+            lines = modelcompare.score(results, models, cmp_inputs, cfg, now)
+            modelcompare.record(results, lines, now)
+            with open(tracking.PUBLIC) as fh:
+                modelcompare.publish(today, json.load(fh))
+            print(f"model comparison: {len(lines)} flights, sources {sorted({s for v in lines.values() for s in v})}")
+        except Exception as e:
+            print(f"[warn] model comparison failed: {e}")
     # BC highway cameras (DriveBC open data): the list is looked up once a day
     hw_cams = []
     if cfg.get("highway_cams") and not a.demo:

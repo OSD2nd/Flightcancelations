@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f5f8b">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<title>Weather Model Test</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1c2321;--mute:#6b746f;--line:#e3e1d9;--accent:#1f5f8b;--low:#2f7d4f;--severe:#b91c1c;
+--gem:#2563eb;--hrdps:#60a5fa;--ecmwf:#ea580c;--gfs:#16a34a;--icon:#9333ea;--official:#dc2626;--ours:#1c2321}
+@media(prefers-color-scheme:dark){:root{--bg:#141816;--card:#1d2321;--ink:#eef1ee;--mute:#98a39d;--line:#2e3633;--accent:#7cb8e4;--low:#5ec48a;--severe:#f26b6b;
+--gem:#60a5fa;--hrdps:#bfdbfe;--ecmwf:#fb923c;--gfs:#4ade80;--icon:#c084fc;--official:#f87171;--ours:#eef1ee}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:16px;max-width:820px;margin:auto}
+a{color:var(--accent)}h1{font-size:1.3rem;margin:4px 0}
+h2{font-size:1rem;margin:22px 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.sub{color:var(--mute);font-size:.85rem}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.seg button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.card.c{border-left:6px solid var(--severe)}.card.f{border-left:6px solid var(--low)}
+.badge{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px;color:#fff;background:var(--mute)}
+.badge.c{background:var(--severe)}.badge.f{background:var(--low)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px}
+.legend i.dash{background:repeating-linear-gradient(90deg,var(--ours) 0 4px,transparent 4px 7px)!important}
+svg{width:100%;height:auto;display:block;color:var(--ink)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
+th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:600;white-space:normal}
+tr.best td{font-weight:700}
+.vals{font-size:.78rem;color:var(--mute);margin-top:4px}
+.vals b{font-weight:700}
+</style></head><body>
+<div class="row"><h1>Weather model test</h1><a href="history.html">← Flight history</a></div>
+<div class="sub">An experiment. Each weather system is run through the same risk formula on its own, so you can see which one tracked each flight best. The main forecast doesn't change because of this page.</div>
+<div class="seg" id="ap"></div>
+<div class="legend" id="legend"></div>
+
+<h2>Which weather system is most reliable?</h2>
+<div id="board" class="sub">Loading…</div>
+
+<h2>Flight by flight</h2>
+<div id="list"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FLAG=60;
+const ORDER=['gem','hrdps','ecmwf','gfs','icon','official','ours'];
+const DEFAULT_NAMES={gem:'Environment Canada (GEM)',hrdps:'Environment Canada high-res (HRDPS)',ecmwf:'European (ECMWF)',gfs:'American (GFS)',
+  icon:'German (ICON)',official:'Airport report/forecast + EC wording',ours:'Our published forecast'};
+const AP={YZZ:'Trail',YCG:'Castlegar'};
+const SHORT={gem:'EC (GEM)',hrdps:'EC high-res',ecmwf:'European',gfs:'American',icon:'German',official:'Airport + EC wording',ours:'Our forecast'};
+let names=DEFAULT_NAMES, flights={}, selAp='all';
+
+const ftime=(date,hm)=>new Date(date+'T'+hm+':00Z').getTime();
+const ptime=s=>new Date(s.slice(0,16)+':00Z').getTime();
+function lastBefore(pts,date,sched,h){
+  const lim=ftime(date,sched)-h*3600e3;const xs=(pts||[]).filter(x=>ptime(x[0])<=lim);
+  return xs.length?xs[xs.length-1][1]:null;
+}
+function settle(o){
+  if(!o||/uncertain|not weather/i.test(o))return null;
+  return /cancel|divert/i.test(o)?1:0;
+}
+
+function chart(key,rec){
+  const [date]=key.split('|');const t0=ftime(date,rec.sched);
+  const W=340,H=120,L=28,R=8,T=8,B=18,days=5;
+  const x=t=>L+(W-L-R)*(1-Math.min(days,Math.max(0,(t0-t)/864e5))/days), y=v=>T+(H-T-B)*(1-v/100);
+  const grid=[0,FLAG,100].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity="${v===FLAG?.4:.15}" ${v===FLAG?'stroke-dasharray="3 3"':''}/><text x="${L-4}" y="${y(v)+3}" font-size="8" text-anchor="end" fill="currentColor" fill-opacity=".6">${v}%</text>`).join('');
+  const ticks=[5,4,3,2,1,0].map(dd=>`<text x="${x(t0-dd*864e5)}" y="${H-5}" font-size="8" text-anchor="middle" fill="currentColor" fill-opacity=".6">${dd?dd+'d':'flight'}</text>`).join('');
+  const lines=ORDER.filter(s=>rec.p[s]&&rec.p[s].length).map(s=>{
+    const pts=rec.p[s].map(q=>[x(ptime(q[0])),y(q[1])]);
+    const d=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    const dash=s==='ours'?'stroke-dasharray="4 3"':'';
+    return pts.length>1?`<polyline fill="none" stroke="var(--${s})" stroke-width="${s==='ours'?1.5:2}" ${dash} stroke-linejoin="round" points="${d}"><title>${esc(names[s]||s)}</title></polyline>`
+      :`<circle cx="${pts[0][0].toFixed(1)}" cy="${pts[0][1].toFixed(1)}" r="3" fill="var(--${s})"><title>${esc(names[s]||s)}</title></circle>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Each weather system's risk for this flight">${grid}${ticks}${lines}</svg>`;
+}
+
+function renderLegend(){
+  $('legend').innerHTML=ORDER.map(s=>`<span><i class="${s==='ours'?'dash':''}" style="background:var(--${s})"></i>${esc(names[s]||s)}</span>`).join('');
+}
+
+function renderBoard(rows){
+  const done=rows.filter(([k,r])=>settle(r.outcome)!=null);
+  if(!done.length){$('board').innerHTML='Fills in as flights happen. Tracking each weather system separately started Dec 10, 2026, so the first scores show up once those flights are done.';return}
+  const marks=[[72,'3 days before the flight'],[12,'The night before'],[2,'The morning of']];
+  const stat=(s,h)=>{let n=0,brier=0,c=0,caught=0,f=0,fa=0;
+    done.forEach(([k,r])=>{const v=lastBefore(r.p[s],k.split('|')[0],r.sched,h);if(v==null)return;const o=settle(r.outcome);
+      n++;brier+=(v/100-o)**2;if(o){c++;if(v>=FLAG)caught++}else{f++;if(v>=FLAG)fa++}});
+    return {n,brier:n?brier/n:null,c,caught,f,fa}};
+  const tables=marks.map(([h,l])=>{
+    const st=ORDER.map(s=>[s,stat(s,h)]).filter(([s,x])=>x.n);
+    if(!st.length)return '';
+    const best=Math.min(...st.map(([s,x])=>x.brier));
+    st.sort((a,b)=>a[1].brier-b[1].brier);
+    return `<div style="margin:12px 0 4px"><b>${l}</b></div><div class="wrap"><table>
+      <tr><th>System</th><th>Error</th><th>Caught</th><th>False alarms</th></tr>
+      ${st.map(([s,x])=>`<tr class="${x.brier===best?'best':''}"><td><span style="color:var(--${s})">●</span> ${esc(SHORT[s]||s)}</td>
+        <td>${x.brier.toFixed(3)}</td><td>${x.c?`${x.caught} of ${x.c}`:'—'}</td><td>${x.f?`${x.fa} of ${x.f}`:'—'}</td></tr>`).join('')}
+    </table></div>`}).join('');
+  $('board').innerHTML=`<div class="sub">Sorted best first. <b>Error score</b>: how far off each one was on average (0 = perfect, 0.25 = no better than a coin flip; lower is better). <b>Caught</b> = said ${FLAG}%+ and it was cancelled. <b>False alarm</b> = said ${FLAG}%+ and it flew. Flights cancelled for reasons other than weather are left out.</div>${tables}`;
+}
+
+function render(){
+  const rows=Object.entries(flights).filter(([k])=>selAp==='all'||k.split('|')[1]===selAp)
+    .sort((a,b)=>(b[0].split('|')[0]+b[1].sched).localeCompare(a[0].split('|')[0]+a[1].sched));
+  renderBoard(rows);
+  if(!rows.length){$('list').innerHTML='<div class="sub">No flights tracked yet. The lines start filling with the next update.</div>';return}
+  $('list').innerHTML=rows.slice(0,60).map(([k,r])=>{
+    const [date,ap,fl]=k.split('|');const o=settle(r.outcome);
+    const cls=o==null?'':o?'c':'f';
+    const badge=o==null?(r.outcome?`<span class="badge">${esc(r.outcome)}</span>`:'<span class="badge">upcoming</span>'):`<span class="badge ${cls}">${o?'CANCELLED':'FLEW'}</span>`;
+    const d=new Date(date+'T12:00:00Z').toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
+    const route=r.direction==='arr'?`Vancouver → ${AP[ap]||ap}`:`${AP[ap]||ap} → Vancouver`;
+    const latest=ORDER.filter(s=>r.p[s]&&r.p[s].length).map(s=>`<span style="color:var(--${s})">●</span> <b>${r.p[s][r.p[s].length-1][1]}%</b>`).join(' &nbsp;');
+    return `<div class="card ${cls}"><div class="row"><div><b>${esc(fl)}</b> ${esc(route)} · ${esc(d)} ${esc(r.sched)}</div>${badge}</div>
+      ${chart(k,r)}<div class="vals">Last reading: ${latest}</div></div>`}).join('');
+}
+
+function renderAp(){
+  const aps=['all',...new Set(Object.keys(flights).map(k=>k.split('|')[1]))];
+  $('ap').innerHTML=aps.map(a=>`<button type="button" data-a="${a}" class="${a===selAp?'on':''}">${a==='all'?'All airports':esc(AP[a]||a)}</button>`).join('');
+  $('ap').querySelectorAll('button').forEach(b=>b.onclick=()=>{selAp=b.dataset.a;renderAp();render()});
+}
+
+Promise.all([
+  fetch('model_compare.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),
+  fetch('predictions.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))
+]).then(([mc,preds])=>{
+  names={...DEFAULT_NAMES,...(mc.names||{}),ours:DEFAULT_NAMES.ours};
+  flights=mc.flights||{};
+  // Our published line, for reference (only for flights the test is tracking).
+  Object.entries(flights).forEach(([k,r])=>{
+    const p=preds[k];r.p=r.p||{};
+    if(p&&p.p&&p.p.length)r.p.ours=p.p.map(q=>[q[0],q[1]]);
+    if(p&&p.outcome&&!r.outcome)r.outcome=p.outcome;
+  });
+  renderLegend();renderAp();render();
+});
+</script>
+</body></html>
