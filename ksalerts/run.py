@@ -155,18 +155,12 @@ def main():
             continue
         backup = []
         def fetch_model(ap_cfg=ap_cfg, code=code):
-            try:
-                return weather.fetch_hourly(ap_cfg["lat"], ap_cfg["lon"], days[0], days[-1], False, tz)
-            except Exception as e1:
-                print(f"[warn] Open-Meteo failed for {code}: {e1}; trying MET Norway")
-                data = weather.fetch_metno(ap_cfg["lat"], ap_cfg["lon"])
-                backup.append(str(e1))
-                return data
+            # Environment Canada's GEM only (Dec 10, 2026: the European-led Open-Meteo blend and the
+            # MET Norway backup were dropped - the blend ran 30-60 points hotter and caused the spikes)
+            return weather.fetch_hourly(ap_cfg["lat"], ap_cfg["lon"], days[0], days[-1], False, tz)
         try:
-            # fresh every 2 h; if both sources fail, keep using the last good forecast for up to 7 days
-            wx[code], note = weather.cached(f"models2_{code}", fetch_model, fresh_hours=2, keep_hours=168)
-            if backup:
-                notes.append(f"{ap_cfg['name']}: forecast from the backup source (MET Norway) this time.")
+            # fresh every 2 h; if GEM can't be fetched, keep using the last good forecast for up to 7 days
+            wx[code], note = weather.cached(f"gem_{code}", fetch_model, fresh_hours=2, keep_hours=168)
             if note:
                 notes.append(f"{ap_cfg['name']}: {note}.")
         except Exception as e:
@@ -431,9 +425,9 @@ def main():
                                    "warnings": fc["warnings"],
                                    "periods": eccc.period_dates(fc["periods"], today)[:12]}
                             for code, fc in official.items()},
-               "weather_updated": (datetime.fromtimestamp(min(v for k, v in weather.FETCHED.items() if k.startswith("models2_")),
+               "weather_updated": (datetime.fromtimestamp(min(v for k, v in weather.FETCHED.items() if k.startswith("gem_")),
                                                           timezone.utc).isoformat(timespec="minutes")
-                                   if any(k.startswith("models2_") for k in weather.FETCHED) else None),
+                                   if any(k.startswith("gem_") for k in weather.FETCHED) else None),
                "notes": notes, "webcams": cams, "airport_cams": cfg.get("airport_cams", []),
                "highway_cams": hw_cams, "road_events": road_events,
                "flights": results, "history_stats": [] if a.demo else _safe_stats(cfg)}

@@ -20,6 +20,9 @@ def _get(url, tries=3):
 
 
 MODEL = None   # set from config "weather_model" (e.g. gem_seamless = Environment Canada)
+# fill fields the model lacks (GEM: visibility) from Open-Meteo's default blend? Off since Dec 10, 2026:
+# that blend is mostly the European model; visibility now comes from the airport reports/forecasts.
+FILL_MISSING = False
 
 
 def fetch_hourly(lat, lon, start, end, historical=False, tz=None):
@@ -57,7 +60,7 @@ def fetch_hourly(lat, lon, start, end, historical=False, tz=None):
                 per[0][k] = per[1][k]
             if not usable(per[1][k]) and usable(per[0][k]):
                 per[1][k] = per[0][k]
-    elif models:
+    elif models and FILL_MISSING:
         missing = [k for k in names if not usable(per[0][k])]
         if missing:
             fill = _get(base + "?" + urllib.parse.urlencode({**q, "hourly": ",".join(missing)}))["hourly"]

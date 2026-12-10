@@ -77,6 +77,11 @@ def period_dates(periods, today):
 UNTIL = [(r"dissipating (early )?in the morning|clearing in the morning", 11), (r"dissipating near noon|clearing near noon", 13),
          (r"dissipating (in the|this) afternoon|clearing (in the|this) afternoon", 17)]
 LATER = r"developing (this |in the )?(evening|overnight|after midnight|late)"
+# wording that limits fog/low cloud to part of the day: (pattern, first hour, last hour) it applies to.
+# "Fog patches in the morning" no longer counts for a 5 pm flight; "...this afternoon" not for 10:50.
+PART_OF_DAY = [(r"(early )?(in the|this) morning|until (late )?morning", 0, 12),
+               (r"(in the|this) afternoon|developing (this |in the )?afternoon", 12, 18),
+               (r"(in the|this) evening|developing (this |in the )?evening", 17, 24)]
 
 
 def _strength(sentence):
@@ -100,7 +105,13 @@ def fog_level(text, hour):
         if re.search(LATER, sentence, re.I):
             continue                      # fog arriving tonight, not during a daytime flight
         until = next((h for pat, h in UNTIL if re.search(pat, sentence, re.I)), None)
-        if until is None or hour < until:
+        if until is not None:
+            if hour < until:
+                best = max(best, _strength(sentence))
+            continue
+        # no "dissipating" wording: does the sentence limit it to the morning / afternoon / evening?
+        parts = [(lo, hi) for pat, lo, hi in PART_OF_DAY if re.search(pat, sentence, re.I)]
+        if not parts or any(lo <= hour < hi for lo, hi in parts):
             best = max(best, _strength(sentence))
     return best
 
