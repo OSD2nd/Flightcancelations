@@ -1,5 +1,58 @@
 [
  {
+  "date": "2026-12-10",
+  "flight": "8P451",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "11:24",
+  "first_seen": "2026-12-10T09:30",
+  "predicted": 0.999,
+  "predicted_reasons": [
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Low cloud or fog patches under 1,000 ft",
+   "Cloud base below this airport's limit",
+   "Cloud base under 3,000 ft",
+   "Cloud base under 1,000 ft",
+   "Heavy low cloud",
+   "Reduced visibility (under 4.8 km)",
+   "Rain or drizzle",
+   "Cloud on the ridges",
+   "Strong wind at Vancouver"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-10T16:09+00:00",
+   "ceiling_ft": 3700,
+   "vis_sm": 7.0,
+   "wx": "",
+   "raw": "SPECI CYCG 101609Z 16003KT 090V200 7SM SCT006 BKN037 03/03 A2995 RMK ST4SC3 SLP159"
+  },
+  "taf_when_seen": "TAF CYCG 101440Z 1015/1024 VRB03KT 3SM BR BKN008 OVC040 TEMPO 1015/1017 P6SM NSW SCT008 BKN040 OVC140 FM101700 16005KT 3SM -RA BR BKN010 OVC030 TEMPO 1017/1020 P6SM -RA SCT010 OVC030 FM102000 18005KT P6SM SCT020 BKN030 OVC100 TEMPO 1020/1024 5SM -SHRA BR BKN020 OVC030 RMK NXT FCST BY 102000Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-10_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-10_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-10_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
   "date": "2026-12-09",
   "flight": "8P458",
   "airline": "Pacific Coastal",
