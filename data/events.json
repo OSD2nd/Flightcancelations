@@ -93,7 +93,14 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "wx_at_time": {
+   "time": "2026-12-10T23:13+00:00",
+   "ceiling_ft": 4300,
+   "vis_sm": 4.0,
+   "wx": "BR",
+   "raw": "SPECI CYCG 102313Z 12005KT 080V210 4SM BR SCT004 BKN043 OVC064 05/05 A2959 RMK ST3SC3SC2 VIS N 10 SLP034"
+  }
  },
  {
   "date": "2026-12-10",
