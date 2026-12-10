@@ -79,6 +79,35 @@ def smooth_risk(results, state, now, cfg):
         r["level"] = F.level(v, cfg["watch_threshold"], cfg["alert_threshold"])
 
 
+def remember_longer_range(results, now, cfg, share=0.5, near_h=3, mid_h=36, far_h=96):
+    """From 36 h out until 3 h before the flight, show half the current forecast and half the average
+    of the forecasts made 36-96 h before it. Environment Canada's high-resolution model takes over about
+    2 days out and repeatedly dropped flights that the longer-range runs had right (19 of 29 night-before
+    misses, Nov 25 - Dec 10); its night-before Brier score improves 0.261 -> 0.238 with this. In the last
+    3 h the airport report rules alone. An airline cancellation always shows straight away."""
+    recs = {}
+    for r in results:
+        if r.get("no_forecast") or history.is_cancelled(r["status"]) or "divert" in str(r["status"]).lower():
+            continue
+        t0 = datetime.fromisoformat(f"{r['date']}T{r['dep_local']}")
+        ahead = (t0 - now).total_seconds() / 3600
+        if not (near_h < ahead <= mid_h):
+            continue
+        path = f"{tracking.DIR}/{r['date'][:7]}.json"
+        if path not in recs:
+            recs[path] = tracking._load(path)
+        rec = recs[path].get(f"{r['date']}|{r['airport']}|{r['flight']}") or {}
+        mem = [p[1] / 100 for p in rec.get("p", [])
+               if mid_h <= (t0 - datetime.fromisoformat(p[0])).total_seconds() / 3600 <= far_h]
+        if not mem:
+            continue
+        m = sum(mem) / len(mem)
+        v = round((1 - share) * r["forecast_risk"] + share * m, 3)
+        r["memory_risk"] = round(m, 3)
+        r["forecast_risk"] = r["risk"] = r["own_risk"] = v
+        r["level"] = F.level(v, cfg["watch_threshold"], cfg["alert_threshold"])
+
+
 def due_slot(now, times, done):
     """The alert time that is due now and not yet handled, as 'YYYY-MM-DD HH:MM', else None."""
     for t in times:
@@ -155,12 +184,12 @@ def main():
             continue
         backup = []
         def fetch_model(ap_cfg=ap_cfg, code=code):
-            # Environment Canada's GEM only (Dec 10, 2026: the European-led Open-Meteo blend and the
-            # MET Norway backup were dropped - the blend ran 30-60 points hotter and caused the spikes)
+            # Environment Canada's GEM scores the flights; Open-Meteo's blend (mostly European) rides along
+            # in the same request and is only recorded. MET Norway backup dropped (Dec 10, 2026).
             return weather.fetch_hourly(ap_cfg["lat"], ap_cfg["lon"], days[0], days[-1], False, tz)
         try:
             # fresh every 2 h; if GEM can't be fetched, keep using the last good forecast for up to 7 days
-            wx[code], note = weather.cached(f"gem_{code}", fetch_model, fresh_hours=2, keep_hours=168)
+            wx[code], note = weather.cached(f"gem2_{code}", fetch_model, fresh_hours=2, keep_hours=168)
             if note:
                 notes.append(f"{ap_cfg['name']}: {note}.")
         except Exception as e:
@@ -259,26 +288,16 @@ def main():
         ahead = (here - now).total_seconds() / 3600
         p = F.lead_shrink(F.probability(feats, weights), ahead, weights)
         why = F.reasons(feats, weights)
-        # score again with the second weather model (if we have it). Within ~36 h keep the higher
-        # risk (better safe); further out average them - two noisy far-off guesses taking turns
-        # being the "higher" one made the number bounce
-        models = None
+        # the second model (Open-Meteo's blend, mostly the European ECMWF) is scored in the background
+        # only: saved with each forecast point so we can compare it with Environment Canada's GEM over
+        # the winter. It does not change the number shown (Dec 10, 2026).
+        models, shadow = None, None
         alt_o = [r["alt"] for r in o_rows if r.get("alt")]
         if alt_o:
             alt_h = [r["alt"] for r in h_rows if r.get("alt")] or h_rows
             feats_b = F.extract(alt_o, alt_h, o_av, h_av, ec, ap_cfg.get("ceiling_limit_ft"), bool(ap_cfg.get("wx_fallback")))
-            p_b = F.lead_shrink(F.probability(feats_b, weights), ahead, weights)
-            models = {"Environment Canada model": round(p, 3), "Other model (Open-Meteo blend)": round(p_b, 3)}
-            if ahead <= 36:
-                if p_b > p:
-                    feats, p, why = feats_b, p_b, F.reasons(feats_b, weights)
-            else:
-                if p_b > p:
-                    feats, why = feats_b, F.reasons(feats_b, weights)
-                p = (p + p_b) / 2
-            if abs(models["Environment Canada model"] - models["Other model (Open-Meteo blend)"]) >= 0.25:
-                lo, hi = sorted(models.items(), key=lambda kv: kv[1])
-                why = why + [f"Models disagree: {hi[0].split(' (')[0]} {round(hi[1]*100)}%, {lo[0].split(' (')[0]} {round(lo[1]*100)}%"]
+            shadow = round(F.lead_shrink(F.probability(feats_b, weights), ahead, weights), 3)
+            models = {"Environment Canada model": round(p, 3), "European blend (not used)": shadow}
         forecast_p, forecast_why = p, why
         # no weather-model hours and no airport report/forecast: the number would just be the base rate
         no_fc = not weather.window(wx[code], here, 1, 1) and o_av is None and ec is None
@@ -307,6 +326,7 @@ def main():
             "ceiling_ft": o_av["ceiling_ft"] if o_av else None,
             "forecast_risk": round(forecast_p, 3), "forecast_reasons": forecast_why, "models": models,
             "no_forecast": no_fc and not history.is_cancelled(f["status"]) and "divert" not in str(f["status"]).lower(),
+            "shadow_risk": shadow,
             "flags": [k for k, v in feats.items() if v >= 0.4],
             "feat": {k: v for k, v in feats.items() if v},
             "signals": F.signals(feats, weights)}
@@ -350,6 +370,7 @@ def main():
                         r["reasons"] = ["Reported cancelled (the airline feed hasn't shown it)"]
                     results.append(r)
     smooth_risk(results, state, now, cfg)
+    remember_longer_range(results, now, cfg)
     link_aircraft(results)
     if cfg.get("record_history") and live.get("date") == today.isoformat():
         history.record_outcomes(results, now)
@@ -425,9 +446,9 @@ def main():
                                    "warnings": fc["warnings"],
                                    "periods": eccc.period_dates(fc["periods"], today)[:12]}
                             for code, fc in official.items()},
-               "weather_updated": (datetime.fromtimestamp(min(v for k, v in weather.FETCHED.items() if k.startswith("gem_")),
+               "weather_updated": (datetime.fromtimestamp(min(v for k, v in weather.FETCHED.items() if k.startswith("gem")),
                                                           timezone.utc).isoformat(timespec="minutes")
-                                   if any(k.startswith("gem_") for k in weather.FETCHED) else None),
+                                   if any(k.startswith("gem") for k in weather.FETCHED) else None),
                "notes": notes, "webcams": cams, "airport_cams": cfg.get("airport_cams", []),
                "highway_cams": hw_cams, "road_events": road_events,
                "flights": results, "history_stats": [] if a.demo else _safe_stats(cfg)}

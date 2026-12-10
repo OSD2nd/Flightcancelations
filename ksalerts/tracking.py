@@ -61,7 +61,9 @@ def record(results, now, mets=None, stations=None, to_utc=None):
             if (last is None or abs(pct - last[1]) >= 5
                     or now - datetime.fromisoformat(last[0]) >= timedelta(hours=3)):
                 # third item: how strongly each weather signal fired (to see later what moved it)
-                rec["p"].append([stamp, pct, {k: round(v, 2) for k, v in (r.get("feat") or {}).items()}])
+                # 4th item: the European blend's score, recorded for comparison only (not shown)
+                rec["p"].append([stamp, pct, {k: round(v, 2) for k, v in (r.get("feat") or {}).items()},
+                                 None if r.get("shadow_risk") is None else round(100 * r["shadow_risk"])])
         if r.get("schedule_source") == "live":
             rec["last_status"], rec["last_status_at"] = r["status"], stamp
             if _final(r.get("status")) and rec.get("outcome_by") != "owner":

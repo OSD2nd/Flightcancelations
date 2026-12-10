@@ -53,7 +53,7 @@ def fetch_hourly(lat, lon, start, end, historical=False, tz=None):
         return v is not None and any(x is not None for x in v)
 
     per = [series(m) for m in models] if models else [series(None)]
-    if len(per) > 1:
+    if len(per) > 1 and FILL_MISSING:
         # fill what the first model doesn't have (e.g. Environment Canada's has no visibility) from the second
         for k in names:
             if not usable(per[0][k]) and usable(per[1][k]):

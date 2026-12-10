@@ -272,6 +272,6 @@
       "url": "https://aircams.trail.ca:8081/axis-cgi/jpg/image.cgi"
     }
   ],
-  "weather_model": "gem_seamless",
-  "weather_model_note": "Environment Canada's GEM models only (HRDPS 2.5 km near-term, then RDPS/GDPS), via Open-Meteo. Dec 10, 2026: dropped Open-Meteo's default blend (mostly the European ECMWF model) and the MET Norway backup: the blend ran 30-60 points hotter than GEM and caused forecast spikes. If GEM can't be fetched, the last good forecast is kept. GEM has no visibility, so visibility comes from the airport reports/forecasts and Environment Canada's wording."
+  "weather_model": "gem_seamless,best_match",
+  "weather_model_note": "gem_seamless = Environment Canada's GEM models (HRDPS 2.5 km near-term, then RDPS/GDPS) - these score the flights. best_match = Open-Meteo's default blend, mostly the European ECMWF model: since Dec 10, 2026 it is only recorded with each forecast point (4th item) to compare accuracy over the winter, and never fills GEM's gaps. MET Norway backup removed; if GEM can't be fetched the last good forecast is kept. GEM has no visibility, so visibility comes from airport reports/forecasts."
 }
