@@ -10,7 +10,7 @@ lines only. Live points already recorded are kept; backfilled points only go bef
 
 Run on GitHub (the sandbox can't reach the archive): python -m ksalerts.modelbackfill
 """
-import glob, json, os, re, urllib.error, urllib.parse, urllib.request
+import glob, json, os, urllib.error, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta
 
 from . import clock, features as F, modelcompare as MC, weather
@@ -19,28 +19,34 @@ URL = "https://previous-runs-api.open-meteo.com/v1/forecast"
 DAYS = [0, 1, 2, 3, 4, 5]
 
 
+def _one(lat, lon, start, end, model, fields):
+    q = dict(latitude=lat, longitude=lon, timezone="GMT", hourly=",".join(fields), models=model,
+             start_date=start.isoformat(), end_date=end.isoformat())
+    try:
+        with urllib.request.urlopen(URL + "?" + urllib.parse.urlencode(q), timeout=60) as r:
+            return json.load(r)["hourly"]
+    except urllib.error.HTTPError as e:
+        if e.code == 400:
+            return None
+        raise
+
+
 def fetch(lat, lon, start, end, model):
-    """{day offset: {naive local hour: row}} for one model."""
+    """{day offset: {naive local hour: row}} for one model. One request per weather field, so a field
+    the archive doesn't keep is skipped instead of failing the lot."""
     names = (weather.HOURLY + "," + weather.LEVELS).split(",")
-    hourly = [n if d == 0 else f"{n}_previous_day{d}" for d in DAYS for n in names]
-    h = None
-    for _ in range(40):
-        q = dict(latitude=lat, longitude=lon, timezone="GMT", hourly=",".join(hourly), models=model,
-                 start_date=start.isoformat(), end_date=end.isoformat())
-        try:
-            with urllib.request.urlopen(URL + "?" + urllib.parse.urlencode(q), timeout=60) as r:
-                h = json.load(r)["hourly"]
-            break
-        except urllib.error.HTTPError as e:
-            reason = json.loads(e.read() or b"{}").get("reason", "")
-            words = set(re.findall(r"\w+", reason))
-            bad = [v for v in hourly if v in words]
-            if e.code != 400 or not bad:
-                raise RuntimeError(f"{e.code} {reason}")
-            print(f"  {model}: archive has no {bad[0]} ({reason[:120]}), skipping it")
-            hourly.remove(bad[0])
-    if h is None:
-        raise RuntimeError("too many unsupported fields")
+    h, missing = {}, []
+    for n in names:
+        got = _one(lat, lon, start, end, model, [n if d == 0 else f"{n}_previous_day{d}" for d in DAYS])
+        if got is None:                                   # try today's run alone
+            got = _one(lat, lon, start, end, model, [n])
+            missing.append(n if got is None else n + " (older runs)")
+        if got:
+            h.update(got)
+    if missing:
+        print(f"  {model}: archive lacks {', '.join(missing)}")
+    if "time" not in h:
+        return {}
     out = {}
     for d in DAYS:
         rows = {}
