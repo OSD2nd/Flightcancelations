@@ -1,6 +1,165 @@
 [
  {
   "date": "2026-12-10",
+  "flight": "8P458",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "17:05",
+  "first_seen": "2026-12-10T16:00",
+  "predicted": 0.996,
+  "predicted_reasons": [
+   "Low cloud or fog patches under 1,000 ft",
+   "Cloud base under 1,000 ft",
+   "Cloud base under 3,000 ft",
+   "Rain or drizzle"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-10T22:22+00:00",
+   "ceiling_ft": 800,
+   "vis_sm": 3.0,
+   "wx": "BR",
+   "raw": "SPECI CYCG 102222Z VRB02KT 3SM BR SCT003 BKN008 OVC040 04/04 A2962 RMK ST4SC1SC3 VIS LWR S-W SLP045"
+  },
+  "taf_when_seen": "TAF AMD CYCG 102116Z 1021/1024 VRB03KT 2SM -RA BR BKN003 OVC030 TEMPO 1021/1024 6SM -RA BR SCT003 OVC040 RMK NXT FCST BY 111500Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-10_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-10_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-10_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
+  "date": "2026-12-10",
+  "flight": "8P457",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "16:32",
+  "first_seen": "2026-12-10T16:00",
+  "predicted": 0.996,
+  "predicted_reasons": [
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Low cloud or fog patches under 1,000 ft",
+   "Cloud base under 1,000 ft",
+   "Cloud base under 3,000 ft",
+   "Reduced visibility (under 4.8 km)",
+   "Rain or drizzle"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-10T22:22+00:00",
+   "ceiling_ft": 800,
+   "vis_sm": 3.0,
+   "wx": "BR",
+   "raw": "SPECI CYCG 102222Z VRB02KT 3SM BR SCT003 BKN008 OVC040 04/04 A2962 RMK ST4SC1SC3 VIS LWR S-W SLP045"
+  },
+  "taf_when_seen": "TAF AMD CYCG 102116Z 1021/1024 VRB03KT 2SM -RA BR BKN003 OVC030 TEMPO 1021/1024 6SM -RA BR SCT003 OVC040 RMK NXT FCST BY 111500Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-10_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-10_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-10_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
+  "date": "2026-12-10",
+  "flight": "8P452",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "11:50",
+  "first_seen": "2026-12-10T16:00",
+  "predicted": 0.319,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Heavy low cloud",
+   "Cloud on the ridges"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-10T22:22+00:00",
+   "ceiling_ft": 800,
+   "vis_sm": 3.0,
+   "wx": "BR",
+   "raw": "SPECI CYCG 102222Z VRB02KT 3SM BR SCT003 BKN008 OVC040 04/04 A2962 RMK ST4SC1SC3 VIS LWR S-W SLP045"
+  },
+  "taf_when_seen": "TAF AMD CYCG 102116Z 1021/1024 VRB03KT 2SM -RA BR BKN003 OVC030 TEMPO 1021/1024 6SM -RA BR SCT003 OVC040 RMK NXT FCST BY 111500Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-10_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-10_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-10_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (11:50)",
+    "src": "history/img/2026-12-10_YZZ_1150_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (11:50)",
+    "src": "history/img/2026-12-10_YZZ_1150_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-10T18:47+00:00",
+   "ceiling_ft": 500,
+   "vis_sm": 4.0,
+   "wx": "BR",
+   "raw": "SPECI CYCG 101847Z 00000KT 4SM BR BKN005 OVC037 03/03 A2984 RMK ST5SC3 VIS HYR SE PRESFR SLP121"
+  }
+ },
+ {
+  "date": "2026-12-10",
   "flight": "AC8376",
   "airline": "Air Canada",
   "airport": "YCG",
