@@ -44,6 +44,7 @@ tr.best td{font-weight:700}
 <div id="board" class="sub">Loading…</div>
 
 <h2>Flight by flight</h2>
+<div class="sub">Flights before Dec 10 were rebuilt from each model's saved older forecasts (one reading a day, plus one about 3 hours before). They have no red airport-report line, because those weren't saved.</div>
 <div id="list"></div>
 
 <script>
@@ -90,7 +91,7 @@ function renderLegend(){
 
 function renderBoard(rows){
   const done=rows.filter(([k,r])=>settle(r.outcome)!=null);
-  if(!done.length){$('board').innerHTML='Fills in as flights happen. Tracking each weather system separately started Dec 10, 2026, so the first scores show up once those flights are done.';return}
+  if(!done.length){$('board').innerHTML='Fills in as flights happen.';return}
   const marks=[[72,'3 days before the flight'],[12,'The night before'],[2,'The morning of']];
   const stat=(s,h)=>{let n=0,brier=0,c=0,caught=0,f=0,fa=0;
     done.forEach(([k,r])=>{const v=lastBefore(r.p[s],k.split('|')[0],r.sched,h);if(v==null)return;const o=settle(r.outcome);
@@ -106,7 +107,7 @@ function renderBoard(rows){
       ${st.map(([s,x])=>`<tr class="${x.brier===best?'best':''}"><td><span style="color:var(--${s})">●</span> ${esc(SHORT[s]||s)}</td>
         <td>${x.brier.toFixed(3)}</td><td>${x.c?`${x.caught} of ${x.c}`:'—'}</td><td>${x.f?`${x.fa} of ${x.f}`:'—'}</td></tr>`).join('')}
     </table></div>`}).join('');
-  $('board').innerHTML=`<div class="sub">Sorted best first. <b>Error score</b>: how far off each one was on average (0 = perfect, 0.25 = no better than a coin flip; lower is better). <b>Caught</b> = said ${FLAG}%+ and it was cancelled. <b>False alarm</b> = said ${FLAG}%+ and it flew. Flights cancelled for reasons other than weather are left out.</div>${tables}`;
+  $('board').innerHTML=`<div class="sub">Sorted best first. <b>Error score</b>: how far off each one was on average (0 = perfect, 0.25 = no better than a coin flip; lower is better). <b>Caught</b> = said ${FLAG}%+ and it was cancelled. <b>False alarm</b> = said ${FLAG}%+ and it flew. Flights cancelled for reasons other than weather are left out. Before Dec 10 the closest reading was about 1 day out for "the night before" and about 3 hours out for "the morning of", the same for every system.</div>${tables}`;
 }
 
 function render(){
