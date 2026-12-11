@@ -100,7 +100,17 @@
    "vis_sm": 4.0,
    "wx": "BR",
    "raw": "SPECI CYCG 102313Z 12005KT 080V210 4SM BR SCT004 BKN043 OVC064 05/05 A2959 RMK ST3SC3SC2 VIS N 10 SLP034"
-  }
+  },
+  "red": [
+   {
+    "name": "Red Mountain, Granite (16:30)",
+    "src": "history/img/2026-12-10_YZZ_1632_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (16:30)",
+    "src": "history/img/2026-12-10_YZZ_1632_greyline.jpg"
+   }
+  ]
  },
  {
   "date": "2026-12-10",
