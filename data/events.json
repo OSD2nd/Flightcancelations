@@ -44,7 +44,24 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (17:05)",
+    "src": "history/img/2026-12-10_YZZ_1705_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (17:05)",
+    "src": "history/img/2026-12-10_YZZ_1705_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-11T00:05+00:00",
+   "ceiling_ft": 3800,
+   "vis_sm": 4.0,
+   "wx": "-RA BR",
+   "raw": "SPECI CYCG 110005Z 36003KT 230V020 4SM -RA BR FEW006 BKN038 OVC062 05/04 A2956 RMK ST1SC5SC2 SLP024"
+  }
  },
  {
   "date": "2026-12-10",
