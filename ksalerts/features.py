@@ -230,7 +230,12 @@ def _apply_airport(f, av, limit_ft=None, borrowed=False):
             f["smoke"] = 1
             if v is not None and v < 3:
                 f["smoke_heavy"] = 1
-        if any(p in w for p in ("RA", "DZ", "BR")): f["rain"] = 1
+        if any(p in w for p in ("RA", "DZ")): f["rain"] = 1
+        # mist (BR) only counts like rain when it's thick: full at 3 mi or less, nothing from 5 mi.
+        # Thin mist used to count fully and switched on "low cloud with rain" on dry mornings (Trail,
+        # Dec 11: Castlegar 6 mi mist + fog scraps -> 76%, both flew); Dec 3's 1.5-2 mi mist cancelled.
+        if "BR" in w:
+            f["rain"] = max(f["rain"], ramp(v, 5, 3) if v is not None else 0.5)
         if "FZ" in w: f["freezing"] = 1
         if "FG" in w and "FZ" not in w: f["fog"] = 1
         if "TS" in w: f["tstorm"] = 1
