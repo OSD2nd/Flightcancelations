@@ -1,6 +1,87 @@
 [
  {
   "date": "2026-12-14",
+  "flight": "8P458",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "17:05",
+  "first_seen": "2026-12-14T16:00",
+  "predicted": 0.989,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Heavy low cloud",
+   "Cloud on the ridges",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-14T17:14+00:00",
+   "ceiling_ft": 2100,
+   "vis_sm": 5.0,
+   "wx": "-SN BR",
+   "raw": "SPECI CYCG 141714Z CCA 00000KT 5SM -SN BR FEW005 BKN021 BKN036 OVC060 M01/M01 A3024 RMK CF2SC3SC2SC1 VIS N - NE 10 SLP266"
+  },
+  "taf_when_seen": "TAF CYCG 141940Z 1420/1424 VRB03KT 5SM -SN BR OVC025 TEMPO 1420/1424 P6SM NSW SCT025 BKN040 RMK NXT FCST BY 151500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-14_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
+  "date": "2026-12-14",
+  "flight": "8P457",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "16:32",
+  "first_seen": "2026-12-14T16:00",
+  "predicted": 0.989,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Cloud base under 3,000 ft",
+   "Heavy low cloud",
+   "Cloud on the ridges",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-14T17:14+00:00",
+   "ceiling_ft": 2100,
+   "vis_sm": 5.0,
+   "wx": "-SN BR",
+   "raw": "SPECI CYCG 141714Z CCA 00000KT 5SM -SN BR FEW005 BKN021 BKN036 OVC060 M01/M01 A3024 RMK CF2SC3SC2SC1 VIS N - NE 10 SLP266"
+  },
+  "taf_when_seen": "TAF CYCG 141940Z 1420/1424 VRB03KT 5SM -SN BR OVC025 TEMPO 1420/1424 P6SM NSW SCT025 BKN040 RMK NXT FCST BY 151500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-14_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
+  "date": "2026-12-14",
   "flight": "AC8376",
   "airline": "Air Canada",
   "airport": "YCG",
@@ -67,6 +148,61 @@
     "src": "history/img/2026-12-14_YCG_1143_greyline.jpg"
    }
   ]
+ },
+ {
+  "date": "2026-12-14",
+  "flight": "8P452",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "10:50",
+  "first_seen": "2026-12-14T16:00",
+  "predicted": 0.346,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Heavy low cloud",
+   "Cloud on the ridges"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-14T17:14+00:00",
+   "ceiling_ft": 2100,
+   "vis_sm": 5.0,
+   "wx": "-SN BR",
+   "raw": "SPECI CYCG 141714Z CCA 00000KT 5SM -SN BR FEW005 BKN021 BKN036 OVC060 M01/M01 A3024 RMK CF2SC3SC2SC1 VIS N - NE 10 SLP266"
+  },
+  "taf_when_seen": "TAF CYCG 141940Z 1420/1424 VRB03KT 5SM -SN BR OVC025 TEMPO 1420/1424 P6SM NSW SCT025 BKN040 RMK NXT FCST BY 151500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-14_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (10:50)",
+    "src": "history/img/2026-12-14_YZZ_1050_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (10:50)",
+    "src": "history/img/2026-12-14_YZZ_1050_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-14T17:14+00:00",
+   "ceiling_ft": 2100,
+   "vis_sm": 5.0,
+   "wx": "-SN BR",
+   "raw": "SPECI CYCG 141714Z CCA 00000KT 5SM -SN BR FEW005 BKN021 BKN036 OVC060 M01/M01 A3024 RMK CF2SC3SC2SC1 VIS N - NE 10 SLP266"
+  }
  },
  {
   "date": "2026-12-14",
