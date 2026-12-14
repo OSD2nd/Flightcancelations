@@ -49,7 +49,14 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "wx_at_time": {
+   "time": "2026-12-14T18:00+00:00",
+   "ceiling_ft": 3300,
+   "vis_sm": 4.0,
+   "wx": "-SN BR",
+   "raw": "METAR CYCG 141800Z 00000KT 4SM -SN BR FEW003 SCT007 BKN033 OVC045 M01/M01 A3025 RMK SN2SF1SC2SC3SC1 SF TR /S01/ SLP268"
+  }
  },
  {
   "date": "2026-12-14",
