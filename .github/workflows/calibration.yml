@@ -1,0 +1,26 @@
+name: Weekly calibration check
+on:
+  schedule:
+    - cron: "41 19 * * 1"   # Mondays, early afternoon in BC
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Replay the track record with each calibration method
+        run: python -m ksalerts.calcheck
+      - name: Save
+        run: |
+          git config user.name "flight-risk-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/calibration.json
+          git diff --staged --quiet && exit 0
+          git commit -m "Weekly calibration check"
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs origin main && git push && exit 0; sleep 10; done
+          exit 1

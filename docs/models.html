@@ -43,6 +43,9 @@ tr.best td{font-weight:700}
 <h2>Which weather system is most reliable?</h2>
 <div id="board" class="sub">Loading…</div>
 
+<h2>Calibration check (weekly)</h2>
+<div id="cal" class="sub">Loading…</div>
+
 <h2>Flight by flight</h2>
 <div class="sub">Flights before Dec 10 were rebuilt from each model's saved older forecasts (one reading a day, plus one about 3 hours before). They have no red airport-report line, because those weren't saved.</div>
 <div id="list"></div>
@@ -132,6 +135,17 @@ function renderAp(){
   $('ap').querySelectorAll('button').forEach(b=>b.onclick=()=>{selAp=b.dataset.a;renderAp();render()});
 }
 
+const CAL_NAMES={old:'Old fixed starting point (4%)',shift:'Each airport follows its last 30 days',
+  'shift+lead':'+ separate rescale per lead time','refit:0.05':'Relearn every weight (gently)','refit:0.02':'Relearn every weight (freely)'};
+fetch('calibration.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(c=>{
+  if(!c||!c.methods){$('cal').textContent='First check runs on Monday.';return}
+  const L=[['72','3 days out'],['24','night before'],['12','12 h out'],['3','morning of']];
+  const best={};L.forEach(([h])=>{best[h]=Math.min(...Object.values(c.methods).map(m=>m[h]?m[h].error:9))});
+  $('cal').innerHTML=`<div class="sub">Every day in our record re-scored with settings learned only from the 30 days before it. Error: lower is better (0.25 = coin flip). In use now: <b>${esc(CAL_NAMES[c.in_use]||c.in_use)}</b>. Checked ${esc(c.checked)} on ${c.flights} flights over ${c.days} days.</div>
+  <div class="wrap"><table><tr><th>Method</th>${L.map(([h,l])=>`<th>${l}</th>`).join('')}</tr>
+  ${Object.entries(c.methods).map(([m,r])=>`<tr class="${m===c.in_use?'best':''}"><td>${esc(CAL_NAMES[m]||m)}</td>${L.map(([h])=>r[h]?`<td style="${r[h].error===best[h]?'color:var(--low)':''}">${r[h].error.toFixed(3)} · ${Math.round(r[h].right*100)}%</td>`:'<td>—</td>').join('')}</tr>`).join('')}
+  </table></div><div class="sub">Each cell: error · share of flights called right. Green = best in that column.</div>`;
+});
 Promise.all([
   fetch('model_compare.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),
   fetch('predictions.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))

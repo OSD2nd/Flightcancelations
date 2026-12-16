@@ -477,6 +477,12 @@ def main():
         except Exception as e:
             print(f"[warn] yesterday's outcomes failed: {e}")
     tracking.publish(today, now=now)
+    try:   # weekly calibration check results, for the weather model test page
+        import shutil
+        if os.path.exists("data/calibration.json"):
+            shutil.copy("data/calibration.json", "docs/calibration.json")
+    except Exception as e:
+        print(f"[warn] calibration copy: {e}")
     # test page: every weather system's own forecast line per flight (docs/models.html)
     if not a.demo:
         try:
