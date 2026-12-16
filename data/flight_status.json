@@ -7,11 +7,11 @@
      "flight": "8P452",
      "time": "10:50",
      "expected": null,
-     "status": "Expected",
+     "status": "Departed",
      "diverted_to": null,
      "airline": "Pacific Coastal",
      "hub_sched": "12:13",
-     "hub_expected": "12:13"
+     "hub_expected": "12:15"
     },
     {
      "flight": "8P458",
@@ -33,7 +33,7 @@
      "diverted_to": null,
      "airline": "Pacific Coastal",
      "hub_sched": "09:10",
-     "hub_expected": "09:10"
+     "hub_expected": "09:09"
     },
     {
      "flight": "8P457",
@@ -43,7 +43,7 @@
      "diverted_to": null,
      "airline": "Pacific Coastal",
      "hub_sched": "15:15",
-     "hub_expected": "15:15"
+     "hub_expected": "15:11"
     }
    ]
   },
@@ -74,9 +74,9 @@
    ]
   }
  },
- "checked": "2026-12-16T11:30",
+ "checked": "2026-12-16T16:00",
  "checked_by": {
-  "YZZ": "2026-12-16T11:30",
+  "YZZ": "2026-12-16T16:00",
   "YCG": "2026-12-16T11:00"
  },
  "seen": {
@@ -100,16 +100,16 @@
   }
  },
  "quota": {
-  "x-ratelimit-api-units-limit": "400",
-  "x-ratelimit-api-units-remaining": "328",
-  "x-ratelimit-api-units-reset": "2163049",
-  "x-ratelimit-rapid-free-plans-hard-limit-limit": "500000",
-  "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499972",
-  "x-ratelimit-rapid-free-plans-hard-limit-reset": "2163049",
   "x-ratelimit-requests-limit": "1600",
-  "x-ratelimit-requests-remaining": "1565",
-  "x-ratelimit-requests-reset": "2163049",
+  "x-ratelimit-requests-remaining": "1564",
+  "x-ratelimit-requests-reset": "2146839",
+  "x-ratelimit-rapid-free-plans-hard-limit-limit": "500000",
+  "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499971",
+  "x-ratelimit-rapid-free-plans-hard-limit-reset": "2146839",
+  "x-ratelimit-api-units-limit": "400",
+  "x-ratelimit-api-units-remaining": "326",
+  "x-ratelimit-api-units-reset": "2146839",
   "gateway": "RapidAPI",
-  "at": "2026-12-16T11:30"
+  "at": "2026-12-16T16:00"
  }
 }
