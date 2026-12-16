@@ -136,6 +136,51 @@ def one_per_day(results, now, cfg, near_h=3):
             r["level"] = F.level(v, cfg["watch_threshold"], cfg["alert_threshold"])
 
 
+def local_shift(cfg, today, now, window=30, shrink=20, lead_h=24):
+    """How far each airport's everyday risk should move, learned from its own last 30 days.
+    The starting weights assume cancellations are rare (4% with no warning signs), but Trail cancelled
+    over half its flights Nov 12 - Dec 15, many on days with no sign in the forecast (Dec 16 freezing
+    fog: 4% all week). We find the shift that makes the night-before forecasts match how often that
+    airport actually cancelled, then trust it only partly (n / (n + 20) flights), so a few days can't
+    swing it. Tested day by day using only earlier days: night-before error 0.294 -> 0.237, right
+    58% -> 69%; 3 days out 0.250 -> 0.193. After a calm spell it drifts back down by itself.
+    Cancellations for reasons other than weather don't count."""
+    import math
+    try:
+        recs = tracking.collect(today, days_back=window + 2, now=now)
+    except Exception as e:
+        print(f"[warn] local everyday risk: {e}")
+        return {}
+    lo = (today - timedelta(days=window)).isoformat()
+    lg = lambda p: math.log(max(.005, min(.995, p)) / (1 - max(.005, min(.995, p))))
+    sg = lambda z: 1 / (1 + math.exp(-z))
+    by_ap = {}
+    for k, v in recs.items():
+        d, code, _ = k.split("|")
+        o = str(v.get("outcome") or "")
+        if not o or not (lo <= d < today.isoformat()) or re.search(r"uncertain|not weather", o, re.I):
+            continue
+        t0 = datetime.fromisoformat(f"{d}T{v['sched']}")
+        pts = [p for p in v.get("p", []) if (t0 - datetime.fromisoformat(p[0])).total_seconds() / 3600 >= lead_h]
+        if pts:
+            q = pts[-1]
+            raw = sg(lg(q[1] / 100) - (q[4] if len(q) > 4 and q[4] else 0.0))   # without the shift it had then
+            by_ap.setdefault(code, []).append((raw, 1 if re.match(r"cancel|divert", o, re.I) else 0))
+    out = {}
+    for code, xs in by_ap.items():
+        rate = sum(o for _, o in xs) / len(xs)
+        a, b = -6.0, 6.0
+        for _ in range(40):
+            m = (a + b) / 2
+            if sum(sg(lg(p) + m) for p, _ in xs) / len(xs) < rate:
+                a = m
+            else:
+                b = m
+        out[code] = round(m * len(xs) / (len(xs) + shrink), 3)
+        print(f"local everyday risk {code}: {len(xs)} flights, {round(100 * rate)}% cancelled -> shift {out[code]:+.2f}")
+    return out
+
+
 def due_slot(now, times, done):
     """The alert time that is due now and not yet handled, as 'YYYY-MM-DD HH:MM', else None."""
     for t in times:
@@ -202,6 +247,7 @@ def main():
 
     model = history.load_model()
     weights = model["weights"] if model else None
+    shift = {} if a.demo else local_shift(cfg, today, now)
     n_days = max(1, min(14, int(cfg.get("days_ahead", 7))))
     days = [today + timedelta(days=i) for i in range(n_days)]
 
@@ -317,7 +363,9 @@ def main():
         o_rows, h_rows = weather.window(wx[code], here, 1, 1), weather.window(wx["HUB"], there, 1, 1)
         feats = F.extract(o_rows, h_rows, o_av, h_av, ec, ap_cfg.get("ceiling_limit_ft"), bool(ap_cfg.get("wx_fallback")))
         ahead = (here - now).total_seconds() / 3600
-        p = F.lead_shrink(F.probability(feats, weights), ahead, weights)
+        base = weights or F.PRIOR
+        w_ap = {**base, "bias": base["bias"] + shift.get(code, 0.0)}   # this airport's own everyday rate
+        p = F.lead_shrink(F.probability(feats, w_ap), ahead, w_ap)
         why = F.reasons(feats, weights)
         # the second model (Open-Meteo's blend, mostly the European ECMWF) is scored in the background
         # only: saved with each forecast point so we can compare it with Environment Canada's GEM over
@@ -358,6 +406,7 @@ def main():
             "forecast_risk": round(forecast_p, 3), "forecast_reasons": forecast_why, "models": models,
             "no_forecast": no_fc and not history.is_cancelled(f["status"]) and "divert" not in str(f["status"]).lower(),
             "shadow_risk": shadow,
+            "base_shift": shift.get(code, 0.0),
             "flags": [k for k, v in feats.items() if v >= 0.4],
             "feat": {k: v for k, v in feats.items() if v},
             "signals": F.signals(feats, weights)}

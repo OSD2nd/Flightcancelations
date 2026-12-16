@@ -62,8 +62,10 @@ def record(results, now, mets=None, stations=None, to_utc=None):
                     or now - datetime.fromisoformat(last[0]) >= timedelta(hours=3)):
                 # third item: how strongly each weather signal fired (to see later what moved it)
                 # 4th item: the European blend's score, recorded for comparison only (not shown)
+                # 5th item: the airport's learned everyday-risk shift in use (so it can be taken back out)
                 rec["p"].append([stamp, pct, {k: round(v, 2) for k, v in (r.get("feat") or {}).items()},
-                                 None if r.get("shadow_risk") is None else round(100 * r["shadow_risk"])])
+                                 None if r.get("shadow_risk") is None else round(100 * r["shadow_risk"]),
+                                 r.get("base_shift", 0.0)])
         if r.get("schedule_source") == "live":
             rec["last_status"], rec["last_status_at"] = r["status"], stamp
             if _final(r.get("status")) and rec.get("outcome_by") != "owner":
@@ -144,6 +146,13 @@ def owner_outcomes():
 
 
 def publish(today, days_back=45, now=None):
+    out = collect(today, days_back, now)
+    with open(PUBLIC, "w") as f:
+        json.dump(out, f, separators=(",", ":"))
+
+
+def collect(today, days_back=45, now=None):
+    """The track record with every outcome we know (airline feed, owner, OpenSky, same-plane rule)."""
     cutoff = (today - timedelta(days=days_back)).isoformat()
     out = {}
     owner = owner_outcomes()
@@ -172,5 +181,4 @@ def publish(today, days_back=45, now=None):
                     and re.match(r"(departed|flew)", str(d.get("outcome", "")), re.I):
                 out[k] = {**v, "outcome": f"Arrived (its plane flew out on {d_fl})"}
                 break
-    with open(PUBLIC, "w") as f:
-        json.dump(out, f, separators=(",", ":"))
+    return out
