@@ -1,5 +1,124 @@
 [
  {
+  "date": "2026-12-17",
+  "flight": "8P452",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "11:50",
+  "first_seen": "2026-12-17T11:30",
+  "predicted": 0.997,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Environment Canada forecasts fog or low cloud",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Heavy low cloud",
+   "Cloud down in the valley",
+   "Cloud base under 3,000 ft",
+   "Cloud on the ridges",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-17T18:00+00:00",
+   "ceiling_ft": 3800,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 171800Z 15004KT 120V180 15SM FEW008 BKN038 OVC063 01/M00 A3029 RMK CF1SC5SC2 SLP279"
+  },
+  "taf_when_seen": "TAF CYCG 171440Z 1715/1724 18008KT P6SM FEW006 SCT020 BKN040 TEMPO 1715/1721 BKN020 FM172100 20008KT P6SM SCT012 BKN030 TEMPO 1721/1724 3SM -SHSN BR BKN012 RMK NXT FCST BY 172000Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-17_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-17_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-17_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
+  "date": "2026-12-17",
+  "flight": "8P451",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "11:24",
+  "first_seen": "2026-12-17T11:30",
+  "predicted": 0.997,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Environment Canada forecasts fog or low cloud",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Heavy low cloud",
+   "Cloud down in the valley",
+   "Cloud base under 3,000 ft",
+   "Cloud on the ridges",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-17T18:00+00:00",
+   "ceiling_ft": 3800,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 171800Z 15004KT 120V180 15SM FEW008 BKN038 OVC063 01/M00 A3029 RMK CF1SC5SC2 SLP279"
+  },
+  "taf_when_seen": "TAF CYCG 171440Z 1715/1724 18008KT P6SM FEW006 SCT020 BKN040 TEMPO 1715/1721 BKN020 FM172100 20008KT P6SM SCT012 BKN030 TEMPO 1721/1724 3SM -SHSN BR BKN012 RMK NXT FCST BY 172000Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-17_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-17_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-17_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (11:25)",
+    "src": "history/img/2026-12-17_YZZ_1124_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (11:25)",
+    "src": "history/img/2026-12-17_YZZ_1124_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-17T18:00+00:00",
+   "ceiling_ft": 3800,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 171800Z 15004KT 120V180 15SM FEW008 BKN038 OVC063 01/M00 A3029 RMK CF1SC5SC2 SLP279"
+  }
+ },
+ {
   "date": "2026-12-16",
   "flight": "AC8376",
   "airline": "Air Canada",
