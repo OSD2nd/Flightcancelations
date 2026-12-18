@@ -1,5 +1,56 @@
 [
  {
+  "date": "2026-12-18",
+  "flight": "AC8376",
+  "airline": "Air Canada",
+  "airport": "YCG",
+  "airport_name": "Castlegar (West Kootenay Regional)",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YCG",
+  "sched": "11:43",
+  "first_seen": "2026-12-18T11:00",
+  "predicted": 0.996,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Low cloud or fog patches under 1,000 ft",
+   "Heavy low cloud",
+   "Cloud base under 3,000 ft",
+   "Rain or drizzle",
+   "Gusts over 35 km/h",
+   "Cloud on the ridges"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-18T17:00+00:00",
+   "ceiling_ft": 3200,
+   "vis_sm": 12.0,
+   "wx": "-RA",
+   "raw": "METAR CYCG 181700Z 15009G20KT 12SM -RA FEW009 SCT023 BKN032 OVC053 05/02 A2986 RMK CF1SC3SC2SC3 CF TR VIS N 5 SLP129"
+  },
+  "taf_when_seen": "TAF AMD CYCG 181456Z 1815/1824 15008KT 6SM BR SCT020 OVC040 TEMPO 1815/1820 3SM -RA BR SCT008 OVC020 FM182000 19010KT P6SM SCT030 TEMPO 1820/1824 SCT020 BKN030 RMK NXT FCST BY 182000Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-18_YCG_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-18_YCG_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-18_YCG_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
   "date": "2026-12-17",
   "flight": "8P458",
   "airline": "Pacific Coastal",
