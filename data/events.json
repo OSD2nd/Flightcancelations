@@ -68,6 +68,134 @@
   ]
  },
  {
+  "date": "2026-12-18",
+  "flight": "8P452",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "10:50",
+  "first_seen": "2026-12-18T16:00",
+  "predicted": 0.925,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Heavy low cloud",
+   "Cloud down in the valley",
+   "Cloud on the ridges"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-18T22:00+00:00",
+   "ceiling_ft": null,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 182200Z 18010KT 15SM FEW025 FEW033 SCT220 05/01 A2986 RMK CF1SC1CI3 CF TR SLP129"
+  },
+  "taf_when_seen": "TAF CYCG 181942Z 1820/1824 13006KT P6SM SCT030 BKN120 TEMPO 1820/1824 SCT020 BKN030 RMK NXT FCST BY 191500Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-18_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-18_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-18_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (10:50)",
+    "src": "history/img/2026-12-18_YZZ_1050_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (10:50)",
+    "src": "history/img/2026-12-18_YZZ_1050_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-18T18:00+00:00",
+   "ceiling_ft": 3400,
+   "vis_sm": 12.0,
+   "wx": "-RA",
+   "raw": "METAR CYCG 181800Z 26003KT 130V290 12SM -RA FEW004 SCT023 BKN034 BKN047 03/02 A2990 RMK CF1SC3SC3SC1 CF TR SLP142"
+  }
+ },
+ {
+  "date": "2026-12-18",
+  "flight": "8P451",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "10:24",
+  "first_seen": "2026-12-18T16:00",
+  "predicted": 0.925,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Heavy low cloud",
+   "Cloud down in the valley",
+   "Cloud on the ridges"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-18T22:00+00:00",
+   "ceiling_ft": null,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 182200Z 18010KT 15SM FEW025 FEW033 SCT220 05/01 A2986 RMK CF1SC1CI3 CF TR SLP129"
+  },
+  "taf_when_seen": "TAF CYCG 181942Z 1820/1824 13006KT P6SM SCT030 BKN120 TEMPO 1820/1824 SCT020 BKN030 RMK NXT FCST BY 191500Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-18_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-18_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-18_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (10:25)",
+    "src": "history/img/2026-12-18_YZZ_1024_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (10:25)",
+    "src": "history/img/2026-12-18_YZZ_1024_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-18T17:00+00:00",
+   "ceiling_ft": 3200,
+   "vis_sm": 12.0,
+   "wx": "-RA",
+   "raw": "METAR CYCG 181700Z 15009G20KT 12SM -RA FEW009 SCT023 BKN032 OVC053 05/02 A2986 RMK CF1SC3SC2SC3 CF TR VIS N 5 SLP129"
+  }
+ },
+ {
   "date": "2026-12-17",
   "flight": "8P458",
   "airline": "Pacific Coastal",
