@@ -48,7 +48,14 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "wx_at_time": {
+   "time": "2026-12-18T18:00+00:00",
+   "ceiling_ft": 3400,
+   "vis_sm": 12.0,
+   "wx": "-RA",
+   "raw": "METAR CYCG 181800Z 26003KT 130V290 12SM -RA FEW004 SCT023 BKN034 BKN047 03/02 A2990 RMK CF1SC3SC3SC1 CF TR SLP142"
+  }
  },
  {
   "date": "2026-12-17",
