@@ -101,7 +101,17 @@
    "vis_sm": 4.0,
    "wx": "VCSH",
    "raw": "SPECI CYCG 172314Z 16008KT 4SM VCSH SCT007 BKN039 OVC069 01/00 A3023 RMK CF4SC2AC2 SLP260"
-  }
+  },
+  "red": [
+   {
+    "name": "Red Mountain, Granite (16:30)",
+    "src": "history/img/2026-12-17_YZZ_1632_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (16:30)",
+    "src": "history/img/2026-12-17_YZZ_1632_greyline.jpg"
+   }
+  ]
  },
  {
   "date": "2026-12-17",
