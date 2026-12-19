@@ -1,6 +1,74 @@
 [
  {
   "date": "2026-12-19",
+  "flight": "8P456",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "16:35",
+  "first_seen": "2026-12-19T16:00",
+  "predicted": 0.25,
+  "predicted_reasons": [],
+  "wx_when_seen": {
+   "time": "2026-12-19T22:00+00:00",
+   "ceiling_ft": null,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 192200Z 18006KT 15SM FEW052 SCT150 04/M00 A2980 RMK SC2AC1 HZ SLP106"
+  },
+  "taf_when_seen": "TAF CYCG 191945Z 1920/1924 VRB03KT P6SM FEW015 BKN120 RMK NXT FCST BY 201500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-19_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
+  "date": "2026-12-19",
+  "flight": "8P455",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "16:02",
+  "first_seen": "2026-12-19T16:00",
+  "predicted": 0.25,
+  "predicted_reasons": [],
+  "wx_when_seen": {
+   "time": "2026-12-19T22:00+00:00",
+   "ceiling_ft": null,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 192200Z 18006KT 15SM FEW052 SCT150 04/M00 A2980 RMK SC2AC1 HZ SLP106"
+  },
+  "taf_when_seen": "TAF CYCG 191945Z 1920/1924 VRB03KT P6SM FEW015 BKN120 RMK NXT FCST BY 201500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-19_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
+  "date": "2026-12-19",
   "flight": "8P452",
   "airline": "Pacific Coastal",
   "airport": "YZZ",
