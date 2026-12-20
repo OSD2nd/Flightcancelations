@@ -1,6 +1,140 @@
 [
  {
   "date": "2026-12-20",
+  "flight": "8P458",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "17:05",
+  "first_seen": "2026-12-20T16:01",
+  "predicted": 0.935,
+  "predicted_reasons": [
+   "Environment Canada weather warning in effect",
+   "Rain or drizzle",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-20T21:00+00:00",
+   "ceiling_ft": 8200,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 202100Z 02005KT 330V060 15SM FEW024 OVC082 M01/M06 A2962 RMK SF1AS7 SLP053"
+  },
+  "taf_when_seen": "TAF CYCG 201946Z 2020/2024 34005KT P6SM FEW012 BKN120 FM202100 36008KT P6SM SCT030 BKN050 TEMPO 2021/2024 P6SM -SN SCT020 BKN030 PROB40 2022/2024 2SM -SN BKN020 RMK NXT FCST BY 211500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-20_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
+  "date": "2026-12-20",
+  "flight": "8P457",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "16:32",
+  "first_seen": "2026-12-20T16:01",
+  "predicted": 0.935,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Environment Canada weather warning in effect",
+   "Cloud base under 3,000 ft",
+   "Reduced visibility (under 4.8 km)",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-20T21:00+00:00",
+   "ceiling_ft": 8200,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 202100Z 02005KT 330V060 15SM FEW024 OVC082 M01/M06 A2962 RMK SF1AS7 SLP053"
+  },
+  "taf_when_seen": "TAF CYCG 201946Z 2020/2024 34005KT P6SM FEW012 BKN120 FM202100 36008KT P6SM SCT030 BKN050 TEMPO 2021/2024 P6SM -SN SCT020 BKN030 PROB40 2022/2024 2SM -SN BKN020 RMK NXT FCST BY 211500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-20_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
+  "date": "2026-12-20",
+  "flight": "8P452",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "10:50",
+  "first_seen": "2026-12-20T16:01",
+  "predicted": 0.752,
+  "predicted_reasons": [
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Cloud down in the valley",
+   "Environment Canada weather warning in effect",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-20T21:00+00:00",
+   "ceiling_ft": 8200,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 202100Z 02005KT 330V060 15SM FEW024 OVC082 M01/M06 A2962 RMK SF1AS7 SLP053"
+  },
+  "taf_when_seen": "TAF CYCG 201946Z 2020/2024 34005KT P6SM FEW012 BKN120 FM202100 36008KT P6SM SCT030 BKN050 TEMPO 2021/2024 P6SM -SN SCT020 BKN030 PROB40 2022/2024 2SM -SN BKN020 RMK NXT FCST BY 211500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-20_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (10:50)",
+    "src": "history/img/2026-12-20_YZZ_1050_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (10:50)",
+    "src": "history/img/2026-12-20_YZZ_1050_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-20T18:00+00:00",
+   "ceiling_ft": 12000,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 201800Z 35007KT 15SM FEW015 FEW026 OVC120 M02/M05 A2976 RMK SF1SC1AS8 SLP101"
+  }
+ },
+ {
+  "date": "2026-12-20",
   "flight": "8P451",
   "airline": "Pacific Coastal",
   "airport": "YZZ",
