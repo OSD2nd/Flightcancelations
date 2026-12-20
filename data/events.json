@@ -38,7 +38,17 @@
    "vis_sm": 15.0,
    "wx": "",
    "raw": "METAR CYCG 192300Z 19007KT 15SM FEW056 FEW150 SCT220 03/00 A2981 RMK CU1AC1CI2 AC TR HZ SLP111"
-  }
+  },
+  "red": [
+   {
+    "name": "Red Mountain, Granite (16:35)",
+    "src": "history/img/2026-12-19_YZZ_1635_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (16:35)",
+    "src": "history/img/2026-12-19_YZZ_1635_greyline.jpg"
+   }
+  ]
  },
  {
   "date": "2026-12-19",
