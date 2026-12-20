@@ -75,7 +75,14 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "wx_at_time": {
+   "time": "2026-12-20T23:16+00:00",
+   "ceiling_ft": 2000,
+   "vis_sm": 3.0,
+   "wx": "-SN",
+   "raw": "SPECI CYCG 202316Z 34003KT 300V080 3SM -SN OVC020 M01/M05 A2951 RMK SN6SC2 PRESFR SLP015"
+  }
  },
  {
   "date": "2026-12-20",
