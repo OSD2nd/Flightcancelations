@@ -82,7 +82,17 @@
    "vis_sm": 3.0,
    "wx": "-SN",
    "raw": "SPECI CYCG 202316Z 34003KT 300V080 3SM -SN OVC020 M01/M05 A2951 RMK SN6SC2 PRESFR SLP015"
-  }
+  },
+  "red": [
+   {
+    "name": "Red Mountain, Granite (16:30)",
+    "src": "history/img/2026-12-20_YZZ_1632_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (16:30)",
+    "src": "history/img/2026-12-20_YZZ_1632_greyline.jpg"
+   }
+  ]
  },
  {
   "date": "2026-12-20",
