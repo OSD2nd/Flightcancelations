@@ -14,6 +14,7 @@ button:disabled{opacity:.35}</style></head><body>
 <div class="card"><div class="small" id="label">NEXT STOP</div><div id="time"></div><div id="name"></div><div id="count"></div><div id="eta"></div><div id="then"></div></div>
 <div class="btns"><button id="on" style="background:#1f7a43;padding:22px 8px"></button><button id="off" style="background:#8a3a3a;padding:22px 8px"></button></div>
 <div class="btns" style="margin-top:8px"><button id="full" style="background:#8a6d1f">FULL BUS</button><button id="alloff" style="background:#8a3a3a">EVERYONE OFF</button></div>
+<div class="btns" style="margin-top:8px"><button id="left" style="background:#5b3f8c"></button></div>
 <div class="small" id="riders" style="margin:6px 0"></div>
 <div class="btns" style="margin-bottom:8px"><button id="undo">UNDO</button><button id="csv">SAVE RIDER COUNT</button></div>
 <div class="btns"><button id="prev">&#9664; PREV STOP</button><button id="next">NEXT STOP &#9654;</button></div>
@@ -67,9 +68,11 @@ function counts(){const s=cur(),day=new Date().toDateString(),today=taps.filter(
     here=today.filter(x=>x.stop===s.k&&x.sched===s.t),sum=(a,d)=>a.filter(x=>x.dir===d).reduce((n,x)=>n+(x.n||1),0);
   $('on').textContent='+ ON ('+sum(here,'on')+')';$('off').textContent='+ OFF ('+sum(here,'off')+')';
   const b=aboard();$('riders').textContent=(b>=CAP?'BUS FULL · ':'')+b+' of '+CAP+' on board · today '+sum(today,'on')+' on, '+sum(today,'off')+' off';
-  $('on').disabled=$('full').disabled=b>=CAP;$('alloff').disabled=!b}
+  $('on').disabled=$('full').disabled=b>=CAP;$('alloff').disabled=!b;
+  $('left').textContent='+ LEFT BEHIND ('+sum(here,'left_behind')+')';$('left').disabled=b<CAP;
+  $('riders').textContent+=' · left behind '+sum(today,'left_behind')}
 const CAP=44;
-function aboard(){const day=new Date().toDateString();return taps.filter(x=>x.day===day).reduce((b,x)=>Math.max(0,b+(x.dir==='on'?1:-1)*(x.n||1)),0)}
+function aboard(){const day=new Date().toDateString();return taps.filter(x=>x.day===day).reduce((b,x)=>Math.max(0,b+(x.dir==='on'?1:x.dir==='off'?-1:0)*(x.n||1)),0)}
 const store=()=>{try{localStorage.setItem('riders',JSON.stringify(taps))}catch(e){}counts()};
 function tap(dir,n=1){if(dir==='on')n=Math.min(n,CAP-aboard());if(n<1)return;const s=cur(),d=new Date();taps.push({day:d.toDateString(),date:d.toLocaleDateString('en-CA'),time:d.toTimeString().slice(0,8),sched:s.t,stop:s.k,name:S[s.k][1],dir,n});store()}
 async function file(name,data){const d=window.claude?await window.claude.use('downloads'):null;
@@ -169,7 +172,7 @@ $('save').onclick=async()=>{if(!track.length)return info('Nothing recorded yet.'
   catch(e){info('Could not save the file. Your recording is still here.')}};
 info();setInterval(info,5000);
 $('on').onclick=()=>tap('on');$('off').onclick=()=>tap('off');
-$('full').onclick=()=>tap('on',CAP);$('alloff').onclick=()=>tap('off',aboard());
+$('left').onclick=()=>tap('left_behind');$('full').onclick=()=>tap('on',CAP);$('alloff').onclick=()=>tap('off',aboard());
 $('undo').onclick=()=>{taps.pop();store()};
 $('csv').onclick=()=>{if(!taps.length)return;file('riders.csv','date,time,scheduled,stop,on_off,riders\n'+taps.map(x=>[x.date,x.time,x.sched,'"'+x.name+'"',x.dir,x.n||1].join(',')).join('\n')).catch(()=>{$('riders').textContent='Could not save the file. Your counts are still here.'})};
 tick();setInterval(tick,1000);gps();streets();
