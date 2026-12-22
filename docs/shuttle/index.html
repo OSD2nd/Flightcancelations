@@ -10,7 +10,7 @@
 li{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid #333;font-size:16px;cursor:pointer}ul{list-style:none;padding:0}
 li b{width:52px}li.on{background:#3a2a10}li.past{color:#777}.small{font-size:13px;color:#999}
 button:disabled{opacity:.35}
-body.rider .drv,body.driver .rdr{display:none}
+body.rider .drv,body.rider #map,body.driver .rdr{display:none}
 .big{font-size:44px;font-weight:800;margin:4px 0}#rstatus{font-size:22px;font-weight:700;color:#ffd166}#rlast,#rin{font-size:17px;color:#ccc;margin-top:6px}
 select,input,form button,.plain{width:100%;font-size:18px;padding:14px;border-radius:12px;border:0;margin:6px 0;background:#333;color:#fff}</style></head><body>
 <div class="top"><span id="day"></span><span id="clock"></span></div>
@@ -253,6 +253,6 @@ $('login').onsubmit=e=>{e.preventDefault();const name=$('dname').value.trim(),co
   localStorage.setItem('driver',JSON.stringify({name,code}));location.reload()};
 if(driver){const b=document.createElement('button');b.textContent='Log out';$('who').append(document.createTextNode(''),b);
   b.onclick=()=>{localStorage.removeItem('driver');location.reload()}}
-connect();tick();setInterval(tick,1000);if(driver)gps();streets();
+connect();tick();setInterval(tick,1000);if(driver){gps();streets()}
 const awake=()=>driver&&navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{});awake();document.addEventListener('visibilitychange',()=>{awake();tick()});
 </script></body></html>
