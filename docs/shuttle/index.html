@@ -28,6 +28,8 @@ select,input,form button,.plain{width:100%;font-size:18px;padding:14px;border-ra
 <div class="btns" style="margin-top:8px"><button id="left" style="background:#5b3f8c"></button></div>
 <div class="small" id="riders" style="margin:6px 0"></div>
 <div class="btns" style="margin-bottom:8px"><button id="undo">UNDO</button><button id="csv">SAVE RIDER COUNT</button></div>
+<div class="btns" style="margin-bottom:8px"><button id="totals">DAY TOTAL</button></div>
+<div id="sum" hidden style="background:#222;border-radius:12px;padding:12px;margin-bottom:8px;white-space:pre-line;font-size:17px"></div>
 <div class="btns"><button id="prev">&#9664; PREV STOP</button><button id="next">NEXT STOP &#9654;</button></div>
 <div class="btns" style="margin-top:8px"><button id="pause">&#10074;&#10074; PAUSE</button><button id="ontime">Back on time</button></div>
 <div class="small">Late? Tap the stop you are at in the list below.</div>
@@ -139,6 +141,13 @@ function counts(){const s=cur(),day=new Date().toDateString(),today=taps.filter(
 const CAP=44;
 function aboard(){const day=new Date().toDateString();return taps.filter(x=>x.day===day).reduce((b,x)=>Math.max(0,b+(x.dir==='on'?1:x.dir==='off'?-1:0)*(x.n||1)),0)}
 const store=()=>{try{localStorage.setItem('riders',JSON.stringify(taps))}catch(e){}counts()};
+function summary(){const add=(a,d)=>a.filter(x=>x.dir===d).reduce((n,x)=>n+(x.n||1),0);
+  const today=new Date().toDateString(), mine=taps.filter(x=>x.day===today), hours={};
+  mine.filter(x=>x.dir==='on').forEach(x=>{const h=x.time.slice(0,2)+':00';hours[h]=(hours[h]||0)+(x.n||1)});
+  const past=[...new Set(taps.map(x=>x.day))].filter(d=>d!==today).slice(-7).reverse();
+  return 'TODAY: '+add(mine,'on')+' riders\nLeft behind: '+add(mine,'left_behind')
+    +Object.keys(hours).sort().map(h=>'\n'+h+'  '+hours[h]+' on').join('')
+    +(past.length?'\n\nEarlier days'+past.map(d=>'\n'+d.slice(0,10)+'  '+add(taps.filter(x=>x.day===d),'on')+' riders').join(''):'')}
 function tap(dir,n=1){if(dir==='on')n=Math.min(n,CAP-aboard());if(n<1)return;const s=cur(),d=new Date();taps.push({day:d.toDateString(),date:d.toLocaleDateString('en-CA'),time:d.toTimeString().slice(0,8),sched:s.t,stop:s.k,name:S[s.k][1],dir,n,driver:driver&&driver.name});store()}
 async function file(name,data){const d=window.claude?await window.claude.use('downloads'):null;
   if(d)return d.save({filename:name,data});
@@ -170,7 +179,7 @@ function render(n){
   $('count').textContent=done?'':left>0?'in '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):(s.arr?'DUE NOW':'GO NOW');
   const nx=stops[idx+1];$('then').textContent=!done&&nx?'Then '+nx.t+' · '+S[nx.k][0]+' '+S[nx.k][1]:'';
   if(paused){$('label').textContent='PAUSED AT';$('count').textContent=''}
-  counts();
+  counts();if(!$('sum').hidden)$('sum').textContent=summary();
   const sig=idx+'|'+dayKey;
   if(render.last!==sig){render.last=sig;list(s);draw(s)}
 }
@@ -244,6 +253,7 @@ $('save').onclick=async()=>{if(!track.length)return info('Nothing recorded yet.'
 if(driver){info();setInterval(info,5000)}
 $('on').onclick=()=>tap('on');$('off').onclick=()=>tap('off');
 $('left').onclick=()=>tap('left_behind');$('full').onclick=()=>tap('on',CAP);$('alloff').onclick=()=>tap('off',aboard());
+$('totals').onclick=()=>{$('sum').hidden=!$('sum').hidden;$('sum').textContent=summary()};
 $('undo').onclick=()=>{taps.pop();store()};
 $('csv').onclick=()=>{if(!taps.length)return;file('riders.csv','date,time,scheduled,stop,on_off,riders,driver\n'+taps.map(x=>[x.date,x.time,x.sched,'"'+x.name+'"',x.dir,x.n||1,'"'+String(x.driver||'').replace(/"/g,'')+'"'].join(',')).join('\n')).catch(()=>{$('riders').textContent='Could not save the file. Your counts are still here.'})};
 build(new Date());
