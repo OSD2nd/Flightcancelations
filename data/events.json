@@ -1,5 +1,89 @@
 [
  {
+  "date": "2026-12-22",
+  "flight": "8P456",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "16:40",
+  "first_seen": "2026-12-22T16:00",
+  "predicted": 0.266,
+  "predicted_reasons": [],
+  "wx_when_seen": {
+   "time": "2026-12-22T22:00+00:00",
+   "ceiling_ft": null,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 222200Z 04004KT 020V090 15SM SCT045 SCT100 M02/M09 A3014 RMK SC3AC1 AC TR SLP232"
+  },
+  "taf_when_seen": "TAF CYCG 221947Z 2220/2224 35005KT P6SM FEW040 SCT100 RMK NXT FCST BY 231500Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-22_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-22_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-22_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
+  "date": "2026-12-22",
+  "flight": "8P455",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "16:14",
+  "first_seen": "2026-12-22T16:00",
+  "predicted": 0.265,
+  "predicted_reasons": [],
+  "wx_when_seen": {
+   "time": "2026-12-22T22:00+00:00",
+   "ceiling_ft": null,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 222200Z 04004KT 020V090 15SM SCT045 SCT100 M02/M09 A3014 RMK SC3AC1 AC TR SLP232"
+  },
+  "taf_when_seen": "TAF CYCG 221947Z 2220/2224 35005KT P6SM FEW040 SCT100 RMK NXT FCST BY 231500Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-22_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-22_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-22_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
   "date": "2026-12-21",
   "flight": "AC8376",
   "airline": "Air Canada",
