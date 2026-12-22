@@ -140,7 +140,7 @@ function draw(s){
 function gpsOff(){$('gps').textContent='Live GPS dot is not available here. The map follows the schedule.'}
 function gps(){
   if(!navigator.geolocation)return gpsOff();
-  navigator.geolocation.watchPosition(g=>{if(g.coords.accuracy>100)return;me=[g.coords.latitude,g.coords.longitude];fix=Date.now();log(g.coords.accuracy);$('gps').textContent='GPS on: moves to the next stop after you pull away.';render.last=null;tick()},gpsOff,{enableHighAccuracy:true});
+  navigator.geolocation.watchPosition(g=>{if(g.coords.accuracy>100){$('gps').textContent='GPS too rough: within '+Math.round(g.coords.accuracy)+' m. Turn on precise location.';return}me=[g.coords.latitude,g.coords.longitude];fix=Date.now();log(g.coords.accuracy);$('gps').textContent='GPS on: moves to the next stop after you pull away.';render.last=null;tick()},e=>{$('gps').textContent=e.code===1?'Location is blocked. Allow it for this site, then reload.':e.code===2?'Phone cannot find your location. Check Location is on.':'Still searching for GPS...'},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
 }
 // real street map only where map tiles can load (own hosting); otherwise the simple diagram
 function streets(){
