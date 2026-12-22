@@ -9,10 +9,11 @@
 #map{height:330px;border-radius:14px;overflow:hidden;background:#ece8da;margin:10px 0}
 li{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid #333;font-size:16px;cursor:pointer}ul{list-style:none;padding:0}
 li b{width:52px}li.on{background:#3a2a10}li.past{color:#777}.small{font-size:13px;color:#999}
-</style></head><body>
+button:disabled{opacity:.35}</style></head><body>
 <div class="top"><span id="day"></span><span id="clock"></span></div>
 <div class="card"><div class="small" id="label">NEXT STOP</div><div id="time"></div><div id="name"></div><div id="count"></div><div id="eta"></div><div id="then"></div></div>
 <div class="btns"><button id="on" style="background:#1f7a43;padding:22px 8px"></button><button id="off" style="background:#8a3a3a;padding:22px 8px"></button></div>
+<div class="btns" style="margin-top:8px"><button id="full" style="background:#8a6d1f">FULL BUS</button><button id="alloff" style="background:#8a3a3a">EVERYONE OFF</button></div>
 <div class="small" id="riders" style="margin:6px 0"></div>
 <div class="btns" style="margin-bottom:8px"><button id="undo">UNDO</button><button id="csv">SAVE RIDER COUNT</button></div>
 <div class="btns"><button id="prev">&#9664; PREV STOP</button><button id="next">NEXT STOP &#9654;</button></div>
@@ -63,11 +64,14 @@ const toPx=p=>[CX[0]*(p[1]+117.8)+CX[1]*(p[0]-49.077)+CX[2],CY[0]*(p[1]+117.8)+C
 let taps=[];try{taps=JSON.parse(localStorage.getItem('riders'))||[]}catch(e){}
 const cur=()=>stops[Math.min(idx,stops.length-1)];
 function counts(){const s=cur(),day=new Date().toDateString(),today=taps.filter(x=>x.day===day),
-    here=today.filter(x=>x.stop===s.k&&x.sched===s.t),sum=(a,d)=>a.filter(x=>x.dir===d).length;
+    here=today.filter(x=>x.stop===s.k&&x.sched===s.t),sum=(a,d)=>a.filter(x=>x.dir===d).reduce((n,x)=>n+(x.n||1),0);
   $('on').textContent='+ ON ('+sum(here,'on')+')';$('off').textContent='+ OFF ('+sum(here,'off')+')';
-  $('riders').textContent='Today: '+sum(today,'on')+' on, '+sum(today,'off')+' off, '+Math.max(0,sum(today,'on')-sum(today,'off'))+' on board'}
+  const b=aboard();$('riders').textContent=(b>=CAP?'BUS FULL · ':'')+b+' of '+CAP+' on board · today '+sum(today,'on')+' on, '+sum(today,'off')+' off';
+  $('on').disabled=$('full').disabled=b>=CAP;$('alloff').disabled=!b}
+const CAP=44;
+function aboard(){const day=new Date().toDateString();return taps.filter(x=>x.day===day).reduce((b,x)=>Math.max(0,b+(x.dir==='on'?1:-1)*(x.n||1)),0)}
 const store=()=>{try{localStorage.setItem('riders',JSON.stringify(taps))}catch(e){}counts()};
-function tap(dir){const s=cur(),d=new Date();taps.push({day:d.toDateString(),date:d.toLocaleDateString('en-CA'),time:d.toTimeString().slice(0,8),sched:s.t,stop:s.k,name:S[s.k][1],dir});store()}
+function tap(dir,n=1){if(dir==='on')n=Math.min(n,CAP-aboard());if(n<1)return;const s=cur(),d=new Date();taps.push({day:d.toDateString(),date:d.toLocaleDateString('en-CA'),time:d.toTimeString().slice(0,8),sched:s.t,stop:s.k,name:S[s.k][1],dir,n});store()}
 async function file(name,data){const d=window.claude?await window.claude.use('downloads'):null;
   if(d)return d.save({filename:name,data});
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click()}
@@ -165,8 +169,9 @@ $('save').onclick=async()=>{if(!track.length)return info('Nothing recorded yet.'
   catch(e){info('Could not save the file. Your recording is still here.')}};
 info();setInterval(info,5000);
 $('on').onclick=()=>tap('on');$('off').onclick=()=>tap('off');
+$('full').onclick=()=>tap('on',CAP);$('alloff').onclick=()=>tap('off',aboard());
 $('undo').onclick=()=>{taps.pop();store()};
-$('csv').onclick=()=>{if(!taps.length)return;file('riders.csv','date,time,scheduled,stop,on_off\n'+taps.map(x=>[x.date,x.time,x.sched,'"'+x.name+'"',x.dir].join(',')).join('\n')).catch(()=>{$('riders').textContent='Could not save the file. Your counts are still here.'})};
+$('csv').onclick=()=>{if(!taps.length)return;file('riders.csv','date,time,scheduled,stop,on_off,riders\n'+taps.map(x=>[x.date,x.time,x.sched,'"'+x.name+'"',x.dir,x.n||1].join(',')).join('\n')).catch(()=>{$('riders').textContent='Could not save the file. Your counts are still here.'})};
 tick();setInterval(tick,1000);gps();streets();
 const awake=()=>navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{});awake();document.addEventListener('visibilitychange',()=>{awake();tick()});
 </script></body></html>
