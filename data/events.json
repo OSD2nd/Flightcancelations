@@ -39,7 +39,14 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "wx_at_time": {
+   "time": "2026-12-22T23:00+00:00",
+   "ceiling_ft": null,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 222300Z 35003KT 15SM SCT046 M02/M08 A3016 RMK SC4 HZ S SLP239"
+  }
  },
  {
   "date": "2026-12-22",
@@ -81,7 +88,24 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (16:15)",
+    "src": "history/img/2026-12-22_YZZ_1614_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (16:15)",
+    "src": "history/img/2026-12-22_YZZ_1614_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-22T23:00+00:00",
+   "ceiling_ft": null,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 222300Z 35003KT 15SM SCT046 M02/M08 A3016 RMK SC4 HZ S SLP239"
+  }
  },
  {
   "date": "2026-12-21",
