@@ -15,13 +15,13 @@ body.rider .drv,body.driver .rdr{display:none}
 body.driver #on,body.driver #off{padding:48px 8px!important;font-size:30px}body.driver #map{height:270px}
 [hidden]{display:none!important}#moreb{margin-top:4px}#more>*{margin-bottom:8px}
 body.rider #map{height:auto}body.rider #map svg{display:block;height:auto}
-.big{font-size:44px;font-weight:800;margin:4px 0}#rstatus{font-size:22px;font-weight:700;color:#ffd166}#rlast,#rin{font-size:17px;color:#ccc;margin-top:6px}
+.big{font-size:44px;font-weight:800;margin:4px 0}#rstatus,#rseats{font-size:22px;font-weight:700;color:#ffd166}#rseats{color:#fff}#rlast,#rin{font-size:17px;color:#ccc;margin-top:6px}
 select,input,form button,.plain{width:100%;font-size:18px;padding:14px;border-radius:12px;border:0;margin:6px 0;background:#333;color:#fff}#statsb{width:100%;margin-top:8px}#stats{position:fixed;inset:0;z-index:5000;background:#121212;overflow:auto;padding:12px}#stats table{width:100%;border-collapse:collapse;font-size:15px}#stats th,#stats td{border-bottom:1px solid #333;padding:7px 4px;text-align:right;vertical-align:top}#stats th:first-child,#stats td:first-child{text-align:left}#stats th{color:#999;font-weight:400}#stats h3{margin:18px 0 6px}#stimes{width:100%;margin-top:18px}
 </style></head><body>
 <div class="top"><span id="day"></span><span id="clock"></span></div>
 <div class="rdr">
-<div class="card"><div class="small">ON THE BUS</div><div id="rcount" class="big">--</div><div id="rstatus"></div><div id="rlast"></div></div>
-<div class="card"><div class="small">GETS TO YOUR STOP</div><select id="mine"></select><div id="reta" class="big"></div><div id="rin"></div></div>
+<div class="card"><div class="small">SEATS AVAILABLE</div><div id="rcount" class="big">--</div><div id="rseats"></div><div id="rlast"></div></div>
+<div class="card"><div class="small">GETS TO YOUR STOP</div><select id="mine"></select><div id="reta" class="big"></div><div id="rstatus"></div><div id="rin"></div></div>
 <div class="small" id="rnote"></div>
 </div>
 <div class="small drv" id="who" style="margin:6px 0"></div>
@@ -87,7 +87,9 @@ function riderTick(){
   if(fresh){idx=msg.idx;delay=msg.lag;fromRun=stops[Math.min(idx,stops.length-1)].r}
   else{delay=0;fromRun=0;idx=stops.findIndex(s=>s.m*60+59>=t);if(idx<0)idx=stops.length}
   const done=idx>=stops.length, s=stops[Math.min(idx,stops.length-1)];
-  $('rcount').textContent=fresh?(msg.on>=CAP?'BUS FULL':msg.on+' of '+CAP):'--';
+  const seats=fresh?Math.max(0,CAP-msg.on):0;
+  $('rcount').textContent=!fresh?'--':seats?Math.round(seats/CAP*100)+'%':'BUS FULL';
+  $('rseats').textContent=!fresh?'':seats?'~'+seats+' seats left':'No seats right now';
   const late=Math.round(delay/60);
   $('rstatus').textContent=done?'Service is done for today':!fresh?'No live update from the bus':late>=2?'Delayed '+late+' min':'On time';
   $('rlast').textContent=fresh&&msg.last?(msg.last.arr?'Last stop: arrived at ':'Last stop left: ')+S[msg.last.k][1]+' at '+msg.last.t:fresh&&!done?'Heading to: '+S[s.k][1]:'';
@@ -137,9 +139,10 @@ let taps=[];try{taps=JSON.parse(localStorage.getItem('riders'))||[]}catch(e){}
 const cur=()=>stops[Math.min(idx,stops.length-1)];
 function counts(){const s=cur(),day=new Date().toDateString(),today=taps.filter(x=>x.day===day),
     here=today.filter(x=>x.stop===s.k&&x.sched===s.t),sum=(a,d)=>a.filter(x=>x.dir===d).reduce((n,x)=>n+(x.n||1),0);
-  $('on').textContent='+ ON ('+sum(here,'on')+')';$('off').textContent='+ OFF ('+sum(here,'off')+')';
+  $('off').textContent='+ OFF ('+sum(here,'off')+')';
   const b=aboard();$('riders').textContent=(b>=CAP?'BUS FULL · ':'')+b+' of '+CAP+' on board · today '+sum(today,'on')+' on, '+sum(today,'off')+' off';
-  $('on').disabled=$('full').disabled=b>=CAP;$('alloff').disabled=!b;
+  const full=b>=CAP;$('full').disabled=full;
+  $('on').textContent=full?'+ LEFT BEHIND ('+sum(here,'left_behind')+')':'+ ON ('+sum(here,'on')+')';$('on').style.background=full?'#5b3f8c':'#1f7a43';$('alloff').disabled=!b;
   $('left').textContent='+ LEFT BEHIND ('+sum(here,'left_behind')+')';$('left').disabled=b<CAP;
   $('riders').textContent+=' · left behind '+sum(today,'left_behind')}
 const CAP=44;
@@ -166,7 +169,7 @@ function tick(){
   if(!paused){const L=lags(),t=secs();idx=stops.findIndex((s,i)=>s.m*60+L[i]+59>=t);if(idx<0)idx=stops.length;idx=Math.max(idx,floor);if(live()){if(!floor)floor=idx;idx=floor;follow()}}
   $('clock').textContent=now.toTimeString().slice(0,5);
   render(n);publish();
-  if($('moreb')){$('left').parentElement.hidden=aboard()<CAP;$('gps').hidden=$('gps').textContent.startsWith('GPS on')}
+  if($('moreb')){$('left').parentElement.hidden=true;$('gps').hidden=$('gps').textContent.startsWith('GPS on')}
 }
 function render(n){
   const done=idx>=stops.length, s=stops[Math.min(idx,stops.length-1)], p=S[s.k];
@@ -265,7 +268,7 @@ $('save').onclick=async()=>{if(!track.length)return info('Nothing recorded yet.'
     else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gpx]));a.download='route.gpx';a.click()}}
   catch(e){info('Could not save the file. Your recording is still here.')}};
 if(driver){info();setInterval(info,5000)}
-$('on').onclick=()=>tap('on');$('off').onclick=()=>tap('off');
+$('on').onclick=()=>tap(aboard()>=CAP?'left_behind':'on');$('off').onclick=()=>tap('off');
 $('left').onclick=()=>tap('left_behind');$('full').onclick=()=>tap('on',CAP);$('alloff').onclick=()=>tap('off',aboard());
 $('totals').onclick=()=>{$('sum').hidden=!$('sum').hidden;$('sum').textContent=summary()};
 $('undo').onclick=()=>{taps.pop();store()};
