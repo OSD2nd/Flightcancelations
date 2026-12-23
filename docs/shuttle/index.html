@@ -120,7 +120,7 @@ function move(i){floor=idx=Math.min(i,stops.length);armed=-1;if(stops[idx]){from
 function follow(){
   if(paused||idx>=stops.length)return;
   const p=S[stops[idx].k], away=dist(me[0],me[1],p[2],p[3]);
-  if(away<60){if(armed!==idx){armed=idx;low=away}low=Math.min(low,away);if(stops[idx].arr)return move(idx+1)}
+  if(away<(p[0]==='E'?120:60)){if(armed!==idx){armed=idx;low=away}low=Math.min(low,away);if(stops[idx].arr)return move(idx+1)}
   if(armed===idx&&away>low+25)return move(idx+1);
   for(const j of [idx+1,idx+2])if(near(j,40)){move(j);armed=j;return}
 }
