@@ -92,6 +92,7 @@ function riderTick(){
   const seats=fresh?Math.max(0,CAP-msg.on):0;
   $('rcount').textContent=!fresh?'--':seats?Math.round(seats/CAP*100)+'%':'BUS FULL';
   $('rseats').textContent=!fresh?'':seats?'~'+seats+' seats left':'No seats right now';
+  const fill=fresh?msg.on/CAP:0;$('rcount').style.color=$('rseats').style.color=fill>=.9?'#f56461':fill>=.75?'#ff9f1c':'';
   const late=Math.round(delay/60);
   $('rstatus').textContent=done?'Service is done for today':!fresh?'No live update from the bus':late>=2?'Delayed '+late+' min':'On time';
   $('rlast').textContent=fresh&&msg.last?(msg.last.arr?'Last stop: arrived at ':'Last stop left: ')+S[msg.last.k][1]+' at '+msg.last.t:fresh&&!done?'Heading to: '+S[s.k][1]:'';
