@@ -17,9 +17,12 @@ body.driver #on,body.driver #off{padding:48px 8px!important;font-size:30px}body.
 body.rider #map{height:auto}body.rider #map svg{display:block;height:auto}
 .big{font-size:44px;font-weight:800;margin:4px 0}#rstatus,#rseats{font-size:22px;font-weight:700;color:#ffd166}#rseats{color:#fff}#rlast,#rin{font-size:17px;color:#ccc;margin-top:6px}
 select,input,form button,.plain{width:100%;font-size:18px;padding:14px;border-radius:12px;border:0;margin:6px 0;background:#333;color:#fff}#statsb{width:100%;margin-top:8px}#stats{position:fixed;inset:0;z-index:5000;background:#121212;overflow:auto;padding:12px}#stats table{width:100%;border-collapse:collapse;font-size:15px}#stats th,#stats td{border-bottom:1px solid #333;padding:7px 4px;text-align:right;vertical-align:top}#stats th:first-child,#stats td:first-child{text-align:left}#stats th{color:#999;font-weight:400}#stats h3{margin:18px 0 6px}#stimes{width:100%;margin-top:18px}
+#ddown,#rdown{background:#b3261e;color:#fff;font-weight:800;border-radius:12px;padding:12px;margin:0 0 8px;font-size:18px}#rdown{font-size:24px}#delayb{width:100%;margin-top:8px}#delaymin{width:100%;box-sizing:border-box;font-size:18px;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #555;background:#222;color:#fff}#delaypost{width:100%;background:#b3261e;margin-bottom:8px}#delayclear{width:100%;background:#1f7a43}#delaypost,#delayclear{padding:16px;border:0;border-radius:12px;color:#fff;font-size:18px;font-weight:700}
 </style></head><body>
 <div class="top"><span id="day"></span><span id="clock"></span></div>
+<div id="ddown" class="drv" hidden></div>
 <div class="rdr">
+<div id="rdown" hidden></div>
 <div class="card"><div class="small">SEATS AVAILABLE</div><div id="rcount" class="big">--</div><div id="rseats"></div><div id="rlast"></div></div>
 <div class="card"><div class="small">GETS TO YOUR STOP</div><select id="mine"></select><div id="reta" class="big"></div><div id="rstatus"></div><div id="rin"></div></div>
 <div class="small" id="rnote"></div>
@@ -73,8 +76,8 @@ function publish(){
   prev=idx;
   const s=stops[Math.min(idx,stops.length-1)];
   const lag=idx>=stops.length?0:paused?Math.max(lags()[idx]||0,secs()-s.m*60,0):live()?Math.max(left&&left.r===s.r?left.late:0,secs()-s.m*60,0):lags()[idx];
-  const body={day:dayKey,idx,lag,on:aboard(),gps:!!live(),last:left&&{k:left.k,arr:left.arr,t:left.t}};
-  const same=JSON.stringify([body.idx,body.on,body.gps,Math.round(lag/60)]);
+  const body={day:dayKey,idx,lag,on:aboard(),gps:!!live(),down:downNow()&&{until:downNow().until},last:left&&{k:left.k,arr:left.arr,t:left.t}};
+  const same=JSON.stringify([body.down,body.idx,body.on,body.gps,Math.round(lag/60)]);
   $('who').firstChild&&($('who').firstChild.textContent='Driving: '+driver.name+(linked?' · riders can see you':' · NOT connected to riders')+' ');
   if(!linked||(same===sent&&Date.now()-sentAt<15000))return;
   sent=same;sentAt=Date.now();
@@ -99,6 +102,12 @@ function riderTick(){
     $('rin').textContent=(m>0?'in about '+m+' min':'any minute')+(fresh?'':' (printed schedule)')}
   $('rnote').textContent=fresh?(msg.gps?'Live from the bus GPS.':'From the driver, without GPS.')+' Updated '+hm(new Date(msg.t))+'.':msg&&msg.day===dayKey?'Bus last reported at '+hm(new Date(msg.t))+'.':linked?'Waiting for the driver to log in.':'Connecting...';
   const sig=idx+'|'+dayKey+'|'+(fresh?1:0);
+  const d=msg&&msg.day===dayKey&&msg.down;$('rdown').hidden=!d;
+  if(d){$('rdown').textContent='\u26A0 Bus delayed. '+backText(d)+'.';$('rstatus').textContent='Delayed';
+    if(!d.until){$('reta').textContent='--';$('rin').textContent='Waiting for the bus to return.'}
+    else if(i>=0){const u=new Date(d.until),shift=Math.max(0,u.getHours()*3600+u.getMinutes()*60-stops[Math.min(idx,stops.length-1)].m*60);
+      const e=stops[i].m*60+Math.max(lags()[i],shift),m=Math.max(1,Math.ceil((e-t)/60));
+      $('reta').textContent=String(Math.floor(e/3600)).padStart(2,'0')+':'+String(Math.floor(e/60)%60).padStart(2,'0');$('rin').textContent='in about '+m+' min'}}
   if(render.last!==sig){render.last=sig;list(s);draw(s)}
 }
 let stops=[],idx=0,manual=false,me=null,dayKey='',L_=null,map=null,layer=null;
@@ -168,7 +177,7 @@ function tick(){
   if(live())paused=false;
   if(paused)idx=floor;else{const L=lags(),t=secs();idx=stops.findIndex((s,i)=>s.m*60+L[i]+59>=t);if(idx<0)idx=stops.length;idx=Math.max(idx,floor);if(live()){if(!floor)floor=idx;idx=floor;follow()}}
   $('clock').textContent=now.toTimeString().slice(0,5);
-  render(n);publish();
+  render(n);publish();downShow();
   if($('moreb')){$('left').parentElement.hidden=true;$('gps').hidden=$('gps').textContent.startsWith('GPS on')}
 }
 function render(n){
@@ -330,6 +339,23 @@ function statsButton(){const d=document.createElement('div');d.id='stats';d.hidd
   $('sclose').onclick=()=>d.hidden=true;$('sday').onclick=()=>{allDays=!allDays;statsPage()};
   $('stimes').onclick=()=>{if(visits.length)file('stop-times.csv','date,stop,arrived,left,seconds_stopped,source\n'+visits.map(x=>[x.date,'"'+S[x.k][1]+'"',x.man?'':new Date(x.arr).toTimeString().slice(0,8),new Date(x.dep).toTimeString().slice(0,8),x.man?'':x.stopped,x.man?'tap':'gps'].join(',')).join('\n'))};
   return b}
+// --- breakdown / hold-up notice the driver posts for riders
+let down=null;try{down=JSON.parse(localStorage.getItem('down'))}catch(e){}
+const downNow=()=>down&&down.day===dayKey?down:null;
+function setDown(v){down=v;try{v?localStorage.setItem('down',JSON.stringify(v)):localStorage.removeItem('down')}catch(e){}render.last=null;tick()}
+const backText=d=>d.until?'Expected back about '+hm(new Date(d.until)):'No return time yet';
+function downShow(){const d=downNow();
+  $('ddown').hidden=!d;$('ddown').textContent=d?'DELAY POSTED · '+backText(d)+(linked?'':' · NOT SENT, no connection'):'';
+  if($('delayb'))$('delayb').textContent=d?'\u26A0 DELAY IS ON: change or clear':'\u26A0 DELAY'}
+function delayBox(){const w=document.createElement('div');
+  w.innerHTML='<button id="delayb" class="plain"></button><div id="delaybox" hidden><input id="delaymin" type="number" inputmode="numeric" min="1" max="600" placeholder="Back in how many minutes? (optional)"><button id="delaypost">POST DELAY</button><button id="delayclear" class="plain">BACK IN SERVICE</button></div>';
+  setTimeout(()=>{$('delayb').onclick=()=>{$('delaybox').hidden=!$('delaybox').hidden;$('delayclear').hidden=!downNow();
+      if(!$('delaybox').hidden)$('delaybox').scrollIntoView({block:'end'})};
+    $('delaypost').onclick=()=>{const m=Math.min(600,Math.round(+$('delaymin').value||0));
+      floor=idx;paused=!live();save();$('delaybox').hidden=true;$('delaymin').value='';
+      setDown({day:dayKey,until:m>0?Date.now()+m*60000:null})};
+    $('delayclear').onclick=()=>{$('delaybox').hidden=true;setDown(null)};downShow()});
+  return w}
 function layout(){const row=id=>$(id).parentElement, map=$('map');
   const b=document.createElement('button');b.id='moreb';b.className='plain';const more=document.createElement('div');more.id='more';more.hidden=true;
   const label=()=>{b.textContent=more.hidden?'\u2630 MORE: fix stop, totals':'\u2715 CLOSE'};
@@ -337,7 +363,7 @@ function layout(){const row=id=>$(id).parentElement, map=$('map');
   
   more.append(row('undo'),row('prev'),row('totals'),$('sum'),row('rec'),$('recinfo'),$('who'),$('list'));
   $('on').parentElement.after($('riders'),row('left'));
-  map.after($('gps'),row('full'),b,more,statsButton())}
+  map.after($('gps'),row('full'),b,more,statsButton(),delayBox())}
 if(driver)layout();
 connect();tick();setInterval(tick,1000);if(driver){gps();streets()}
 const awake=()=>driver&&navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{});awake();document.addEventListener('visibilitychange',()=>{awake();tick()});
