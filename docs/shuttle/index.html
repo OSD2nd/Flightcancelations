@@ -11,6 +11,8 @@ li{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid #333;font-size
 li b{width:52px}li.on{background:#3a2a10}li.past{color:#777}.small{font-size:13px;color:#999}
 button:disabled{opacity:.35}
 body.rider .drv,body.driver .rdr{display:none}
+body.driver #on,body.driver #off{padding:48px 8px!important;font-size:30px}body.driver #map{height:270px}
+[hidden]{display:none!important}#moreb{margin-top:4px}#more>*{margin-bottom:8px}
 body.rider #map{height:auto}body.rider #map svg{display:block;height:auto}
 .big{font-size:44px;font-weight:800;margin:4px 0}#rstatus{font-size:22px;font-weight:700;color:#ffd166}#rlast,#rin{font-size:17px;color:#ccc;margin-top:6px}
 select,input,form button,.plain{width:100%;font-size:18px;padding:14px;border-radius:12px;border:0;margin:6px 0;background:#333;color:#fff}</style></head><body>
@@ -31,7 +33,6 @@ select,input,form button,.plain{width:100%;font-size:18px;padding:14px;border-ra
 <div class="btns"><button id="prev">&#9664; PREV STOP</button><button id="next">NEXT STOP &#9654;</button></div>
 <div class="btns" style="margin-top:8px"><button id="pause">&#10074;&#10074; PAUSE</button><button id="ontime">Back on time</button></div>
 <div class="small">Late? Tap the stop you are at in the list below.</div>
-<div class="small">Route line is from your recordings.</div>
 </div>
 <div id="map"></div>
 <div class="drv">
@@ -162,6 +163,7 @@ function tick(){
   if(!paused){const L=lags(),t=secs();idx=stops.findIndex((s,i)=>s.m*60+L[i]+59>=t);if(idx<0)idx=stops.length;idx=Math.max(idx,floor);if(live()){if(!floor)floor=idx;idx=floor;follow()}}
   $('clock').textContent=now.toTimeString().slice(0,5);
   render(n);publish();
+  if($('moreb')){$('left').parentElement.hidden=aboard()<CAP;$('gps').hidden=$('gps').textContent.startsWith('GPS on')}
 }
 function render(n){
   const done=idx>=stops.length, s=stops[Math.min(idx,stops.length-1)], p=S[s.k];
@@ -266,6 +268,15 @@ $('login').onsubmit=e=>{e.preventDefault();const name=$('dname').value.trim(),co
   localStorage.setItem('driver',JSON.stringify({name,code}));location.reload()};
 if(driver){const b=document.createElement('button');b.textContent='Log out';$('who').append(document.createTextNode(''),b);
   b.onclick=()=>{localStorage.removeItem('driver');location.reload()}}
+function layout(){const row=id=>$(id).parentElement, map=$('map');
+  const b=document.createElement('button');b.id='moreb';b.className='plain';const more=document.createElement('div');more.id='more';more.hidden=true;
+  const label=()=>{b.textContent=more.hidden?'\u2630 MORE: full bus, fix stop, totals':'\u2715 CLOSE'};
+  b.onclick=()=>{more.hidden=!more.hidden;label()};label();
+  const hint=row('pause').nextElementSibling;
+  more.append(row('full'),row('undo'),row('prev'),row('pause'),hint,row('totals'),$('sum'),row('rec'),$('recinfo'),$('who'),$('list'));
+  $('on').parentElement.after($('riders'),row('left'));
+  map.after($('gps'),b,more)}
+if(driver)layout();
 connect();tick();setInterval(tick,1000);if(driver){gps();streets()}
 const awake=()=>driver&&navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{});awake();document.addEventListener('visibilitychange',()=>{awake();tick()});
 </script></body></html>
