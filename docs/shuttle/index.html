@@ -111,15 +111,16 @@ let delay=0,fromRun=0,paused=false,floor=0;
 function save(){try{localStorage.setItem('lag',JSON.stringify({dayKey,delay,fromRun,paused,idx,floor}))}catch(e){}}
 function lags(){const L=[];let lag=delay;stops.forEach((s,i)=>{if(s.r>fromRun&&stops[i-1].r!==s.r)lag=Math.max(0,lag-(s.m-stops[i-1].m)*60);L[i]=s.r<fromRun?0:lag});return L}
 function here(i){delay=Math.max(0,secs()-stops[i].m*60);fromRun=stops[i].r;floor=i;paused=false;render.last=null;save();tick()}
-let fix=0,armed=-1;
+let fix=0,armed=-1,low=1e9;
 const live=()=>me&&Date.now()-fix<30000;
 const near=(i,r)=>stops[i]&&dist(me[0],me[1],S[stops[i].k][2],S[stops[i].k][3])<r;
 function move(i){floor=idx=Math.min(i,stops.length);armed=-1;if(stops[idx]){fromRun=stops[idx].r;delay=Math.max(0,secs()-stops[idx].m*60)}save()}
 // GPS: move on once the bus has been at a stop and pulled away (arrivals move on right away)
 function follow(){
   if(paused||idx>=stops.length)return;
-  if(near(idx,60)){armed=idx;if(stops[idx].arr)move(idx+1);return}
-  if(armed===idx&&!near(idx,80))return move(idx+1);
+  const p=S[stops[idx].k], away=dist(me[0],me[1],p[2],p[3]);
+  if(away<60){if(armed!==idx){armed=idx;low=away}low=Math.min(low,away);if(stops[idx].arr)return move(idx+1)}
+  if(armed===idx&&away>low+25)return move(idx+1);
   for(const j of [idx+1,idx+2])if(near(j,40)){move(j);armed=j;return}
 }
 let track=[],rec=false;
