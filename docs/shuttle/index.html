@@ -250,6 +250,12 @@ $('pause').onclick=()=>{if(paused)here(Math.min(idx,stops.length-1));else{paused
 $('ontime').onclick=()=>{delay=0;floor=0;paused=false;render.last=null;save();tick()};
 function step(d){const was=paused;here(Math.max(0,Math.min(stops.length-1,idx+d)));if(was){paused=true;save();tick()}}
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+// no GPS: tapping the next-stop box means "leaving this stop"
+let tapped=0;
+$('time').parentElement.onclick=()=>{
+  if(!driver||live()||idx>=stops.length||Date.now()-tapped<1500)return;
+  tapped=Date.now();const i=idx;
+  delay=Math.max(0,secs()-stops[i].m*60);fromRun=stops[i].r;floor=i+1;idx=i+1;paused=false;render.last=null;save();tick()};
 $('rec').onclick=()=>{rec=!rec;keep();info()};
 $('save').onclick=async()=>{if(!track.length)return info('Nothing recorded yet.');
   const gpx='<?xml version="1.0"?><gpx version="1.1" creator="next-stop" xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg>'+track.map(p=>'<trkpt lat="'+p[0]+'" lon="'+p[1]+'"><time>'+new Date(p[2]).toISOString()+'</time></trkpt>').join('')+'</trkseg></trk></gpx>';
