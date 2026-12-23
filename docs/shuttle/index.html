@@ -16,7 +16,8 @@ body.driver #on,body.driver #off{padding:48px 8px!important;font-size:30px}body.
 [hidden]{display:none!important}#moreb{margin-top:4px}#more>*{margin-bottom:8px}
 body.rider #map{height:auto}body.rider #map svg{display:block;height:auto}
 .big{font-size:44px;font-weight:800;margin:4px 0}#rstatus{font-size:22px;font-weight:700;color:#ffd166}#rlast,#rin{font-size:17px;color:#ccc;margin-top:6px}
-select,input,form button,.plain{width:100%;font-size:18px;padding:14px;border-radius:12px;border:0;margin:6px 0;background:#333;color:#fff}</style></head><body>
+select,input,form button,.plain{width:100%;font-size:18px;padding:14px;border-radius:12px;border:0;margin:6px 0;background:#333;color:#fff}#statsb{width:100%;margin-top:8px}#stats{position:fixed;inset:0;z-index:5000;background:#121212;overflow:auto;padding:12px}#stats table{width:100%;border-collapse:collapse;font-size:15px}#stats th,#stats td{border-bottom:1px solid #333;padding:7px 4px;text-align:right;vertical-align:top}#stats th:first-child,#stats td:first-child{text-align:left}#stats th{color:#999;font-weight:400}#stats h3{margin:18px 0 6px}#stimes{width:100%;margin-top:18px}
+</style></head><body>
 <div class="top"><span id="day"></span><span id="clock"></span></div>
 <div class="rdr">
 <div class="card"><div class="small">ON THE BUS</div><div id="rcount" class="big">--</div><div id="rstatus"></div><div id="rlast"></div></div>
@@ -234,7 +235,7 @@ function draw(s){
 function gpsOff(){$('gps').textContent='Live GPS dot is not available here. The map follows the schedule.'}
 function gps(){
   if(!navigator.geolocation)return gpsOff();
-  navigator.geolocation.watchPosition(g=>{if(g.coords.accuracy>100){$('gps').textContent='GPS too rough: within '+Math.round(g.coords.accuracy)+' m. Turn on precise location.';return}me=[g.coords.latitude,g.coords.longitude];fix=Date.now();log(g.coords.accuracy);$('gps').textContent='GPS on: moves to the next stop after you pull away.';render.last=null;tick()},e=>{$('gps').textContent=e.code===1?'Location is blocked. Allow it for this site, then reload.':e.code===2?'Phone cannot find your location. Check Location is on.':'Still searching for GPS...'},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+  navigator.geolocation.watchPosition(g=>{if(g.coords.accuracy>100){$('gps').textContent='GPS too rough: within '+Math.round(g.coords.accuracy)+' m. Turn on precise location.';return}me=[g.coords.latitude,g.coords.longitude];fix=Date.now();log(g.coords.accuracy);track_stops(g.coords);$('gps').textContent='GPS on: moves to the next stop after you pull away.';render.last=null;tick()},e=>{$('gps').textContent=e.code===1?'Location is blocked. Allow it for this site, then reload.':e.code===2?'Phone cannot find your location. Check Location is on.':'Still searching for GPS...'},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
 }
 // real street map only where map tiles can load (own hosting); otherwise the simple diagram
 function streets(){
@@ -254,7 +255,7 @@ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 let tapped=0;
 $('time').parentElement.onclick=()=>{
   if(!driver||live()||idx>=stops.length||Date.now()-tapped<1500)return;
-  tapped=Date.now();const i=idx;
+  tapped=Date.now();const i=idx,at=Date.now();addVisit({k:norm(stops[i].k),arr:at,dep:at,man:1,cont:visits.length&&visits[visits.length-1].man?1:0});
   delay=Math.max(0,secs()-stops[i].m*60);fromRun=stops[i].r;floor=i+1;idx=i+1;paused=false;render.last=null;save();tick()};
 $('rec').onclick=()=>{rec=!rec;keep();info()};
 $('save').onclick=async()=>{if(!track.length)return info('Nothing recorded yet.');
@@ -279,6 +280,55 @@ $('login').onsubmit=e=>{e.preventDefault();const name=$('dname').value.trim(),co
   localStorage.setItem('driver',JSON.stringify({name,code}));location.reload()};
 if(driver){const b=document.createElement('button');b.textContent='Log out';$('who').append(document.createTextNode(''),b);
   b.onclick=()=>{localStorage.removeItem('driver');location.reload()}}
+// --- stats: time at each stop and between stops, plus who gets on and off where
+let visits=[];try{visits=JSON.parse(localStorage.getItem('visits'))||[]}catch(e){}
+const norm=k=>k==='Ed'?'E':k;
+function addVisit(v){const d=new Date(v.dep);v.day=d.toDateString();v.date=d.toLocaleDateString('en-CA');visits.push(v);if(visits.length>4000)visits.shift();
+  try{localStorage.setItem('visits',JSON.stringify(visits))}catch(e){}}
+let zone=null,lastFix=null,chain=false;
+function leaveZone(){if(!zone)return;const z=zone;zone=null;
+  addVisit({k:z.k,arr:z.first||z.at,dep:z.last||z.at,stopped:Math.round(z.stopped/1000),cont:chain?1:0});chain=true}
+function track_stops(c){const t=Date.now(),p=[c.latitude,c.longitude],prev=lastFix;lastFix={t,p};
+  if(prev&&t-prev.t>30000){leaveZone();chain=false}
+  const dt=prev&&t-prev.t<=30000?t-prev.t:0, speed=c.speed!=null?c.speed:dt?dist(p[0],p[1],prev.p[0],prev.p[1])/(dt/1000):99;
+  let k=null,best=1e9;for(const id in S){if(id==='Ed')continue;const d=dist(p[0],p[1],S[id][2],S[id][3]);if(d<(id==='E'||id==='N'?120:60)&&d<best){best=d;k=id}}
+  if(zone&&zone.k!==k)leaveZone();
+  if(!k)return;
+  if(!zone)zone={k,best:1e9,stopped:0};
+  if(best<zone.best){zone.best=best;zone.at=t}
+  if(speed<1.5){zone.first=zone.first||t;zone.last=t;zone.stopped+=dt}}
+const mmss=s=>s==null?'–':Math.floor(s/60)+':'+String(Math.round(s)%60).padStart(2,'0');
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
+function legs(list){const L={},order=[];stops.forEach((s,i)=>{const p=stops[i-1];if(p&&norm(p.k)!==norm(s.k))order.push(norm(p.k)+'>'+norm(s.k))});
+  // only legs that are on the schedule, so driving past another stop does not make its own leg
+  list.forEach((b,i)=>{for(let j=i-1;j>=0;j--){const a=list[j];
+    if(!list[j+1].cont||a.day!==b.day||a.k===b.k||b.dep-a.dep>1200000||b.dep<a.dep||!!a.man!==!!b.man)return;
+    const id=a.k+'>'+b.k;if(!order.includes(id))continue;
+    const x=L[id]||(L[id]={a:a.k,b:b.k,drive:[],total:[]});
+    x.total.push((b.dep-a.dep)/1000);if(!b.man)x.drive.push(Math.max(0,(b.arr-a.dep)/1000));return}});
+  return order.filter((id,i)=>L[id]&&order.indexOf(id)===i).map(id=>L[id])}
+let allDays=false;
+function statsPage(){const today=new Date().toDateString(),mine=a=>allDays?a:a.filter(x=>x.day===today);
+  const t=mine(taps),v=mine(visits),sum=(a,d)=>a.filter(x=>x.dir===d).reduce((n,x)=>n+(x.n||1),0);
+  const name=k=>S[k][0]+' · '+S[k][1];
+  const table=(head,rows)=>rows.length?'<table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>':'<p class="small">Nothing yet.</p>';
+  const stopsRows=Object.keys(S).filter(k=>k!=='Ed').map(k=>{const a=t.filter(x=>norm(x.stop)===k),w=v.filter(x=>x.k===k&&!x.man&&x.stopped>=5);
+    return {k,on:sum(a,'on'),off:sum(a,'off'),left:sum(a,'left_behind'),wait:avg(w.map(x=>x.stopped)),n:w.length}})
+    .filter(r=>r.on||r.off||r.left||r.n).sort((a,b)=>b.on+b.off-a.on-a.off);
+  const hours={};t.forEach(x=>{const h=x.time.slice(0,2)+':00';(hours[h]=hours[h]||[]).push(x)});
+  $('statsbody').innerHTML='<p><b>'+sum(t,'on')+'</b> on · <b>'+sum(t,'off')+'</b> off · <b>'+sum(t,'left_behind')+'</b> left behind'+(allDays?' · '+new Set(t.map(x=>x.day)).size+' days':'')+'</p>'
+    +'<h3>By stop</h3>'+table(['Stop','On','Off','Avg stopped'],stopsRows.map(r=>[name(r.k)+(r.left?'<br><small>'+r.left+' left behind</small>':''),r.on,r.off,mmss(r.wait)]))
+    +'<h3>Between stops (average)</h3>'+table(['Leg','Driving','Incl. loading','Times'],legs(v).map(x=>[name(x.a)+'<br>→ '+name(x.b),mmss(avg(x.drive)),mmss(avg(x.total)),x.total.length]))
+    +'<h3>By hour</h3>'+table(['Hour','On','Off'],Object.keys(hours).sort().map(h=>[h,sum(hours[h],'on'),sum(hours[h],'off')]));
+  $('sday').textContent=allDays?'SHOWING: ALL DAYS':'SHOWING: TODAY'}
+function statsButton(){const d=document.createElement('div');d.id='stats';d.hidden=true;
+  d.innerHTML='<div class="btns"><button id="sclose" class="plain">&#10005; CLOSE</button><button id="sday" class="plain"></button></div><div id="statsbody"></div><button id="stimes" class="plain">SAVE STOP TIMES (CSV)</button>';
+  document.body.appendChild(d);
+  const b=document.createElement('button');b.id='statsb';b.className='plain';b.textContent='\uD83D\uDCCA STATS';
+  b.onclick=()=>{d.hidden=false;d.scrollTop=0;statsPage()};
+  $('sclose').onclick=()=>d.hidden=true;$('sday').onclick=()=>{allDays=!allDays;statsPage()};
+  $('stimes').onclick=()=>{if(visits.length)file('stop-times.csv','date,stop,arrived,left,seconds_stopped,source\n'+visits.map(x=>[x.date,'"'+S[x.k][1]+'"',x.man?'':new Date(x.arr).toTimeString().slice(0,8),new Date(x.dep).toTimeString().slice(0,8),x.man?'':x.stopped,x.man?'tap':'gps'].join(',')).join('\n'))};
+  return b}
 function layout(){const row=id=>$(id).parentElement, map=$('map');
   const b=document.createElement('button');b.id='moreb';b.className='plain';const more=document.createElement('div');more.id='more';more.hidden=true;
   const label=()=>{b.textContent=more.hidden?'\u2630 MORE: fix stop, totals':'\u2715 CLOSE'};
@@ -286,7 +336,7 @@ function layout(){const row=id=>$(id).parentElement, map=$('map');
   const hint=row('pause').nextElementSibling;
   more.append(row('undo'),row('prev'),row('pause'),hint,row('totals'),$('sum'),row('rec'),$('recinfo'),$('who'),$('list'));
   $('on').parentElement.after($('riders'),row('left'));
-  map.after($('gps'),row('full'),b,more)}
+  map.after($('gps'),row('full'),b,more,statsButton())}
 if(driver)layout();
 connect();tick();setInterval(tick,1000);if(driver){gps();streets()}
 const awake=()=>driver&&navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{});awake();document.addEventListener('visibilitychange',()=>{awake();tick()});
