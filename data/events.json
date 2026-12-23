@@ -46,7 +46,17 @@
    "vis_sm": 15.0,
    "wx": "",
    "raw": "METAR CYCG 222300Z 35003KT 15SM SCT046 M02/M08 A3016 RMK SC4 HZ S SLP239"
-  }
+  },
+  "red": [
+   {
+    "name": "Red Mountain, Granite (16:40)",
+    "src": "history/img/2026-12-22_YZZ_1640_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (16:40)",
+    "src": "history/img/2026-12-22_YZZ_1640_greyline.jpg"
+   }
+  ]
  },
  {
   "date": "2026-12-22",
