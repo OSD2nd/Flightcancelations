@@ -33,8 +33,7 @@ select,input,form button,.plain{width:100%;font-size:18px;padding:14px;border-ra
 <div class="small" id="riders" style="margin:6px 0"></div>
 <div class="btns" style="margin-bottom:8px"><button id="undo">UNDO</button></div>
 <div class="btns"><button id="prev">&#9664; PREV STOP</button><button id="next">NEXT STOP &#9654;</button></div>
-<div class="btns" style="margin-top:8px"><button id="pause">&#10074;&#10074; PAUSE</button><button id="ontime">Back on time</button></div>
-<div class="small">Late? Tap the stop you are at in the list below.</div>
+
 </div>
 <div id="map"></div>
 <div class="drv">
@@ -73,7 +72,7 @@ function publish(){
   if(prev!==null&&idx!==prev){const s=stops[idx-1];left=idx>prev&&s?{k:s.k,arr:s.arr,r:s.r,t:hm(new Date()),late:Math.max(0,secs()-s.m*60)}:null}
   prev=idx;
   const s=stops[Math.min(idx,stops.length-1)];
-  const lag=idx>=stops.length?0:paused?Math.max(0,secs()-s.m*60):live()?Math.max(left&&left.r===s.r?left.late:0,secs()-s.m*60,0):lags()[idx];
+  const lag=idx>=stops.length?0:paused?Math.max(lags()[idx]||0,secs()-s.m*60,0):live()?Math.max(left&&left.r===s.r?left.late:0,secs()-s.m*60,0):lags()[idx];
   const body={day:dayKey,idx,lag,on:aboard(),gps:!!live(),last:left&&{k:left.k,arr:left.arr,t:left.t}};
   const same=JSON.stringify([body.idx,body.on,body.gps,Math.round(lag/60)]);
   $('who').firstChild&&($('who').firstChild.textContent='Driving: '+driver.name+(linked?' · riders can see you':' · NOT connected to riders')+' ');
@@ -114,7 +113,7 @@ const secs=()=>{const d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.
 let delay=0,fromRun=0,paused=false,floor=0;
 function save(){try{localStorage.setItem('lag',JSON.stringify({dayKey,delay,fromRun,paused,idx,floor}))}catch(e){}}
 function lags(){const L=[];let lag=delay;stops.forEach((s,i)=>{if(s.r>fromRun&&stops[i-1].r!==s.r)lag=Math.max(0,lag-(s.m-stops[i-1].m)*60);L[i]=s.r<fromRun?0:lag});return L}
-function here(i){delay=Math.max(0,secs()-stops[i].m*60);fromRun=stops[i].r;floor=i;paused=false;render.last=null;save();tick()}
+function here(i){delay=Math.max(0,secs()-stops[i].m*60);fromRun=stops[i].r;floor=i;paused=!live();render.last=null;save();tick()}
 let fix=0,armed=-1,low=1e9;
 const live=()=>me&&Date.now()-fix<30000;
 const near=(i,r)=>stops[i]&&dist(me[0],me[1],S[stops[i].k][2],S[stops[i].k][3])<r;
@@ -166,7 +165,8 @@ function tick(){
   $('clock').textContent=hm(now);
   if(!driver)return riderTick();
   const n=now.getHours()*60+now.getMinutes();
-  if(!paused){const L=lags(),t=secs();idx=stops.findIndex((s,i)=>s.m*60+L[i]+59>=t);if(idx<0)idx=stops.length;idx=Math.max(idx,floor);if(live()){if(!floor)floor=idx;idx=floor;follow()}}
+  if(live())paused=false;
+  if(paused)idx=floor;else{const L=lags(),t=secs();idx=stops.findIndex((s,i)=>s.m*60+L[i]+59>=t);if(idx<0)idx=stops.length;idx=Math.max(idx,floor);if(live()){if(!floor)floor=idx;idx=floor;follow()}}
   $('clock').textContent=now.toTimeString().slice(0,5);
   render(n);publish();
   if($('moreb')){$('left').parentElement.hidden=true;$('gps').hidden=$('gps').textContent.startsWith('GPS on')}
@@ -180,16 +180,16 @@ function render(n){
   let e='';
   if(!done&&me)e+=' · '+(dist(me[0],me[1],p[2],p[3])/1000).toFixed(1)+' km straight line';
   if(!done&&p[4])e+=' · pin is approximate';
-  const lag=done?0:live()?Math.max(0,secs()-s.m*60):lags()[idx];const late=Math.round((paused?Math.max(0,secs()-s.m*60):lag)/60);
+  const lag=done?0:live()?Math.max(0,secs()-s.m*60):lags()[idx];const late=Math.round((paused?Math.max(lag,secs()-s.m*60):lag)/60);
   $('eta').textContent=e.replace(/^ · /,'');
   const bm=Math.max(late,!paused&&left&&left.r===s.r?Math.round(left.late/60):0);
   $('behind').innerHTML=done?'':bm>0?'<b>'+bm+'</b>min':'ON TIME';
   $('behind').style.color=bm>0?'#f56461':'#4cc36f';
-  $('pause').innerHTML=paused?'&#9654; RESUME':'&#10074;&#10074; PAUSE';
+  
     const togo=s.m*60+lag-secs();$('count').className=togo>0?'':'word';
   $('count').textContent=done?'':togo>0?Math.floor(togo/60)+':'+String(togo%60).padStart(2,'0'):(s.arr?'DUE NOW':'GO NOW');
   const nx=stops[idx+1];$('then').textContent=!done&&nx?'Then '+nx.t+' · '+S[nx.k][0]+' '+S[nx.k][1]:'';
-  if(paused){$('label').textContent='PAUSED AT';$('count').textContent=''}
+  
   counts();if(!$('sum').hidden)$('sum').textContent=summary();
   const sig=idx+'|'+dayKey;
   if(render.last!==sig){render.last=sig;list(s);draw(s)}
@@ -250,16 +250,14 @@ function streets(){
       layer=L_.layerGroup().addTo(map);render.last=null;tick()};document.head.appendChild(j)};
   img.src='https://tile.openstreetmap.org/13/1416/2813.png';
 }
-$('pause').onclick=()=>{if(paused)here(Math.min(idx,stops.length-1));else{paused=true;save();tick()}};
-$('ontime').onclick=()=>{delay=0;floor=0;paused=false;render.last=null;save();tick()};
-function step(d){const was=paused;here(Math.max(0,Math.min(stops.length-1,idx+d)));if(was){paused=true;save();tick()}}
+function step(d){here(Math.max(0,Math.min(stops.length-1,idx+d)))}
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 // no GPS: tapping the next-stop box means "leaving this stop"
 let tapped=0;
 $('time').parentElement.onclick=()=>{
   if(!driver||live()||idx>=stops.length||Date.now()-tapped<1500)return;
   tapped=Date.now();const i=idx,at=Date.now();addVisit({k:norm(stops[i].k),arr:at,dep:at,man:1,cont:visits.length&&visits[visits.length-1].man?1:0});
-  delay=Math.max(0,secs()-stops[i].m*60);fromRun=stops[i].r;floor=i+1;idx=i+1;paused=false;render.last=null;save();tick()};
+  delay=Math.max(0,secs()-stops[i].m*60);fromRun=stops[i].r;floor=i+1;idx=i+1;paused=true;render.last=null;save();tick()};
 $('rec').onclick=()=>{rec=!rec;keep();info()};
 $('save').onclick=async()=>{if(!track.length)return info('Nothing recorded yet.');
   const gpx='<?xml version="1.0"?><gpx version="1.1" creator="next-stop" xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg>'+track.map(p=>'<trkpt lat="'+p[0]+'" lon="'+p[1]+'"><time>'+new Date(p[2]).toISOString()+'</time></trkpt>').join('')+'</trkseg></trk></gpx>';
@@ -336,8 +334,8 @@ function layout(){const row=id=>$(id).parentElement, map=$('map');
   const b=document.createElement('button');b.id='moreb';b.className='plain';const more=document.createElement('div');more.id='more';more.hidden=true;
   const label=()=>{b.textContent=more.hidden?'\u2630 MORE: fix stop, totals':'\u2715 CLOSE'};
   b.onclick=()=>{more.hidden=!more.hidden;label()};label();
-  const hint=row('pause').nextElementSibling;
-  more.append(row('undo'),row('prev'),row('pause'),hint,row('totals'),$('sum'),row('rec'),$('recinfo'),$('who'),$('list'));
+  
+  more.append(row('undo'),row('prev'),row('totals'),$('sum'),row('rec'),$('recinfo'),$('who'),$('list'));
   $('on').parentElement.after($('riders'),row('left'));
   map.after($('gps'),row('full'),b,more,statsButton())}
 if(driver)layout();
