@@ -10,7 +10,7 @@
 li{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid #333;font-size:16px;cursor:pointer}ul{list-style:none;padding:0}
 li b{width:52px}li.on{background:#3a2a10}li.past{color:#777}.small{font-size:13px;color:#999}
 button:disabled{opacity:.35}
-#behind{position:absolute;top:14px;right:14px;text-align:center;font-weight:800;font-size:15px;line-height:1.1}#behind b{display:block;font-size:56px;line-height:1}
+#side{position:absolute;top:10px;right:12px;text-align:center}#time{padding-bottom:18px}#side #count{font-size:56px;line-height:1.05}#side #count.word{font-size:28px;line-height:2}#behind{font-weight:800;font-size:17px}#behind b{font-size:40px;margin-right:4px}#behind{white-space:nowrap;font-size:22px!important}
 body.rider .drv,body.driver .rdr{display:none}
 body.driver #on,body.driver #off{padding:48px 8px!important;font-size:30px}body.driver #map{height:270px}
 [hidden]{display:none!important}#moreb{margin-top:4px}#more>*{margin-bottom:8px}
@@ -25,7 +25,7 @@ select,input,form button,.plain{width:100%;font-size:18px;padding:14px;border-ra
 </div>
 <div class="small drv" id="who" style="margin:6px 0"></div>
 <div class="drv">
-<div class="card" style="position:relative"><div id="behind"></div><div class="small" id="label">NEXT STOP</div><div id="time"></div><div id="name"></div><div id="count"></div><div id="eta"></div><div id="then"></div></div>
+<div class="card" style="position:relative"><div id="side"><div id="count"></div><div id="behind"></div></div><div class="small" id="label">NEXT STOP</div><div id="time"></div><div id="name"></div><div id="eta"></div><div id="then"></div></div>
 <div class="btns"><button id="on" style="background:#1f7a43;padding:22px 8px"></button><button id="off" style="background:#8a3a3a;padding:22px 8px"></button></div>
 <div class="btns" style="margin-top:8px"><button id="full" style="background:#8a6d1f">FULL BUS</button><button id="alloff" style="background:#8a3a3a">EVERYONE OFF</button></div>
 <div class="btns" style="margin-top:8px"><button id="left" style="background:#5b3f8c"></button></div>
@@ -179,11 +179,11 @@ function render(n){
   const lag=done?0:live()?Math.max(0,secs()-s.m*60):lags()[idx];const late=Math.round((paused?Math.max(0,secs()-s.m*60):lag)/60);
   $('eta').textContent=e.replace(/^ · /,'');
   const bm=Math.max(late,!paused&&left&&left.r===s.r?Math.round(left.late/60):0);
-  $('behind').innerHTML=done?'':bm>0?'<b>'+bm+'</b>MIN BEHIND':'ON<br>TIME';
+  $('behind').innerHTML=done?'':bm>0?'<b>'+bm+'</b>min':'ON TIME';
   $('behind').style.color=bm>0?'#f56461':'#4cc36f';
   $('pause').innerHTML=paused?'&#9654; RESUME':'&#10074;&#10074; PAUSE';
-    const togo=s.m*60+lag-secs();
-  $('count').textContent=done?'':togo>0?'in '+Math.floor(togo/60)+':'+String(togo%60).padStart(2,'0'):(s.arr?'DUE NOW':'GO NOW');
+    const togo=s.m*60+lag-secs();$('count').className=togo>0?'':'word';
+  $('count').textContent=done?'':togo>0?Math.floor(togo/60)+':'+String(togo%60).padStart(2,'0'):(s.arr?'DUE NOW':'GO NOW');
   const nx=stops[idx+1];$('then').textContent=!done&&nx?'Then '+nx.t+' · '+S[nx.k][0]+' '+S[nx.k][1]:'';
   if(paused){$('label').textContent='PAUSED AT';$('count').textContent=''}
   counts();if(!$('sum').hidden)$('sum').textContent=summary();
