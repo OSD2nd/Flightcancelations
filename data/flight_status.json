@@ -1,115 +1,80 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "airports": {
   "YZZ": {
    "dep": [
     {
      "flight": "8P452",
-     "time": "10:50",
+     "time": "10:55",
      "expected": null,
-     "status": "Canceled",
+     "status": "Expected",
      "diverted_to": null,
      "airline": "Pacific Coastal",
-     "hub_sched": "12:13",
-     "hub_expected": "12:13"
+     "hub_sched": "12:18",
+     "hub_expected": "12:18"
     },
     {
-     "flight": "8P458",
-     "time": "17:00",
+     "flight": "8P456",
+     "time": "16:05",
      "expected": null,
-     "status": "Canceled",
+     "status": "Expected",
      "diverted_to": null,
      "airline": "Pacific Coastal",
-     "hub_sched": "18:24",
-     "hub_expected": "18:24"
+     "hub_sched": "17:28",
+     "hub_expected": "17:28"
     }
    ],
    "arr": [
     {
      "flight": "8P451",
-     "time": "10:24",
+     "time": "10:29",
      "expected": null,
-     "status": "Canceled",
+     "status": "Expected",
      "diverted_to": null,
      "airline": "Pacific Coastal",
-     "hub_sched": "09:10",
-     "hub_expected": "09:10"
+     "hub_sched": "09:15",
+     "hub_expected": "09:15"
     },
     {
-     "flight": "8P457",
-     "time": "16:27",
+     "flight": "8P455",
+     "time": "15:39",
      "expected": null,
-     "status": "Canceled",
+     "status": "Expected",
      "diverted_to": null,
      "airline": "Pacific Coastal",
-     "hub_sched": "15:10",
-     "hub_expected": "15:10"
-    }
-   ]
-  },
-  "YCG": {
-   "dep": [
-    {
-     "flight": "AC8377",
-     "time": "12:15",
-     "expected": null,
-     "status": "Expected",
-     "diverted_to": null,
-     "airline": "Air Canada",
-     "hub_sched": "13:29",
-     "hub_expected": "13:29"
-    }
-   ],
-   "arr": [
-    {
-     "flight": "AC8376",
-     "time": "11:43",
-     "expected": null,
-     "status": "Expected",
-     "diverted_to": null,
-     "airline": "Air Canada",
-     "hub_sched": "10:35",
-     "hub_expected": "11:30"
+     "hub_sched": "14:25",
+     "hub_expected": "14:25"
     }
    ]
   }
  },
- "checked": "2026-12-23T16:00",
+ "checked": "2026-12-24T06:30",
  "checked_by": {
-  "YZZ": "2026-12-23T16:00",
-  "YCG": "2026-12-23T11:00"
+  "YZZ": "2026-12-24T06:30"
  },
  "seen": {
   "YZZ": {
    "dep": {
-    "8P452": "10:50",
-    "8P458": "17:00"
+    "8P452": "10:55",
+    "8P456": "16:05"
    },
    "arr": {
-    "8P451": "10:24",
-    "8P457": "16:27"
-   }
-  },
-  "YCG": {
-   "dep": {
-    "AC8377": "12:15"
-   },
-   "arr": {
-    "AC8376": "11:43"
+    "8P451": "10:29",
+    "8P455": "15:39"
    }
   }
  },
  "quota": {
-  "x-ratelimit-rapid-free-plans-hard-limit-limit": "500000",
-  "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499952",
-  "x-ratelimit-rapid-free-plans-hard-limit-reset": "1542037",
-  "x-ratelimit-api-units-limit": "400",
-  "x-ratelimit-api-units-remaining": "244",
-  "x-ratelimit-api-units-reset": "1542037",
   "x-ratelimit-requests-limit": "1600",
-  "x-ratelimit-requests-remaining": "1529",
-  "x-ratelimit-requests-reset": "1542037",
+  "x-ratelimit-requests-remaining": "1528",
+  "x-ratelimit-requests-reset": "1489844",
+  "x-ratelimit-api-units-limit": "400",
+  "x-ratelimit-api-units-remaining": "240",
+  "x-ratelimit-api-units-reset": "1489844",
+  "x-ratelimit-rapid-free-plans-hard-limit-limit": "500000",
+  "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499951",
+  "x-ratelimit-rapid-free-plans-hard-limit-reset": "1489844",
   "gateway": "RapidAPI",
-  "at": "2026-12-23T16:00"
+  "at": "2026-12-24T06:30"
  }
 }
