@@ -50,7 +50,17 @@
    "vis_sm": 0.5,
    "wx": "SN",
    "raw": "SPECI CYCG 242231Z VRB02KT 1/2SM SN VV011 M03/M04 A2975 RMK SN8 SLP101"
-  }
+  },
+  "red": [
+   {
+    "name": "Red Mountain, Granite (16:05)",
+    "src": "history/img/2026-12-24_YZZ_1605_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (16:05)",
+    "src": "history/img/2026-12-24_YZZ_1605_greyline.jpg"
+   }
+  ]
  },
  {
   "date": "2026-12-24",
