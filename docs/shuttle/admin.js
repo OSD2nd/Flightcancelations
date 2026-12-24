@@ -12,12 +12,16 @@ const box=document.createElement('div');box.id='admin';
 const style=document.createElement('style');
 style.textContent='#admin{position:fixed;inset:0;z-index:6000;background:#121212;overflow:auto;padding:12px 12px 90px}#admin input,#admin select{font-size:16px;padding:10px;border-radius:8px;border:1px solid #555;background:#222;color:#fff;box-sizing:border-box;width:100%}#admin button{font-size:16px;font-weight:700;padding:12px;border:0;border-radius:10px;background:#333;color:#fff}#admin .row{display:flex;gap:6px;margin-top:6px}#admin .box{background:#1d1d1d;border-radius:12px;padding:10px;margin-top:10px}#admin summary{font-size:18px;font-weight:700;padding:12px 0}#abar{position:fixed;left:0;right:0;bottom:0;background:#121212;padding:10px 12px;display:flex;gap:8px}#abar button{flex:1}#amsg{margin:8px 0;font-weight:700;color:#ffd166}';
 document.head.appendChild(style);document.body.appendChild(box);
+// rider and time stats recorded on this phone
+const statsBtn=statsButton();$('stats').style.zIndex=7000;
+const riderCsv=document.createElement('button');riderCsv.className='plain';riderCsv.style.cssText='width:100%;margin-top:8px';riderCsv.textContent='SAVE RIDER COUNTS (CSV)';
+riderCsv.onclick=()=>$('csv').click();$('stats').appendChild(riderCsv);
 let openStops=false,openTimes=true;
 function stopOptions(sel){return Object.keys(draft.stops).map(k=>'<option value="'+k+'"'+((sel===k||(sel==='Ed'&&k==='E'))?' selected':'')+'>'+esc(draft.stops[k][0]+' · '+draft.stops[k][1])+'</option>').join('')}
 function paint(){const y=box.scrollTop;
   const stopsHtml=Object.keys(draft.stops).map(k=>{const s=draft.stops[k];return '<div class="box" data-k="'+k+'"><div class="row"><input data-f="0" style="width:70px" value="'+esc(s[0])+'" aria-label="Letter"><input data-f="1" value="'+esc(s[1])+'" aria-label="Stop name"></div><div class="row"><input data-f="2" inputmode="decimal" value="'+s[2]+'" aria-label="Latitude"><input data-f="3" value="'+s[3]+'" aria-label="Longitude"></div><div class="row"><button data-a="here">&#128205; PIN WHERE I AM</button><button data-a="delstop">REMOVE</button></div></div>'}).join('');
   const runs=draft.times[sched].map((run,r)=>'<div class="box" data-r="'+r+'"><b>Run '+(r+1)+'</b>'+run.map(([k,t],i)=>'<div class="row" data-i="'+i+'"><select data-f="stop">'+stopOptions(k)+'</select><input data-f="time" type="time" style="width:150px" value="'+pad(t)+'"><button data-a="delrow" aria-label="Remove">&#10005;</button></div>').join('')+'<div class="row"><button data-a="addrow">+ STOP</button><button data-a="minus">−1 MIN ALL</button><button data-a="plus">+1 MIN ALL</button><button data-a="delrun">REMOVE RUN</button></div></div>').join('');
-  box.innerHTML='<div class="row"><b style="flex:1;font-size:22px">Admin</b><button data-a="out">LOG OUT</button></div><div id="amsg"></div>'
+  box.innerHTML='<div class="row"><b style="flex:1;font-size:22px">Admin</b><button data-a="out">LOG OUT</button></div><div class="row"><button data-a="stats" style="flex:1">&#128202; RIDER AND TIME STATS</button></div><div id="amsg"></div>'
     +'<details id="dt"'+(openTimes?' open':'')+'><summary>Schedule times</summary><select id="asched">'+Object.keys(NAMES).map(n=>'<option value="'+n+'"'+(n===sched?' selected':'')+'>'+NAMES[n]+'</option>').join('')+'</select>'+runs+'<div class="row"><button data-a="addrun">+ ADD RUN</button></div></details>'
     +'<details id="ds"'+(openStops?' open':'')+'><summary>Bus stops</summary>'+stopsHtml+'<div class="row"><button data-a="addstop">+ ADD STOP</button></div></details>'
     +'<div class="row" style="margin-top:20px"><button data-a="backup">SAVE BACKUP FILE</button><button data-a="original">RESTORE ORIGINAL</button></div>'
@@ -34,6 +38,7 @@ box.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)re
   const k=el.closest('[data-k]')?.dataset.k, r=el.closest('[data-r]')?.dataset.r, i=el.closest('[data-i]')?.dataset.i, runs=draft.times[sched], keys=Object.keys(draft.stops);
   if(a==='out'){sessionStorage.removeItem('admin');location.reload();return}
   if(a==='publish')return publishCfg();
+  if(a==='stats')return statsBtn.onclick();
   if(a==='backup')return file('shuttle-setup.json',JSON.stringify(draft,null,1));
   if(a==='original'){if(!confirm('Put back the original stops and times? Then press SAVE & PUBLISH.'))return;draft=copy(ORIGINAL)}
   if(a==='here'){say('Finding you...');navigator.geolocation.getCurrentPosition(g=>{draft.stops[k][2]=+g.coords.latitude.toFixed(5);draft.stops[k][3]=+g.coords.longitude.toFixed(5);paint();say('Pin moved (within '+Math.round(g.coords.accuracy)+' m). Publish to keep it.')},()=>say('Could not get your location. Allow it for this site.'),{enableHighAccuracy:true,timeout:15000});return}

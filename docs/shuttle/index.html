@@ -385,7 +385,7 @@ function layout(){const row=id=>$(id).parentElement, map=$('map');
   $('on').parentElement.after($('riders'),row('left'));
   map.after($('gps'),row('full'),b,more,statsButton(),delayBox())}
 if(driver)layout();
-if(adminKey){const js=document.createElement('script');js.src='admin.js?1';document.body.appendChild(js)}
+if(adminKey){const js=document.createElement('script');js.src='admin.js?2';document.body.appendChild(js)}
 connect();tick();setInterval(tick,1000);if(driver){gps();streets()}
 const awake=()=>driver&&navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{});awake();document.addEventListener('visibilitychange',()=>{awake();tick()});
 </script></body></html>
