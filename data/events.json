@@ -41,7 +41,17 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (17:00)",
+    "src": "history/img/2026-12-23_YZZ_1700_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (17:00)",
+    "src": "history/img/2026-12-23_YZZ_1700_greyline.jpg"
+   }
+  ]
  },
  {
   "date": "2026-12-23",
