@@ -1,6 +1,122 @@
 [
  {
   "date": "2026-12-24",
+  "flight": "8P456",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "16:05",
+  "first_seen": "2026-12-24T16:01",
+  "predicted": 1.0,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Visibility under 1.6 km",
+   "Low cloud or fog patches under 1,000 ft",
+   "Cloud base under 1,000 ft",
+   "Cloud base under 3,000 ft",
+   "Reduced visibility (under 4.8 km)",
+   "Heavy snow (1+ cm/h)",
+   "Environment Canada weather warning in effect",
+   "Rain or drizzle",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-24T22:31+00:00",
+   "ceiling_ft": 11,
+   "vis_sm": 0.5,
+   "wx": "SN",
+   "raw": "SPECI CYCG 242231Z VRB02KT 1/2SM SN VV011 M03/M04 A2975 RMK SN8 SLP101"
+  },
+  "taf_when_seen": "TAF CYCG 241940Z 2420/2424 VRB03KT 3/4SM -SN VV020 TEMPO 2420/2424 5SM -SN SCT020 OVC030 RMK NXT FCST BY 251500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-24_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "wx_at_time": {
+   "time": "2026-12-24T22:31+00:00",
+   "ceiling_ft": 11,
+   "vis_sm": 0.5,
+   "wx": "SN",
+   "raw": "SPECI CYCG 242231Z VRB02KT 1/2SM SN VV011 M03/M04 A2975 RMK SN8 SLP101"
+  }
+ },
+ {
+  "date": "2026-12-24",
+  "flight": "8P455",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "15:39",
+  "first_seen": "2026-12-24T16:01",
+  "predicted": 1.0,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Visibility under 1.6 km",
+   "Low cloud or fog patches under 1,000 ft",
+   "Cloud base under 1,000 ft",
+   "Cloud base under 3,000 ft",
+   "Reduced visibility (under 4.8 km)",
+   "Heavy snow (1+ cm/h)",
+   "Environment Canada weather warning in effect",
+   "Rain or drizzle",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-24T22:31+00:00",
+   "ceiling_ft": 11,
+   "vis_sm": 0.5,
+   "wx": "SN",
+   "raw": "SPECI CYCG 242231Z VRB02KT 1/2SM SN VV011 M03/M04 A2975 RMK SN8 SLP101"
+  },
+  "taf_when_seen": "TAF CYCG 241940Z 2420/2424 VRB03KT 3/4SM -SN VV020 TEMPO 2420/2424 5SM -SN SCT020 OVC030 RMK NXT FCST BY 251500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-24_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (15:40)",
+    "src": "history/img/2026-12-24_YZZ_1539_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (15:40)",
+    "src": "history/img/2026-12-24_YZZ_1539_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-24T22:31+00:00",
+   "ceiling_ft": 11,
+   "vis_sm": 0.5,
+   "wx": "SN",
+   "raw": "SPECI CYCG 242231Z VRB02KT 1/2SM SN VV011 M03/M04 A2975 RMK SN8 SLP101"
+  }
+ },
+ {
+  "date": "2026-12-24",
   "flight": "AC8376",
   "airline": "Air Canada",
   "airport": "YCG",
