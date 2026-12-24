@@ -42,7 +42,154 @@
   "status": "Canceled",
   "expected": null,
   "diverted_to": null,
-  "delay_min": null
+  "delay_min": null,
+  "wx_at_time": {
+   "time": "2026-12-24T18:00+00:00",
+   "ceiling_ft": 26,
+   "vis_sm": 1.0,
+   "wx": "-SN",
+   "raw": "METAR CYCG 241800Z 17002KT 1SM -SN VV026 M04/M05 A2988 RMK SN8 /S05 AFT 13Z/ VIS LWR N+S SLP148"
+  }
+ },
+ {
+  "date": "2026-12-24",
+  "flight": "8P452",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "10:55",
+  "first_seen": "2026-12-24T11:30",
+  "predicted": 1.0,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Low cloud or fog patches under 1,000 ft",
+   "Cloud base under 1,000 ft",
+   "Cloud base under 3,000 ft",
+   "Visibility under 1.6 km",
+   "Reduced visibility (under 4.8 km)",
+   "Environment Canada weather warning in effect",
+   "Rain or drizzle",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-24T18:00+00:00",
+   "ceiling_ft": 26,
+   "vis_sm": 1.0,
+   "wx": "-SN",
+   "raw": "METAR CYCG 241800Z 17002KT 1SM -SN VV026 M04/M05 A2988 RMK SN8 /S05 AFT 13Z/ VIS LWR N+S SLP148"
+  },
+  "taf_when_seen": "TAF AMD CYCG 241608Z 2416/2424 VRB03KT 6SM -SN FEW008 BKN030 OVC050 TEMPO 2416/2424 1SM -SN BR BKN008 OVC012 RMK NXT FCST BY 242000Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-24_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-24_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-24_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (10:55)",
+    "src": "history/img/2026-12-24_YZZ_1055_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (10:55)",
+    "src": "history/img/2026-12-24_YZZ_1055_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-24T18:00+00:00",
+   "ceiling_ft": 26,
+   "vis_sm": 1.0,
+   "wx": "-SN",
+   "raw": "METAR CYCG 241800Z 17002KT 1SM -SN VV026 M04/M05 A2988 RMK SN8 /S05 AFT 13Z/ VIS LWR N+S SLP148"
+  }
+ },
+ {
+  "date": "2026-12-24",
+  "flight": "8P451",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "10:29",
+  "first_seen": "2026-12-24T11:30",
+  "predicted": 1.0,
+  "predicted_reasons": [
+   "Cloud base below this airport's limit",
+   "Low cloud with rain (the usual cancellation pattern)",
+   "Low cloud or fog patches under 1,000 ft",
+   "Cloud base under 1,000 ft",
+   "Cloud base under 3,000 ft",
+   "Visibility under 1.6 km",
+   "Reduced visibility (under 4.8 km)",
+   "Environment Canada weather warning in effect",
+   "Rain or drizzle",
+   "Snow falling"
+  ],
+  "wx_when_seen": {
+   "time": "2026-12-24T18:00+00:00",
+   "ceiling_ft": 26,
+   "vis_sm": 1.0,
+   "wx": "-SN",
+   "raw": "METAR CYCG 241800Z 17002KT 1SM -SN VV026 M04/M05 A2988 RMK SN8 /S05 AFT 13Z/ VIS LWR N+S SLP148"
+  },
+  "taf_when_seen": "TAF AMD CYCG 241608Z 2416/2424 VRB03KT 6SM -SN FEW008 BKN030 OVC050 TEMPO 2416/2424 1SM -SN BR BKN008 OVC012 RMK NXT FCST BY 242000Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-24_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-24_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-24_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (10:30)",
+    "src": "history/img/2026-12-24_YZZ_1029_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (10:30)",
+    "src": "history/img/2026-12-24_YZZ_1029_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-24T17:40+00:00",
+   "ceiling_ft": 25,
+   "vis_sm": 1.0,
+   "wx": "-SN",
+   "raw": "SPECI CYCG 241740Z 12002KT 1SM -SN VV025 M04/M05 A2989 RMK SN8 SLP150"
+  }
  },
  {
   "date": "2026-12-23",
