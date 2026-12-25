@@ -56,7 +56,17 @@
    "vis_sm": 7.0,
    "wx": "",
    "raw": "SPECI CYCG 251826Z 15004KT 090V160 7SM FEW006 OVC030 M00/M01 A2996 RMK ST2SC6 VIS LWR SW-N SLP170"
-  }
+  },
+  "red": [
+   {
+    "name": "Red Mountain, Granite (11:45)",
+    "src": "history/img/2026-12-25_YCG_1143_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (11:45)",
+    "src": "history/img/2026-12-25_YCG_1143_greyline.jpg"
+   }
+  ]
  },
  {
   "date": "2026-12-24",
