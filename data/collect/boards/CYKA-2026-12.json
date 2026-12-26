@@ -10082,13 +10082,18 @@
   "via": "Vancouver",
   "sched": "14:57",
   "shown_time": "14:57",
-  "status": "On Time",
+  "status": "Early at 14:47",
   "first_seen": "2026-12-23T12:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-23T12:30",
     "On Time",
+    "14:57"
+   ],
+   [
+    "2026-12-26T12:30",
+    "Early at 14:47",
     "14:57"
    ]
   ]
@@ -10103,7 +10108,7 @@
   "shown_time": "18:57",
   "status": "On Time",
   "first_seen": "2026-12-23T12:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-23T12:30",
@@ -10122,7 +10127,7 @@
   "shown_time": "22:37",
   "status": "On Time",
   "first_seen": "2026-12-23T12:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-23T12:30",
@@ -10141,7 +10146,7 @@
   "shown_time": "16:26",
   "status": "On Time",
   "first_seen": "2026-12-23T12:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-23T12:30",
@@ -10189,7 +10194,7 @@
   "shown_time": "14:45",
   "status": "On Time",
   "first_seen": "2026-12-23T13:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-23T13:30",
@@ -10280,7 +10285,7 @@
   "shown_time": "15:35",
   "status": "On Time",
   "first_seen": "2026-12-23T12:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-23T12:30",
@@ -10299,7 +10304,7 @@
   "shown_time": "19:35",
   "status": "On Time",
   "first_seen": "2026-12-23T12:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-23T12:30",
@@ -10318,7 +10323,7 @@
   "shown_time": "16:55",
   "status": "On Time",
   "first_seen": "2026-12-23T12:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-23T12:30",
@@ -10361,7 +10366,7 @@
   "shown_time": "15:20",
   "status": "On Time",
   "first_seen": "2026-12-23T13:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-23T13:30",
@@ -10404,7 +10409,7 @@
   "shown_time": "09:47",
   "status": "On Time",
   "first_seen": "2026-12-24T12:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T12:30",
@@ -10423,7 +10428,7 @@
   "shown_time": "14:57",
   "status": "On Time",
   "first_seen": "2026-12-24T12:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T12:30",
@@ -10442,7 +10447,7 @@
   "shown_time": "18:57",
   "status": "On Time",
   "first_seen": "2026-12-24T12:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T12:30",
@@ -10461,7 +10466,7 @@
   "shown_time": "22:37",
   "status": "On Time",
   "first_seen": "2026-12-24T12:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T12:30",
@@ -10480,7 +10485,7 @@
   "shown_time": "17:46",
   "status": "On Time",
   "first_seen": "2026-12-24T12:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T12:30",
@@ -10499,7 +10504,7 @@
   "shown_time": "10:15",
   "status": "On Time",
   "first_seen": "2026-12-24T13:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T13:30",
@@ -10518,7 +10523,7 @@
   "shown_time": "14:45",
   "status": "On Time",
   "first_seen": "2026-12-24T13:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T13:30",
@@ -10537,7 +10542,7 @@
   "shown_time": "00:15",
   "status": "On Time",
   "first_seen": "2026-12-23T13:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-23T13:30",
@@ -10556,7 +10561,7 @@
   "shown_time": "06:30",
   "status": "On Time",
   "first_seen": "2026-12-24T01:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T01:30",
@@ -10575,7 +10580,7 @@
   "shown_time": "10:20",
   "status": "On Time",
   "first_seen": "2026-12-24T01:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T01:30",
@@ -10594,7 +10599,7 @@
   "shown_time": "15:35",
   "status": "On Time",
   "first_seen": "2026-12-24T01:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T01:30",
@@ -10613,7 +10618,7 @@
   "shown_time": "19:35",
   "status": "On Time",
   "first_seen": "2026-12-24T01:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T01:30",
@@ -10651,7 +10656,7 @@
   "shown_time": "18:15",
   "status": "On Time",
   "first_seen": "2026-12-24T12:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T12:30",
@@ -10670,7 +10675,7 @@
   "shown_time": "05:10",
   "status": "On Time",
   "first_seen": "2026-12-23T20:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-23T20:30",
@@ -10689,7 +10694,7 @@
   "shown_time": "15:20",
   "status": "On Time",
   "first_seen": "2026-12-24T01:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T01:30",
@@ -10708,7 +10713,7 @@
   "shown_time": "10:50",
   "status": "On Time",
   "first_seen": "2026-12-24T01:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T01:30",
@@ -10727,7 +10732,7 @@
   "shown_time": "09:47",
   "status": "On Time",
   "first_seen": "2026-12-25T12:31",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-25T12:31",
@@ -10746,7 +10751,7 @@
   "shown_time": "14:57",
   "status": "On Time",
   "first_seen": "2026-12-25T12:31",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-25T12:31",
@@ -10765,7 +10770,7 @@
   "shown_time": "22:37",
   "status": "On Time",
   "first_seen": "2026-12-25T12:31",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-25T12:31",
@@ -10784,7 +10789,7 @@
   "shown_time": "11:17",
   "status": "On Time",
   "first_seen": "2026-12-25T12:31",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-25T12:31",
@@ -10803,7 +10808,7 @@
   "shown_time": "16:42",
   "status": "On Time",
   "first_seen": "2026-12-25T12:31",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-25T12:31",
@@ -10822,7 +10827,7 @@
   "shown_time": "10:15",
   "status": "On Time",
   "first_seen": "2026-12-24T23:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T23:30",
@@ -10841,7 +10846,7 @@
   "shown_time": "14:45",
   "status": "On Time",
   "first_seen": "2026-12-25T13:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-25T13:30",
@@ -10860,7 +10865,7 @@
   "shown_time": "00:15",
   "status": "On Time",
   "first_seen": "2026-12-24T13:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T13:30",
@@ -10879,7 +10884,7 @@
   "shown_time": "06:30",
   "status": "On Time",
   "first_seen": "2026-12-25T12:31",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-25T12:31",
@@ -10898,7 +10903,7 @@
   "shown_time": "10:20",
   "status": "On Time",
   "first_seen": "2026-12-25T12:31",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-25T12:31",
@@ -10917,7 +10922,7 @@
   "shown_time": "15:35",
   "status": "On Time",
   "first_seen": "2026-12-25T12:31",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-25T12:31",
@@ -10936,7 +10941,7 @@
   "shown_time": "11:45",
   "status": "On Time",
   "first_seen": "2026-12-25T12:31",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-25T12:31",
@@ -10955,7 +10960,7 @@
   "shown_time": "17:10",
   "status": "On Time",
   "first_seen": "2026-12-25T12:31",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-25T12:31",
@@ -10974,7 +10979,7 @@
   "shown_time": "05:10",
   "status": "On Time",
   "first_seen": "2026-12-24T01:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T01:30",
@@ -10993,7 +10998,7 @@
   "shown_time": "15:20",
   "status": "On Time",
   "first_seen": "2026-12-25T13:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-25T13:30",
@@ -11012,12 +11017,126 @@
   "shown_time": "10:50",
   "status": "On Time",
   "first_seen": "2026-12-24T23:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-24T23:30",
     "On Time",
     "10:50"
+   ]
+  ]
+ },
+ "2026-12-29|arr|Air Canada|8054": {
+  "date": "2026-12-29",
+  "direction": "arr",
+  "airline": "Air Canada",
+  "flight": "8054",
+  "via": "Vancouver",
+  "sched": "09:47",
+  "shown_time": "09:47",
+  "status": "On Time",
+  "first_seen": "2026-12-26T12:30",
+  "last_seen": "2026-12-26T12:30",
+  "changes": [
+   [
+    "2026-12-26T12:30",
+    "On Time",
+    "09:47"
+   ]
+  ]
+ },
+ "2026-12-29|arr|Air Canada|8058": {
+  "date": "2026-12-29",
+  "direction": "arr",
+  "airline": "Air Canada",
+  "flight": "8058",
+  "via": "Vancouver",
+  "sched": "14:57",
+  "shown_time": "14:57",
+  "status": "On Time",
+  "first_seen": "2026-12-26T12:30",
+  "last_seen": "2026-12-26T12:30",
+  "changes": [
+   [
+    "2026-12-26T12:30",
+    "On Time",
+    "14:57"
+   ]
+  ]
+ },
+ "2026-12-29|arr|Air Canada|8060": {
+  "date": "2026-12-29",
+  "direction": "arr",
+  "airline": "Air Canada",
+  "flight": "8060",
+  "via": "Vancouver",
+  "sched": "18:57",
+  "shown_time": "18:57",
+  "status": "On Time",
+  "first_seen": "2026-12-26T12:30",
+  "last_seen": "2026-12-26T12:30",
+  "changes": [
+   [
+    "2026-12-26T12:30",
+    "On Time",
+    "18:57"
+   ]
+  ]
+ },
+ "2026-12-29|arr|Air Canada|8062": {
+  "date": "2026-12-29",
+  "direction": "arr",
+  "airline": "Air Canada",
+  "flight": "8062",
+  "via": "Vancouver",
+  "sched": "22:37",
+  "shown_time": "22:37",
+  "status": "On Time",
+  "first_seen": "2026-12-26T12:30",
+  "last_seen": "2026-12-26T12:30",
+  "changes": [
+   [
+    "2026-12-26T12:30",
+    "On Time",
+    "22:37"
+   ]
+  ]
+ },
+ "2026-12-29|arr|Pacific Coastal Airlines|1161": {
+  "date": "2026-12-29",
+  "direction": "arr",
+  "airline": "Pacific Coastal Airlines",
+  "flight": "1161",
+  "via": "Victoria",
+  "sched": "09:22",
+  "shown_time": "09:22",
+  "status": "On Time",
+  "first_seen": "2026-12-26T12:30",
+  "last_seen": "2026-12-26T12:30",
+  "changes": [
+   [
+    "2026-12-26T12:30",
+    "On Time",
+    "09:22"
+   ]
+  ]
+ },
+ "2026-12-29|arr|Pacific Coastal Airlines|1165": {
+  "date": "2026-12-29",
+  "direction": "arr",
+  "airline": "Pacific Coastal Airlines",
+  "flight": "1165",
+  "via": "Victoria",
+  "sched": "17:32",
+  "shown_time": "17:32",
+  "status": "On Time",
+  "first_seen": "2026-12-26T12:30",
+  "last_seen": "2026-12-26T12:30",
+  "changes": [
+   [
+    "2026-12-26T12:30",
+    "On Time",
+    "17:32"
    ]
   ]
  },
@@ -11031,12 +11150,126 @@
   "shown_time": "00:15",
   "status": "On Time",
   "first_seen": "2026-12-25T13:30",
-  "last_seen": "2026-12-26T11:30",
+  "last_seen": "2026-12-26T12:30",
   "changes": [
    [
     "2026-12-25T13:30",
     "On Time",
     "00:15"
+   ]
+  ]
+ },
+ "2026-12-29|dep|Air Canada|8053": {
+  "date": "2026-12-29",
+  "direction": "dep",
+  "airline": "Air Canada",
+  "flight": "8053",
+  "via": "Vancouver",
+  "sched": "06:30",
+  "shown_time": "06:30",
+  "status": "On Time",
+  "first_seen": "2026-12-26T12:30",
+  "last_seen": "2026-12-26T12:30",
+  "changes": [
+   [
+    "2026-12-26T12:30",
+    "On Time",
+    "06:30"
+   ]
+  ]
+ },
+ "2026-12-29|dep|Air Canada|8055": {
+  "date": "2026-12-29",
+  "direction": "dep",
+  "airline": "Air Canada",
+  "flight": "8055",
+  "via": "Vancouver",
+  "sched": "10:20",
+  "shown_time": "10:20",
+  "status": "On Time",
+  "first_seen": "2026-12-26T12:30",
+  "last_seen": "2026-12-26T12:30",
+  "changes": [
+   [
+    "2026-12-26T12:30",
+    "On Time",
+    "10:20"
+   ]
+  ]
+ },
+ "2026-12-29|dep|Air Canada|8059": {
+  "date": "2026-12-29",
+  "direction": "dep",
+  "airline": "Air Canada",
+  "flight": "8059",
+  "via": "Vancouver",
+  "sched": "15:35",
+  "shown_time": "15:35",
+  "status": "On Time",
+  "first_seen": "2026-12-26T12:30",
+  "last_seen": "2026-12-26T12:30",
+  "changes": [
+   [
+    "2026-12-26T12:30",
+    "On Time",
+    "15:35"
+   ]
+  ]
+ },
+ "2026-12-29|dep|Air Canada|8061": {
+  "date": "2026-12-29",
+  "direction": "dep",
+  "airline": "Air Canada",
+  "flight": "8061",
+  "via": "Vancouver",
+  "sched": "19:35",
+  "shown_time": "19:35",
+  "status": "On Time",
+  "first_seen": "2026-12-26T12:30",
+  "last_seen": "2026-12-26T12:30",
+  "changes": [
+   [
+    "2026-12-26T12:30",
+    "On Time",
+    "19:35"
+   ]
+  ]
+ },
+ "2026-12-29|dep|Pacific Coastal Airlines|1162": {
+  "date": "2026-12-29",
+  "direction": "dep",
+  "airline": "Pacific Coastal Airlines",
+  "flight": "1162",
+  "via": "Victoria",
+  "sched": "09:50",
+  "shown_time": "09:50",
+  "status": "On Time",
+  "first_seen": "2026-12-26T12:30",
+  "last_seen": "2026-12-26T12:30",
+  "changes": [
+   [
+    "2026-12-26T12:30",
+    "On Time",
+    "09:50"
+   ]
+  ]
+ },
+ "2026-12-29|dep|Pacific Coastal Airlines|1166": {
+  "date": "2026-12-29",
+  "direction": "dep",
+  "airline": "Pacific Coastal Airlines",
+  "flight": "1166",
+  "via": "Victoria",
+  "sched": "18:00",
+  "shown_time": "18:00",
+  "status": "On Time",
+  "first_seen": "2026-12-26T12:30",
+  "last_seen": "2026-12-26T12:30",
+  "changes": [
+   [
+    "2026-12-26T12:30",
+    "On Time",
+    "18:00"
    ]
   ]
  }
