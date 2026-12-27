@@ -1,6 +1,52 @@
 [
  {
   "date": "2026-12-26",
+  "flight": "8P456",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "16:35",
+  "first_seen": "2026-12-27T06:30",
+  "predicted": 1.0,
+  "predicted_reasons": [],
+  "wx_when_seen": {
+   "time": "2026-12-27T13:00+00:00",
+   "ceiling_ft": 3400,
+   "vis_sm": 7.0,
+   "wx": "",
+   "raw": "METAR CYCG 271300Z 13005KT 7SM FEW004 BKN034 BKN055 01/01 A3012 RMK SF1SC5SC1 SLP222"
+  },
+  "taf_when_seen": "TAF CYCG 261940Z 2620/2624 VRB03KT 3/4SM -SN VV006 TEMPO 2620/2624 3SM -SN OVC020 RMK NXT FCST BY 271500Z",
+  "photos": [],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (16:35)",
+    "src": "history/img/2026-12-26_YZZ_1635_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (16:35)",
+    "src": "history/img/2026-12-26_YZZ_1635_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2026-12-27T00:00+00:00",
+   "ceiling_ft": 2,
+   "vis_sm": 0.5,
+   "wx": "SN",
+   "raw": "METAR CYCG 270000Z 00000KT 1/2SM SN VV002 00/00 A2982 RMK SN8 /S05 AFT 1800Z/ LAST STFD OBS/NXT 271300Z SLP118"
+  }
+ },
+ {
+  "date": "2026-12-26",
   "flight": "8P455",
   "airline": "Pacific Coastal",
   "airport": "YZZ",
