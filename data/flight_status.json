@@ -46,11 +46,38 @@
      "hub_expected": "15:15"
     }
    ]
+  },
+  "YCG": {
+   "dep": [
+    {
+     "flight": "AC8377",
+     "time": "12:15",
+     "expected": null,
+     "status": "Expected",
+     "diverted_to": null,
+     "airline": "Air Canada",
+     "hub_sched": "13:29",
+     "hub_expected": "13:29"
+    }
+   ],
+   "arr": [
+    {
+     "flight": "AC8376",
+     "time": "11:43",
+     "expected": null,
+     "status": "Expected",
+     "diverted_to": null,
+     "airline": "Air Canada",
+     "hub_sched": "10:35",
+     "hub_expected": "10:25"
+    }
+   ]
   }
  },
- "checked": "2026-12-29T09:30",
+ "checked": "2026-12-29T11:00",
  "checked_by": {
-  "YZZ": "2026-12-29T09:30"
+  "YZZ": "2026-12-29T09:30",
+  "YCG": "2026-12-29T11:00"
  },
  "seen": {
   "YZZ": {
@@ -62,19 +89,27 @@
     "8P451": "11:29",
     "8P457": "16:29"
    }
+  },
+  "YCG": {
+   "dep": {
+    "AC8377": "12:15"
+   },
+   "arr": {
+    "AC8376": "11:43"
+   }
   }
  },
  "quota": {
   "x-ratelimit-rapid-free-plans-hard-limit-limit": "500000",
-  "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499928",
-  "x-ratelimit-rapid-free-plans-hard-limit-reset": "1047040",
+  "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499927",
+  "x-ratelimit-rapid-free-plans-hard-limit-reset": "1041639",
   "x-ratelimit-api-units-limit": "400",
-  "x-ratelimit-api-units-remaining": "176",
-  "x-ratelimit-api-units-reset": "1047040",
+  "x-ratelimit-api-units-remaining": "174",
+  "x-ratelimit-api-units-reset": "1041639",
   "x-ratelimit-requests-limit": "1600",
-  "x-ratelimit-requests-remaining": "1491",
-  "x-ratelimit-requests-reset": "1047040",
+  "x-ratelimit-requests-remaining": "1490",
+  "x-ratelimit-requests-reset": "1041639",
   "gateway": "RapidAPI",
-  "at": "2026-12-29T09:30"
+  "at": "2026-12-29T11:00"
  }
 }
