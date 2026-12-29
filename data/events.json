@@ -1,5 +1,47 @@
 [
  {
+  "date": "2026-12-29",
+  "flight": "8P451",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "11:29",
+  "first_seen": "2026-12-29T09:30",
+  "predicted": 0.38,
+  "predicted_reasons": [],
+  "wx_when_seen": {
+   "time": "2026-12-29T16:00+00:00",
+   "ceiling_ft": 7000,
+   "vis_sm": 15.0,
+   "wx": "",
+   "raw": "METAR CYCG 291600Z 00000KT 15SM FEW030 OVC070 M01/M02 A2960 RMK SC1AC8 SC TR SLP046"
+  },
+  "taf_when_seen": "TAF CYCG 291442Z 2915/2924 33008KT P6SM FEW010 SCT050 OVC120 TEMPO 2915/2924 5SM -SHRASN BR SCT010 OVC050 RMK NXT FCST BY 292000Z",
+  "photos": [
+   {
+    "name": "Castlegar runway",
+    "src": "history/img/2026-12-29_YZZ_0.jpg"
+   },
+   {
+    "name": "Castlegar north",
+    "src": "history/img/2026-12-29_YZZ_1.jpg"
+   },
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2026-12-29_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null
+ },
+ {
   "date": "2026-12-27",
   "flight": "8P458",
   "airline": "Pacific Coastal",
