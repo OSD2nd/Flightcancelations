@@ -49,7 +49,14 @@
     "name": "Red Mountain, Greyline (11:30)",
     "src": "history/img/2026-12-29_YZZ_1129_greyline.jpg"
    }
-  ]
+  ],
+  "wx_at_time": {
+   "time": "2026-12-29T18:00+00:00",
+   "ceiling_ft": 4600,
+   "vis_sm": 5.0,
+   "wx": "-SN",
+   "raw": "METAR CYCG 291800Z 13002KT 5SM -SN FEW015 FEW021 OVC046 00/M01 A2962 RMK SC1SC1SC8 SC TR SC TR SLP052"
+  }
  },
  {
   "date": "2026-12-27",
