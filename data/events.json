@@ -61,7 +61,14 @@
     "name": "Red Mountain, Greyline (11:45)",
     "src": "history/img/2026-12-30_YCG_1143_greyline.jpg"
    }
-  ]
+  ],
+  "wx_at_time": {
+   "time": "2026-12-30T19:00+00:00",
+   "ceiling_ft": 2700,
+   "vis_sm": 5.0,
+   "wx": "-SN",
+   "raw": "METAR CYCG 301900Z 00000KT 5SM -SN SCT002 SCT011 BKN027 OVC048 00/00 A2948 RMK ST3SC1SC3SC1 VIS LWR S SLP003"
+  }
  },
  {
   "date": "2026-12-30",
@@ -115,7 +122,14 @@
     "name": "Red Mountain, Greyline (10:50)",
     "src": "history/img/2026-12-30_YZZ_1050_greyline.jpg"
    }
-  ]
+  ],
+  "wx_at_time": {
+   "time": "2026-12-30T18:00+00:00",
+   "ceiling_ft": 2700,
+   "vis_sm": 4.0,
+   "wx": "-SN",
+   "raw": "METAR CYCG 301800Z 00000KT 4SM -SN SCT002 SCT008 SCT015 BKN027 OVC039 00/00 A2949 RMK SN1SF2SF1SC1SC2SC2 SF TR VIS HYR N SLP005"
+  }
  },
  {
   "date": "2026-12-30",
