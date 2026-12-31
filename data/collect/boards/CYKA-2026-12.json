@@ -12458,9 +12458,9 @@
   "via": "Vancouver",
   "sched": "09:47",
   "shown_time": "09:47",
-  "status": "Early at 09:30",
+  "status": "Arrived",
   "first_seen": "2026-12-28T12:30",
-  "last_seen": "2026-12-31T09:31",
+  "last_seen": "2026-12-31T10:30",
   "changes": [
    [
     "2026-12-28T12:30",
@@ -12481,6 +12481,11 @@
     "2026-12-31T09:31",
     "Early at 09:30",
     "09:47"
+   ],
+   [
+    "2026-12-31T10:30",
+    "Arrived",
+    "09:47"
    ]
   ]
  },
@@ -12494,7 +12499,7 @@
   "shown_time": "14:57",
   "status": "On Time",
   "first_seen": "2026-12-28T12:30",
-  "last_seen": "2026-12-31T09:31",
+  "last_seen": "2026-12-31T10:30",
   "changes": [
    [
     "2026-12-28T12:30",
@@ -12513,7 +12518,7 @@
   "shown_time": "18:57",
   "status": "On Time",
   "first_seen": "2026-12-28T12:30",
-  "last_seen": "2026-12-31T09:31",
+  "last_seen": "2026-12-31T10:30",
   "changes": [
    [
     "2026-12-28T12:30",
@@ -12532,7 +12537,7 @@
   "shown_time": "22:37",
   "status": "On Time",
   "first_seen": "2026-12-28T12:30",
-  "last_seen": "2026-12-31T09:31",
+  "last_seen": "2026-12-31T10:30",
   "changes": [
    [
     "2026-12-28T12:30",
@@ -12551,7 +12556,7 @@
   "shown_time": "09:22",
   "status": "Arrived",
   "first_seen": "2026-12-28T12:30",
-  "last_seen": "2026-12-31T09:31",
+  "last_seen": "2026-12-31T10:30",
   "changes": [
    [
     "2026-12-28T12:30",
@@ -12575,7 +12580,7 @@
   "shown_time": "16:57",
   "status": "Cancelled",
   "first_seen": "2026-12-29T01:30",
-  "last_seen": "2026-12-31T09:31",
+  "last_seen": "2026-12-31T10:30",
   "changes": [
    [
     "2026-12-29T01:30",
@@ -12592,9 +12597,9 @@
   "via": "Calgary",
   "sched": "10:15",
   "shown_time": "10:15",
-  "status": "Early at 10:09",
+  "status": "Arrived",
   "first_seen": "2026-12-28T12:30",
-  "last_seen": "2026-12-31T09:31",
+  "last_seen": "2026-12-31T10:30",
   "changes": [
    [
     "2026-12-28T12:30",
@@ -12604,6 +12609,11 @@
    [
     "2026-12-31T09:31",
     "Early at 10:09",
+    "10:15"
+   ],
+   [
+    "2026-12-31T10:30",
+    "Arrived",
     "10:15"
    ]
   ]
@@ -12618,7 +12628,7 @@
   "shown_time": "14:45",
   "status": "On Time",
   "first_seen": "2026-12-28T12:30",
-  "last_seen": "2026-12-31T09:31",
+  "last_seen": "2026-12-31T10:30",
   "changes": [
    [
     "2026-12-28T12:30",
@@ -12693,13 +12703,18 @@
   "via": "Vancouver",
   "sched": "10:20",
   "shown_time": "10:20",
-  "status": "On Time",
+  "status": "Departed",
   "first_seen": "2026-12-28T12:30",
-  "last_seen": "2026-12-31T09:31",
+  "last_seen": "2026-12-31T10:30",
   "changes": [
    [
     "2026-12-28T12:30",
     "On Time",
+    "10:20"
+   ],
+   [
+    "2026-12-31T10:30",
+    "Departed",
     "10:20"
    ]
   ]
@@ -12714,7 +12729,7 @@
   "shown_time": "15:35",
   "status": "On Time",
   "first_seen": "2026-12-28T12:30",
-  "last_seen": "2026-12-31T09:31",
+  "last_seen": "2026-12-31T10:30",
   "changes": [
    [
     "2026-12-28T12:30",
@@ -12733,7 +12748,7 @@
   "shown_time": "19:35",
   "status": "On Time",
   "first_seen": "2026-12-28T12:30",
-  "last_seen": "2026-12-31T09:31",
+  "last_seen": "2026-12-31T10:30",
   "changes": [
    [
     "2026-12-28T12:30",
@@ -12771,7 +12786,7 @@
   "shown_time": "17:25",
   "status": "Cancelled",
   "first_seen": "2026-12-29T01:30",
-  "last_seen": "2026-12-31T09:31",
+  "last_seen": "2026-12-31T10:30",
   "changes": [
    [
     "2026-12-29T01:30",
@@ -12814,7 +12829,7 @@
   "shown_time": "15:20",
   "status": "On Time",
   "first_seen": "2026-12-28T12:30",
-  "last_seen": "2026-12-31T09:31",
+  "last_seen": "2026-12-31T10:30",
   "changes": [
    [
     "2026-12-28T12:30",
@@ -12833,7 +12848,7 @@
   "shown_time": "10:50",
   "status": "On Time",
   "first_seen": "2026-12-28T12:30",
-  "last_seen": "2026-12-31T09:31",
+  "last_seen": "2026-12-31T10:30",
   "changes": [
    [
     "2026-12-28T12:30",
