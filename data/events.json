@@ -61,7 +61,17 @@
    "vis_sm": 0.38,
    "wx": "FG",
    "raw": "SPECI CYCG 011829Z 15002KT 3/8SM FG VV003 01/01 A2997 RMK FG8 SLP167"
-  }
+  },
+  "red": [
+   {
+    "name": "Red Mountain, Granite (11:45)",
+    "src": "history/img/2027-01-01_YCG_1143_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (11:45)",
+    "src": "history/img/2027-01-01_YCG_1143_greyline.jpg"
+   }
+  ]
  },
  {
   "date": "2026-12-30",
