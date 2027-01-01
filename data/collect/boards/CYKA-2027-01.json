@@ -38,7 +38,7 @@
   "shown_time": "14:57",
   "status": "On Time",
   "first_seen": "2026-12-29T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-29T12:30",
@@ -57,7 +57,7 @@
   "shown_time": "18:57",
   "status": "On Time",
   "first_seen": "2026-12-29T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-29T12:30",
@@ -76,7 +76,7 @@
   "shown_time": "22:37",
   "status": "On Time",
   "first_seen": "2026-12-29T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-29T12:30",
@@ -95,7 +95,7 @@
   "shown_time": "13:16",
   "status": "On Time",
   "first_seen": "2026-12-29T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-29T12:30",
@@ -114,7 +114,7 @@
   "shown_time": "10:15",
   "status": "Arrived",
   "first_seen": "2026-12-29T10:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-29T10:30",
@@ -148,7 +148,7 @@
   "shown_time": "14:45",
   "status": "On Time",
   "first_seen": "2026-12-29T10:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-29T10:30",
@@ -244,7 +244,7 @@
   "shown_time": "15:35",
   "status": "On Time",
   "first_seen": "2026-12-29T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-29T12:30",
@@ -263,7 +263,7 @@
   "shown_time": "19:35",
   "status": "On Time",
   "first_seen": "2026-12-29T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-29T12:30",
@@ -282,7 +282,7 @@
   "shown_time": "13:45",
   "status": "On Time",
   "first_seen": "2026-12-29T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-29T12:30",
@@ -325,7 +325,7 @@
   "shown_time": "15:20",
   "status": "On Time",
   "first_seen": "2026-12-29T10:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-29T10:30",
@@ -342,9 +342,9 @@
   "via": "Calgary",
   "sched": "10:50",
   "shown_time": "10:50",
-  "status": "Delayed at 11:02",
+  "status": "Departed",
   "first_seen": "2026-12-29T10:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-29T10:30",
@@ -354,6 +354,11 @@
    [
     "2027-01-01T10:30",
     "Delayed at 11:02",
+    "10:50"
+   ],
+   [
+    "2027-01-01T11:30",
+    "Departed",
     "10:50"
    ]
   ]
@@ -368,7 +373,7 @@
   "shown_time": "09:47",
   "status": "On Time",
   "first_seen": "2026-12-30T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T12:30",
@@ -387,7 +392,7 @@
   "shown_time": "14:57",
   "status": "On Time",
   "first_seen": "2026-12-30T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T12:30",
@@ -406,7 +411,7 @@
   "shown_time": "18:57",
   "status": "On Time",
   "first_seen": "2026-12-30T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T12:30",
@@ -425,7 +430,7 @@
   "shown_time": "22:37",
   "status": "On Time",
   "first_seen": "2026-12-30T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T12:30",
@@ -444,7 +449,7 @@
   "shown_time": "16:26",
   "status": "On Time",
   "first_seen": "2026-12-30T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T12:30",
@@ -463,7 +468,7 @@
   "shown_time": "10:15",
   "status": "On Time",
   "first_seen": "2026-12-30T08:31",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T08:31",
@@ -482,7 +487,7 @@
   "shown_time": "14:45",
   "status": "On Time",
   "first_seen": "2026-12-30T08:31",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T08:31",
@@ -501,7 +506,7 @@
   "shown_time": "00:15",
   "status": "On Time",
   "first_seen": "2026-12-29T13:25",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-29T13:25",
@@ -520,7 +525,7 @@
   "shown_time": "06:30",
   "status": "On Time",
   "first_seen": "2026-12-30T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T12:30",
@@ -539,7 +544,7 @@
   "shown_time": "10:20",
   "status": "On Time",
   "first_seen": "2026-12-30T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T12:30",
@@ -558,7 +563,7 @@
   "shown_time": "15:35",
   "status": "On Time",
   "first_seen": "2026-12-30T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T12:30",
@@ -577,7 +582,7 @@
   "shown_time": "19:35",
   "status": "On Time",
   "first_seen": "2026-12-30T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T12:30",
@@ -596,7 +601,7 @@
   "shown_time": "16:55",
   "status": "On Time",
   "first_seen": "2026-12-30T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T12:30",
@@ -615,7 +620,7 @@
   "shown_time": "05:10",
   "status": "On Time",
   "first_seen": "2026-12-30T08:31",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T08:31",
@@ -634,7 +639,7 @@
   "shown_time": "15:20",
   "status": "On Time",
   "first_seen": "2026-12-30T08:31",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T08:31",
@@ -653,7 +658,7 @@
   "shown_time": "10:50",
   "status": "On Time",
   "first_seen": "2026-12-30T08:31",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T08:31",
@@ -672,7 +677,7 @@
   "shown_time": "09:47",
   "status": "On Time",
   "first_seen": "2026-12-31T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T12:30",
@@ -691,7 +696,7 @@
   "shown_time": "14:57",
   "status": "On Time",
   "first_seen": "2026-12-31T11:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T11:30",
@@ -710,7 +715,7 @@
   "shown_time": "18:57",
   "status": "On Time",
   "first_seen": "2026-12-31T11:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T11:30",
@@ -729,7 +734,7 @@
   "shown_time": "22:37",
   "status": "On Time",
   "first_seen": "2026-12-31T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T12:30",
@@ -748,7 +753,7 @@
   "shown_time": "17:46",
   "status": "On Time",
   "first_seen": "2026-12-31T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T12:30",
@@ -767,7 +772,7 @@
   "shown_time": "10:15",
   "status": "On Time",
   "first_seen": "2026-12-31T07:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T07:30",
@@ -786,7 +791,7 @@
   "shown_time": "14:45",
   "status": "On Time",
   "first_seen": "2026-12-31T07:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T07:30",
@@ -805,7 +810,7 @@
   "shown_time": "00:15",
   "status": "On Time",
   "first_seen": "2026-12-30T13:31",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-30T13:31",
@@ -824,7 +829,7 @@
   "shown_time": "06:30",
   "status": "On Time",
   "first_seen": "2026-12-31T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T12:30",
@@ -843,7 +848,7 @@
   "shown_time": "10:20",
   "status": "On Time",
   "first_seen": "2026-12-31T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T12:30",
@@ -862,7 +867,7 @@
   "shown_time": "15:35",
   "status": "On Time",
   "first_seen": "2026-12-31T11:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T11:30",
@@ -881,7 +886,7 @@
   "shown_time": "19:35",
   "status": "On Time",
   "first_seen": "2026-12-31T11:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T11:30",
@@ -900,7 +905,7 @@
   "shown_time": "18:15",
   "status": "On Time",
   "first_seen": "2026-12-31T12:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T12:30",
@@ -919,7 +924,7 @@
   "shown_time": "05:10",
   "status": "On Time",
   "first_seen": "2026-12-31T07:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T07:30",
@@ -938,7 +943,7 @@
   "shown_time": "15:20",
   "status": "On Time",
   "first_seen": "2026-12-31T07:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T07:30",
@@ -957,7 +962,7 @@
   "shown_time": "10:50",
   "status": "On Time",
   "first_seen": "2026-12-31T07:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T07:30",
@@ -976,7 +981,7 @@
   "shown_time": "10:15",
   "status": "On Time",
   "first_seen": "2027-01-01T05:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2027-01-01T05:30",
@@ -995,7 +1000,7 @@
   "shown_time": "14:45",
   "status": "On Time",
   "first_seen": "2027-01-01T05:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2027-01-01T05:30",
@@ -1014,7 +1019,7 @@
   "shown_time": "00:15",
   "status": "On Time",
   "first_seen": "2026-12-31T13:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2026-12-31T13:30",
@@ -1033,7 +1038,7 @@
   "shown_time": "05:10",
   "status": "On Time",
   "first_seen": "2027-01-01T05:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2027-01-01T05:30",
@@ -1052,7 +1057,7 @@
   "shown_time": "15:20",
   "status": "On Time",
   "first_seen": "2027-01-01T05:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2027-01-01T05:30",
@@ -1071,7 +1076,7 @@
   "shown_time": "10:50",
   "status": "On Time",
   "first_seen": "2027-01-01T05:30",
-  "last_seen": "2027-01-01T10:30",
+  "last_seen": "2027-01-01T11:30",
   "changes": [
    [
     "2027-01-01T05:30",
