@@ -1,6 +1,115 @@
 [
  {
   "date": "2027-01-01",
+  "flight": "8P454",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "dep",
+  "from": "YZZ",
+  "to": "YVR",
+  "sched": "15:15",
+  "first_seen": "2027-01-01T16:00",
+  "predicted": 0.985,
+  "predicted_reasons": [
+   "Low cloud or fog patches under 1,000 ft",
+   "Cloud base below this airport's limit",
+   "Cloud base under 3,000 ft"
+  ],
+  "wx_when_seen": {
+   "time": "2027-01-01T22:00+00:00",
+   "ceiling_ft": 6200,
+   "vis_sm": 8.0,
+   "wx": "",
+   "raw": "METAR CYCG 012200Z 00000KT 8SM FEW004 SCT008 BKN062 02/01 A2990 RMK SF2ST2SC3 VIS LWR S XTNSV LO CLD ALQDS SLP146"
+  },
+  "taf_when_seen": "TAF AMD CYCG 012034Z 0120/0124 VRB03KT 6SM BR SCT015 BKN050 TEMPO 0120/0122 1SM BR BKN015 FM012200 36005KT P6SM FEW020 BKN040 TEMPO 0122/0124 BKN020 RMK NXT FCST BY 021500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2027-01-01_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (15:15)",
+    "src": "history/img/2027-01-01_YZZ_1515_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (15:15)",
+    "src": "history/img/2027-01-01_YZZ_1515_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2027-01-01T22:00+00:00",
+   "ceiling_ft": 6200,
+   "vis_sm": 8.0,
+   "wx": "",
+   "raw": "METAR CYCG 012200Z 00000KT 8SM FEW004 SCT008 BKN062 02/01 A2990 RMK SF2ST2SC3 VIS LWR S XTNSV LO CLD ALQDS SLP146"
+  }
+ },
+ {
+  "date": "2027-01-01",
+  "flight": "8P453",
+  "airline": "Pacific Coastal",
+  "airport": "YZZ",
+  "airport_name": "Trail Regional",
+  "direction": "arr",
+  "from": "YVR",
+  "to": "YZZ",
+  "sched": "14:49",
+  "first_seen": "2027-01-01T16:00",
+  "predicted": 0.985,
+  "predicted_reasons": [
+   "Low cloud or fog patches under 1,000 ft",
+   "Cloud base below this airport's limit"
+  ],
+  "wx_when_seen": {
+   "time": "2027-01-01T22:00+00:00",
+   "ceiling_ft": 6200,
+   "vis_sm": 8.0,
+   "wx": "",
+   "raw": "METAR CYCG 012200Z 00000KT 8SM FEW004 SCT008 BKN062 02/01 A2990 RMK SF2ST2SC3 VIS LWR S XTNSV LO CLD ALQDS SLP146"
+  },
+  "taf_when_seen": "TAF AMD CYCG 012034Z 0120/0124 VRB03KT 6SM BR SCT015 BKN050 TEMPO 0120/0122 1SM BR BKN015 FM012200 36005KT P6SM FEW020 BKN040 TEMPO 0122/0124 BKN020 RMK NXT FCST BY 021500Z",
+  "photos": [
+   {
+    "name": "Trail runway north",
+    "src": "history/img/2027-01-01_YZZ_2.jpg"
+   }
+  ],
+  "source": "live",
+  "kind": "cancelled",
+  "status": "Canceled",
+  "expected": null,
+  "diverted_to": null,
+  "delay_min": null,
+  "red": [
+   {
+    "name": "Red Mountain, Granite (14:50)",
+    "src": "history/img/2027-01-01_YZZ_1449_granite.jpg"
+   },
+   {
+    "name": "Red Mountain, Greyline (14:50)",
+    "src": "history/img/2027-01-01_YZZ_1449_greyline.jpg"
+   }
+  ],
+  "wx_at_time": {
+   "time": "2027-01-01T22:00+00:00",
+   "ceiling_ft": 6200,
+   "vis_sm": 8.0,
+   "wx": "",
+   "raw": "METAR CYCG 012200Z 00000KT 8SM FEW004 SCT008 BKN062 02/01 A2990 RMK SF2ST2SC3 VIS LWR S XTNSV LO CLD ALQDS SLP146"
+  }
+ },
+ {
+  "date": "2027-01-01",
   "flight": "AC8376",
   "airline": "Air Canada",
   "airport": "YCG",
